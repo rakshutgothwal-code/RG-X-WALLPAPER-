@@ -205,6 +205,48 @@
     </div>
   </main>
 
+  <!-- Dedicated Full-Screen Category Page -->
+  <div id="categoryPage" class="fixed inset-0 z-40 hidden flex-col bg-black overflow-y-auto pb-24">
+    <div style="padding-top: max(env(safe-area-inset-top, 0px), 36px);" class="sticky top-0 z-10 bg-black/85 backdrop-blur-xl border-b border-white/[0.08]">
+      <div class="mx-auto flex max-w-2xl items-center justify-between gap-3 px-4 py-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="closeCategoryPageBtn" type="button" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full glass-pill text-white active:scale-95 transition" aria-label="Back">
+            <i data-lucide="arrow-left" class="h-5 w-5"></i>
+          </button>
+          <div class="min-w-0">
+            <h2 id="catPageTitle" class="truncate text-base font-extrabold text-white">Anime</h2>
+            <p id="catPageCount" class="text-[11px] text-zinc-400">0 wallpapers</p>
+          </div>
+        </div>
+        <span id="catPageBadge" class="rounded-full bg-violet-600/25 border border-violet-500/40 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-violet-200 shrink-0">Collection</span>
+      </div>
+    </div>
+
+    <div class="mx-auto w-full max-w-2xl px-4 pt-4">
+      <!-- Category Hero Banner -->
+      <div class="relative mb-5 aspect-[16/8] w-full overflow-hidden rounded-2xl border border-white/15">
+        <img id="catPageBanner" src="" alt="Category Banner" class="h-full w-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>
+        <div class="absolute inset-x-4 bottom-3">
+          <p id="catPageSubtitle" class="text-[11px] font-medium text-zinc-200">Curated Collection</p>
+          <h3 id="catPageHeroTitle" class="text-xl font-extrabold tracking-tight text-white">WALLPAPERS</h3>
+        </div>
+      </div>
+
+      <!-- Dedicated Grid -->
+      <div id="catPageGrid" class="grid grid-cols-2 gap-3 sm:grid-cols-3"></div>
+
+      <!-- Empty State for Category Page -->
+      <div id="catPageEmpty" class="hidden flex-col items-center justify-center rounded-2xl border border-dashed border-zinc-800 bg-zinc-950/80 py-14 px-5 text-center">
+        <div class="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-zinc-900 text-violet-400">
+          <i data-lucide="image" class="h-6 w-6"></i>
+        </div>
+        <h3 class="text-sm font-bold text-white">No wallpapers in this category yet</h3>
+        <p class="mt-1 text-xs text-zinc-400">Upload images to this folder on GitHub and they will appear here automatically.</p>
+      </div>
+    </div>
+  </div>
+
   <!-- Frosted Glass Bottom Navigation Bar -->
   <nav style="padding-bottom: max(env(safe-area-inset-bottom, 0px), 14px);" class="fixed inset-x-0 bottom-0 z-40 glass-bar">
     <div class="mx-auto flex max-w-md items-center justify-around py-2.5 px-2">
@@ -453,6 +495,7 @@
       renderCategories();
       renderGallery();
       if (state.activeId === id) updateModalFavBtn();
+      if (state.activeCatPage) renderCategoryPage(state.activeCatPage);
     }
 
     function updateModalFavBtn() {
@@ -641,6 +684,7 @@
         state.wallpapers = [...added, ...state.wallpapers];
         renderCategories();
         renderGallery();
+        if (state.activeCatPage) renderCategoryPage(state.activeCatPage);
       }
     }
 
@@ -650,6 +694,72 @@
         document.getElementById('genColor1').value,
         document.getElementById('genColor2').value,
         document.getElementById('genColor3').value);
+    }
+
+    const HERO_META = {
+      Cars:   { banner: 'hero-cars.jpg',   title: 'NEON SUPERCARS', subtitle: 'Midnight Highway Collection', color: 'violet' },
+      Anime:  { banner: 'hero-anime.jpg',  title: 'SHADOW AURORA',  subtitle: 'Cyber Samurai & Dark Anime',  color: 'fuchsia' },
+      Space:  { banner: 'hero-space.jpg',  title: 'COSMIC ECLIPSE', subtitle: 'Deep Nebula & Galaxies',      color: 'cyan' },
+      Jungle: { banner: 'hero-jungle.jpg', title: 'EMERALD FALLS',  subtitle: 'Wild Jungle & Nature',        color: 'emerald' }
+    };
+
+    function renderCategoryPage(cat) {
+      const meta = HERO_META[cat] || { banner: 'hero-anime.jpg', title: cat.toUpperCase(), subtitle: 'Curated Collection' };
+      document.getElementById('catPageTitle').textContent = cat + ' Wallpapers';
+      document.getElementById('catPageBadge').textContent = cat;
+      document.getElementById('catPageBanner').src = meta.banner;
+      document.getElementById('catPageHeroTitle').textContent = meta.title;
+      document.getElementById('catPageSubtitle').textContent = meta.subtitle;
+
+      const items = state.wallpapers.filter(w => (w.category || '').toLowerCase() === cat.toLowerCase());
+      document.getElementById('catPageCount').textContent = `${items.length} wallpaper${items.length === 1 ? '' : 's'}`;
+
+      const grid = document.getElementById('catPageGrid');
+      const empty = document.getElementById('catPageEmpty');
+
+      if (!items.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        empty.classList.add('flex');
+      } else {
+        empty.classList.add('hidden');
+        empty.classList.remove('flex');
+        grid.innerHTML = items.map(w => {
+          const isFav = state.favorites.includes(w.id);
+          return `
+            <article class="card-anim group relative aspect-[3/4] overflow-hidden rounded-2xl border border-white/10 bg-zinc-950 cursor-pointer active:scale-[0.98] transition" data-open-id="${w.id}">
+              <img src="${w.src}" alt="${w.title}" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent"></div>
+              <button type="button" data-fav-id="${w.id}" class="absolute right-2.5 top-2.5 flex h-7 w-7 items-center justify-center rounded-full glass-pill ${isFav ? 'text-rose-500' : 'text-white/80'}" aria-label="Save">
+                <i data-lucide="heart" class="h-3.5 w-3.5 ${isFav ? 'fill-current' : ''}"></i>
+              </button>
+              <div class="absolute inset-x-2.5 bottom-2.5">
+                <p class="truncate text-xs font-semibold text-white">${w.title}</p>
+                <p class="text-[10px] text-zinc-400">${w.category}</p>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+      lucide.createIcons();
+    }
+
+    function openCategoryPage(cat) {
+      state.activeCatPage = cat;
+      renderCategoryPage(cat);
+      const page = document.getElementById('categoryPage');
+      page.classList.remove('hidden');
+      page.classList.add('flex');
+      page.scrollTop = 0;
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeCategoryPage() {
+      state.activeCatPage = null;
+      const page = document.getElementById('categoryPage');
+      page.classList.add('hidden');
+      page.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
     }
 
     function initApp() {
@@ -679,10 +789,16 @@
       track.addEventListener('click', e => {
         const slide = e.target.closest('[data-hero-cat]');
         if (!slide) return;
-        state.category = slide.dataset.heroCat;
-        renderCategories();
-        renderGallery();
-        document.getElementById('sectionTitle').scrollIntoView({ behavior: 'smooth' });
+        openCategoryPage(slide.dataset.heroCat);
+      });
+
+      document.getElementById('closeCategoryPageBtn').addEventListener('click', closeCategoryPage);
+
+      document.getElementById('catPageGrid').addEventListener('click', e => {
+        const f = e.target.closest('[data-fav-id]');
+        if (f) { e.stopPropagation(); toggleFavorite(f.dataset.favId); return; }
+        const card = e.target.closest('[data-open-id]');
+        if (card) openPreview(card.dataset.openId);
       });
 
       document.getElementById('heroDots').addEventListener('click', e => {
@@ -730,15 +846,18 @@
         btn.addEventListener('click', () => {
           const nav = btn.dataset.nav;
           if (nav === 'home') {
+            closeCategoryPage();
             state.category = 'All'; renderCategories(); renderGallery();
             window.scrollTo({ top: 0, behavior: 'smooth' });
           } else if (nav === 'explore') {
+            closeCategoryPage();
             searchWrap.classList.remove('hidden'); searchInput.focus();
           } else if (nav === 'studio') {
             document.getElementById('generatorModal').classList.remove('hidden');
             document.getElementById('generatorModal').classList.add('flex');
             renderGeneratorCanvas();
           } else if (nav === 'saved') {
+            closeCategoryPage();
             state.category = 'Saved'; renderCategories(); renderGallery();
           }
         });
