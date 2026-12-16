@@ -200,7 +200,7 @@
         <i data-lucide="sparkles" class="h-6 w-6"></i>
       </div>
       <h3 class="text-sm font-bold text-white">No wallpapers here yet</h3>
-      <p class="mt-1 max-w-xs text-xs text-zinc-400">Add wallpapers via <code class="text-violet-300">wallpapers.json</code> or tap <b>Studio</b> below to create a custom gradient wallpaper.</p>
+      <p class="mt-1 max-w-xs text-xs text-zinc-400">Upload images to <code class="text-violet-300">cars</code>, <code class="text-violet-300">anime</code>, <code class="text-violet-300">space</code>, or <code class="text-violet-300">jungle</code> folders on GitHub — they appear automatically!</p>
       <button id="resetFiltersBtn" type="button" class="mt-4 rounded-full glass-pill px-4 py-1.5 text-xs font-semibold text-white">Show All</button>
     </div>
   </main>
@@ -551,25 +551,82 @@
       });
     }
 
+    function formatWallpaperTitle(filename) {
+      return filename
+        .replace(/\.[^/.]+$/, '')
+        .replace(/[-_]+/g, ' ')
+        .trim()
+        .replace(/\b\w/g, c => c.toUpperCase()) || 'RG X Wallpaper';
+    }
+
     async function loadRemoteWallpapers() {
-      const base = 'https://raw.githubusercontent.com/rakshutgothwal-code/RG-X-WALLPAPER-/main/';
+      const repo = 'rakshutgothwal-code/RG-X-WALLPAPER-';
+      const rawBase = `https://raw.githubusercontent.com/${repo}/main/`;
+      const apiBase = `https://api.github.com/repos/${repo}/contents/`;
+      const folders = ['cars', 'anime', 'space', 'jungle', 'cyberpunk', 'abstract'];
+      const added = [];
+      const existingSrc = new Set(state.wallpapers.map(w => w.src));
+
+      // 1. Auto-sync every image inside category folders on GitHub
+      const folderPromises = folders.map(async folder => {
+        try {
+          const res = await fetch(apiBase + folder);
+          if (!res.ok) return [];
+          const files = await res.json();
+          if (!Array.isArray(files)) return [];
+          const catName = folder.charAt(0).toUpperCase() + folder.slice(1);
+          return files
+            .filter(f => f && f.type === 'file' && /\.(jpg|jpeg|png|webp|gif)$/i.test(f.name))
+            .map(f => ({
+              id: 'gh_' + folder + '_' + f.name,
+              title: formatWallpaperTitle(f.name),
+              category: catName,
+              palette: ['#7C3AED', '#06B6D4', '#18181B'],
+              tags: [folder, 'android', 'hd'],
+              src: f.download_url || (rawBase + folder + '/' + encodeURIComponent(f.name))
+            }));
+        } catch (e) {
+          return [];
+        }
+      });
+
+      const results = await Promise.all(folderPromises);
+      results.flat().forEach(item => {
+        if (!existingSrc.has(item.src)) {
+          existingSrc.add(item.src);
+          added.push(item);
+        }
+      });
+
+      // 2. Also load wallpapers.json if present
       try {
-        const res = await fetch(base + 'wallpapers.json?t=' + Date.now());
-        if (!res.ok) return;
-        const list = await res.json();
-        if (!Array.isArray(list) || !list.length) return;
-        const mapped = list.filter(x => x && x.src).map((x, idx) => ({
-          id: x.id || ('r_' + idx),
-          title: x.title || 'RG X Wallpaper',
-          category: x.category || 'Anime',
-          palette: x.palette || ['#7C3AED', '#06B6D4', '#18181B'],
-          tags: x.tags || [String(x.category || 'anime').toLowerCase()],
-          src: x.src.startsWith('http') ? x.src : base + x.src.replace(/^\.?\//, '')
-        }));
-        state.wallpapers = [...mapped.reverse(), ...state.wallpapers];
+        const res = await fetch(rawBase + 'wallpapers.json?t=' + Date.now());
+        if (res.ok) {
+          const list = await res.json();
+          if (Array.isArray(list)) {
+            list.filter(x => x && x.src).forEach((x, idx) => {
+              const src = x.src.startsWith('http') ? x.src : rawBase + x.src.replace(/^\.?\//, '');
+              if (!existingSrc.has(src)) {
+                existingSrc.add(src);
+                added.push({
+                  id: x.id || ('r_' + idx),
+                  title: x.title || 'RG X Wallpaper',
+                  category: x.category || 'Anime',
+                  palette: x.palette || ['#7C3AED', '#06B6D4', '#18181B'],
+                  tags: x.tags || [String(x.category || 'anime').toLowerCase()],
+                  src
+                });
+              }
+            });
+          }
+        }
+      } catch (e) {}
+
+      if (added.length > 0) {
+        state.wallpapers = [...added, ...state.wallpapers];
         renderCategories();
         renderGallery();
-      } catch (e) {}
+      }
     }
 
     function renderGeneratorCanvas() {
