@@ -60,7 +60,7 @@
 <body class="min-h-screen bg-black text-zinc-100 antialiased pb-24 selection:bg-violet-500/30">
 
   <!-- Top AMOLED Header -->
-  <header class="sticky top-0 z-40 bg-black/85 backdrop-blur-xl border-b border-white/[0.06]">
+  <header style="padding-top: max(env(safe-area-inset-top, 0px), 36px);" class="sticky top-0 z-40 bg-black/85 backdrop-blur-xl border-b border-white/[0.06]">
     <div class="mx-auto flex max-w-2xl items-center justify-between px-4 py-3">
       <div class="flex items-center gap-2.5">
         <img src="icon-512.png" alt="RG X" class="h-9 w-9 rounded-xl object-cover ring-1 ring-violet-500/40" />
@@ -206,7 +206,7 @@
   </main>
 
   <!-- Frosted Glass Bottom Navigation Bar -->
-  <nav class="fixed inset-x-0 bottom-0 z-40 glass-bar">
+  <nav style="padding-bottom: max(env(safe-area-inset-bottom, 0px), 14px);" class="fixed inset-x-0 bottom-0 z-40 glass-bar">
     <div class="mx-auto flex max-w-md items-center justify-around py-2.5 px-2">
       <button type="button" data-nav="home" class="nav-btn flex flex-col items-center gap-0.5 text-white transition">
         <i data-lucide="home" class="h-5 w-5"></i>
