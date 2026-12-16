@@ -1033,6 +1033,43 @@
       return '#' + Math.floor(Math.random() * 16777215).toString(16).padStart(6, '0');
     }
 
+    async function loadRemoteWallpapers() {
+      const base = 'https://raw.githubusercontent.com/rakshutgothwal-code/RG-X-WALLPAPER-/main/';
+      try {
+        const res = await fetch(base + 'wallpapers.json?t=' + Date.now());
+        if (!res.ok) return;
+        const list = await res.json();
+        if (!Array.isArray(list) || list.length === 0) return;
+        const existingSrc = new Set(state.wallpapers.map(w => w.src));
+        const mapped = list
+          .filter(item => item && item.src)
+          .map((item, idx) => {
+            const rawSrc = item.src.startsWith('http') ? item.src : base + item.src.replace(/^\.?\//, '');
+            return {
+              id: item.id || ('remote_' + idx + '_' + Date.now()),
+              title: item.title || 'RG X Wallpaper',
+              category: item.category || 'Anime',
+              orientation: item.orientation === 'desktop' ? 'desktop' : 'mobile',
+              resolution: item.resolution || (item.orientation === 'desktop' ? 'Desktop HD' : 'Mobile HD'),
+              author: item.author || 'RG X Studio',
+              likes: typeof item.likes === 'number' ? item.likes : 100,
+              palette: Array.isArray(item.palette) && item.palette.length ? item.palette : ['#7C3AED', '#06B6D4', '#18181B'],
+              tags: Array.isArray(item.tags) ? item.tags : [String(item.category || 'anime').toLowerCase()],
+              src: rawSrc,
+              createdAt: 1000 + idx
+            };
+          })
+          .filter(item => !existingSrc.has(item.src));
+        if (mapped.length > 0) {
+          state.wallpapers = [...mapped.reverse(), ...state.wallpapers];
+          renderCategories();
+          renderGallery();
+        }
+      } catch (e) {
+        // Offline or wallpapers.json not created yet; silently keep built-in wallpapers
+      }
+    }
+
     function initApp() {
       state.favorites = loadFavorites();
 
@@ -1067,6 +1104,7 @@
       ];
 
       state.wallpapers = [...INITIAL_WALLPAPERS, ...extra];
+      loadRemoteWallpapers();
 
       renderCategories();
       renderGallery();
