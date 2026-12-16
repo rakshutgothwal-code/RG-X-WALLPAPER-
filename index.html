@@ -20,17 +20,48 @@
     };
   </script>
   <style>
-    body { font-family: 'Inter', system-ui, sans-serif; background-color: #09090b; color: #f4f4f5; }
+    html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+    body { font-family: 'Inter', system-ui, sans-serif; background-color: #09090b; color: #f4f4f5; overscroll-behavior-y: contain; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .card-anim { animation: fadeUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    button, a, article { -webkit-tap-highlight-color: transparent; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .glass { background: rgba(24, 24, 27, 0.75); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+    .glass {
+      background: rgba(18, 18, 24, 0.58);
+      backdrop-filter: blur(22px) saturate(170%);
+      -webkit-backdrop-filter: blur(22px) saturate(170%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+    .glass-card {
+      background: rgba(24, 24, 32, 0.48);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
     input[type="range"] { accent-color: #8b5cf6; }
   </style>
 <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#09090b" />
   <link rel="icon" type="image/png" href="icon-512.png" />
 </head>
-<body class="min-h-screen bg-zinc-950 text-zinc-100 antialiased selection:bg-violet-500/30">
+<body class="relative min-h-screen bg-zinc-950 text-zinc-100 antialiased selection:bg-violet-500/30 overflow-x-hidden">
+  <!-- Ambient Glassmorphism Glow Orbs -->
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div class="absolute -left-24 -top-24 h-80 w-80 rounded-full bg-violet-600/25 blur-[110px]"></div>
+    <div class="absolute -right-24 top-1/3 h-80 w-80 rounded-full bg-cyan-500/20 blur-[120px]"></div>
+    <div class="absolute bottom-0 left-1/3 h-72 w-72 rounded-full bg-fuchsia-600/15 blur-[120px]"></div>
+  </div>
 
   <!-- Header -->
   <header class="sticky top-0 z-40 border-b border-zinc-800/80 glass">
@@ -47,7 +78,7 @@
           id="searchInput"
           type="text"
           placeholder="Search nature, neon, minimal, 4K..."
-          class="w-full rounded-xl border border-zinc-800 bg-zinc-900/90 py-2 pl-9 pr-8 text-sm text-zinc-100 placeholder-zinc-500 outline-none transition focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20"
+          class="w-full rounded-xl glass-pill py-2 pl-9 pr-8 text-sm text-zinc-100 placeholder-zinc-500 outline-none transition focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20"
         />
         <button id="clearSearchBtn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white" aria-label="Clear search">
           <i data-lucide="x" class="h-4 w-4"></i>
@@ -75,15 +106,7 @@
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
-        <div class="flex rounded-lg border border-zinc-800 bg-zinc-900 p-0.5 text-xs" id="orientationFilter">
-          <button type="button" data-orient="all" class="orient-btn rounded-md px-2.5 py-1 font-medium bg-zinc-800 text-white transition">All</button>
-          <button type="button" data-orient="mobile" class="orient-btn rounded-md px-2.5 py-1 font-medium text-zinc-400 hover:text-white transition flex items-center gap-1">
-            <i data-lucide="smartphone" class="h-3 w-3"></i> Mobile
-          </button>
-          <button type="button" data-orient="desktop" class="orient-btn rounded-md px-2.5 py-1 font-medium text-zinc-400 hover:text-white transition flex items-center gap-1">
-            <i data-lucide="monitor" class="h-3 w-3"></i> Desktop
-          </button>
-        </div>
+
 
         <select id="sortSelect" class="rounded-lg border border-zinc-800 bg-zinc-900 px-2.5 py-1.5 text-xs font-medium text-zinc-200 outline-none focus:border-violet-500">
           <option value="featured">Featured</option>
@@ -101,7 +124,7 @@
       <p id="resultsCount">Showing 0 wallpapers</p>
       <p class="flex items-center gap-1.5">
         <span class="inline-block h-2 w-2 rounded-full bg-emerald-400"></span>
-        Click any wallpaper to preview on Phone/Desktop mockup &amp; customize filters
+        Tap any wallpaper to preview on Phone lockscreen &amp; customize filters
       </p>
     </div>
 
@@ -125,7 +148,7 @@
 
   <!-- Preview & Studio Modal -->
   <div id="previewModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-3 backdrop-blur-sm sm:p-6" role="dialog" aria-modal="true">
-    <div class="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950 shadow-2xl lg:flex-row">
+    <div class="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl glass-card shadow-2xl lg:flex-row">
       <!-- Close Button -->
       <button id="closePreviewBtn" type="button" class="absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-zinc-900/90 text-zinc-300 border border-zinc-700 hover:bg-zinc-800 hover:text-white transition" aria-label="Close preview">
         <i data-lucide="x" class="h-5 w-5"></i>
@@ -139,9 +162,7 @@
           <button type="button" data-mockup="phone" class="mockup-btn rounded-lg px-3 py-1.5 font-medium text-zinc-400 hover:text-white transition flex items-center gap-1">
             <i data-lucide="smartphone" class="h-3.5 w-3.5"></i> Phone
           </button>
-          <button type="button" data-mockup="desktop" class="mockup-btn rounded-lg px-3 py-1.5 font-medium text-zinc-400 hover:text-white transition flex items-center gap-1">
-            <i data-lucide="monitor" class="h-3.5 w-3.5"></i> Desktop
-          </button>
+
         </div>
 
         <!-- Stage Container -->
@@ -207,7 +228,7 @@
           </div>
 
           <!-- Studio Adjustments -->
-          <div class="space-y-3 rounded-xl border border-zinc-800/90 bg-zinc-900/50 p-3.5">
+          <div class="space-y-3 rounded-xl glass-pill p-3.5">
             <div class="flex items-center justify-between">
               <p class="text-xs font-semibold uppercase tracking-wider text-zinc-300 flex items-center gap-1.5">
                 <i data-lucide="sliders" class="h-3.5 w-3.5 text-violet-400"></i> Studio Adjust
@@ -262,7 +283,7 @@
 
   <!-- Gradient Wallpaper Generator Modal -->
   <div id="generatorModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm" role="dialog" aria-modal="true">
-    <div class="w-full max-w-2xl overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950 shadow-2xl">
+    <div class="w-full max-w-2xl overflow-hidden rounded-2xl glass-card shadow-2xl">
       <div class="flex items-center justify-between border-b border-zinc-800 px-5 py-4">
         <div class="flex items-center gap-2">
           <i data-lucide="wand-2" class="h-5 w-5 text-violet-400"></i>
@@ -285,13 +306,7 @@
               <input id="genTitle" type="text" value="Aurora Silk" class="w-full rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-2 text-sm text-white outline-none focus:border-violet-500" />
             </div>
 
-            <div>
-              <label class="block text-xs font-medium text-zinc-400 mb-1">Orientation</label>
-              <div class="grid grid-cols-2 gap-2">
-                <button type="button" data-gen-orient="mobile" class="gen-orient-btn rounded-lg border border-violet-500 bg-violet-500/15 py-1.5 text-xs font-semibold text-violet-200">Mobile (9:16)</button>
-                <button type="button" data-gen-orient="desktop" class="gen-orient-btn rounded-lg border border-zinc-800 bg-zinc-900 py-1.5 text-xs font-semibold text-zinc-400">Desktop (16:9)</button>
-              </div>
-            </div>
+
 
             <div>
               <label class="block text-xs font-medium text-zinc-400 mb-1.5">Colors</label>
@@ -326,320 +341,7 @@
 
   <script>
     // Initial curated wallpapers (AI-generated + Procedural)
-    const INITIAL_WALLPAPERS = [
-      {
-        id: 'w1',
-        title: 'Alpine Golden Sunrise',
-        category: 'Nature',
-        orientation: 'desktop',
-        resolution: '2720 × 1530',
-        author: 'RG X Studio',
-        likes: 342,
-        palette: ['#E8A87C', '#4A6B53', '#2B3A42', '#F5D5B8'],
-        tags: ['mountain', 'lake', 'sunrise', 'forest', 'nature'],
-        src: 'alpine.jpg',
-        createdAt: 6
-      },
-      {
-        id: 'w2',
-        title: 'Iridescent Liquid Glass',
-        category: 'Abstract',
-        orientation: 'mobile',
-        resolution: '1530 × 2720',
-        author: 'RG X Studio',
-        likes: 518,
-        palette: ['#0B0F19', '#38BDF8', '#A855F7', '#E0E7FF'],
-        tags: ['3d', 'glass', 'neon', 'dark', 'abstract', 'amoled'],
-        src: 'liquid-glass.jpg',
-        createdAt: 5
-      },
-      {
-        id: 'w3',
-        title: 'Turquoise Ring Nebula',
-        category: 'Space',
-        orientation: 'desktop',
-        resolution: '2720 × 1530',
-        author: 'RG X Studio',
-        likes: 489,
-        palette: ['#090D16', '#14B8A6', '#DB2777', '#FDE047'],
-        tags: ['space', 'galaxy', 'planet', 'stars', 'nebula'],
-        src: 'nebula.jpg',
-        createdAt: 4
-      },
-      {
-        id: 'w4',
-        title: 'Cyberpunk Neon Rain',
-        category: 'Cyberpunk',
-        orientation: 'mobile',
-        resolution: '1530 × 2720',
-        author: 'RG X Studio',
-        likes: 624,
-        palette: ['#111827', '#06B6D4', '#EC4899', '#3B82F6'],
-        tags: ['cyberpunk', 'city', 'rain', 'neon', 'night'],
-        src: 'cyberpunk.jpg',
-        createdAt: 3
-      },
-      {
-        id: 'w5',
-        title: 'Pastel Desert Dunes',
-        category: 'Minimal',
-        orientation: 'mobile',
-        resolution: '1530 × 2720',
-        author: 'RG X Studio',
-        likes: 275,
-        palette: ['#D9A07E', '#F3D5C0', '#9D6B53', '#E2D4E0'],
-        tags: ['minimal', 'desert', 'pastel', 'sand', 'calm'],
-        src: 'dunes.jpg',
-        createdAt: 2
-      },
-      {
-        id: 'w6',
-        title: 'Sunset City Overlook',
-        category: 'Anime',
-        orientation: 'desktop',
-        resolution: '2720 × 1530',
-        author: 'RG X Studio',
-        likes: 412,
-        palette: ['#F97316', '#FDBA74', '#374151', '#1E293B'],
-        tags: ['anime', 'sunset', 'lofi', 'city', 'cozy'],
-        src: 'anime-sunset.jpg',
-        createdAt: 1
-      },
-      {
-        id: 'd1',
-        title: 'Astronaut',
-        category: 'Space',
-        orientation: 'desktop',
-        resolution: 'Desktop HD',
-        author: 'D3Ext / aesthetic-wallpapers',
-        likes: 428,
-        palette: ['#0F172A', '#38BDF8', '#94A3B8', '#F8FAFC'],
-        tags: ['astronaut', 'space', 'aesthetic', 'desktop'],
-        src: 'https://raw.githubusercontent.com/D3Ext/aesthetic-wallpapers/main/images/astronaut.jpg',
-        createdAt: 24
-      },
-      {
-        id: 'd2',
-        title: 'Colorful Planets',
-        category: 'Space',
-        orientation: 'desktop',
-        resolution: 'Desktop HD',
-        author: 'D3Ext / aesthetic-wallpapers',
-        likes: 391,
-        palette: ['#2E3440', '#88C0D0', '#B48EAD', '#EBCB8B'],
-        tags: ['nord', 'planets', 'space', 'minimal'],
-        src: 'https://raw.githubusercontent.com/D3Ext/aesthetic-wallpapers/main/images/colorful-planets.jpg',
-        createdAt: 23
-      },
-      {
-        id: 'd3',
-        title: 'Ocean with Cloud',
-        category: 'Nature',
-        orientation: 'desktop',
-        resolution: 'Desktop HD',
-        author: 'D3Ext / aesthetic-wallpapers',
-        likes: 365,
-        palette: ['#1E3A5F', '#60A5FA', '#E0F2FE', '#94A3B8'],
-        tags: ['ocean', 'cloud', 'nature', 'calm'],
-        src: 'https://raw.githubusercontent.com/D3Ext/aesthetic-wallpapers/main/images/ocean_with_cloud.png',
-        createdAt: 22
-      },
-      {
-        id: 'd4',
-        title: 'Fantasy Woods',
-        category: 'Nature',
-        orientation: 'desktop',
-        resolution: 'Desktop HD',
-        author: 'D3Ext / aesthetic-wallpapers',
-        likes: 410,
-        palette: ['#14532D', '#22C55E', '#A7F3D0', '#064E3B'],
-        tags: ['fantasy', 'woods', 'forest', 'nature'],
-        src: 'https://raw.githubusercontent.com/D3Ext/aesthetic-wallpapers/main/images/fantasy-woods.jpg',
-        createdAt: 21
-      },
-      {
-        id: 'd5',
-        title: 'Cute Town Dark',
-        category: 'Anime',
-        orientation: 'desktop',
-        resolution: 'Desktop HD',
-        author: 'D3Ext / aesthetic-wallpapers',
-        likes: 472,
-        palette: ['#18181B', '#6366F1', '#F472B6', '#FDE047'],
-        tags: ['town', 'dark', 'aesthetic', 'night'],
-        src: 'https://raw.githubusercontent.com/D3Ext/aesthetic-wallpapers/main/images/cute-town-dark.png',
-        createdAt: 20
-      },
-      {
-        id: 'd6',
-        title: 'Yellow Kyoto',
-        category: 'Anime',
-        orientation: 'desktop',
-        resolution: 'Desktop HD',
-        author: 'D3Ext / aesthetic-wallpapers',
-        likes: 504,
-        palette: ['#F59E0B', '#FEF3C7', '#374151', '#111827'],
-        tags: ['kyoto', 'japan', 'city', 'yellow', 'aesthetic'],
-        src: 'https://raw.githubusercontent.com/D3Ext/aesthetic-wallpapers/main/images/yellow_kyoto.jpg',
-        createdAt: 19
-      },
-      {
-        id: 'd7',
-        title: 'Dark Samurai Mobile',
-        category: 'Cyberpunk',
-        orientation: 'mobile',
-        resolution: 'Mobile HD',
-        author: 'D3Ext / aesthetic-wallpapers',
-        likes: 589,
-        palette: ['#09090B', '#DC2626', '#71717A', '#FAFAFA'],
-        tags: ['samurai', 'dark', 'mobile', 'amoled'],
-        src: 'https://raw.githubusercontent.com/D3Ext/aesthetic-wallpapers/main/images/dark_samurai_mobile.jpg',
-        createdAt: 18
-      },
-      {
-        id: 'd8',
-        title: 'Astronaut Mobile',
-        category: 'Space',
-        orientation: 'mobile',
-        resolution: 'Mobile HD',
-        author: 'D3Ext / aesthetic-wallpapers',
-        likes: 451,
-        palette: ['#0F172A', '#3B82F6', '#E2E8F0', '#1E293B'],
-        tags: ['astronaut', 'space', 'mobile'],
-        src: 'https://raw.githubusercontent.com/D3Ext/aesthetic-wallpapers/main/images/astronaut-mobile.png',
-        createdAt: 17
-      },
-      {
-        id: 'd9',
-        title: 'Android Sakura',
-        category: 'Anime',
-        orientation: 'mobile',
-        resolution: 'Mobile HD',
-        author: 'D3Ext / aesthetic-wallpapers',
-        likes: 530,
-        palette: ['#F472B6', '#FBCFE8', '#1F2937', '#831843'],
-        tags: ['sakura', 'pink', 'mobile', 'aesthetic'],
-        src: 'https://raw.githubusercontent.com/D3Ext/aesthetic-wallpapers/main/images/android-sakura.jpg',
-        createdAt: 16
-      },
-      {
-        id: 'd10',
-        title: 'Wavy Dark',
-        category: 'Abstract',
-        orientation: 'mobile',
-        resolution: 'Mobile HD',
-        author: 'D3Ext / aesthetic-wallpapers',
-        likes: 382,
-        palette: ['#09090B', '#27272A', '#52525B', '#A1A1AA'],
-        tags: ['waves', 'dark', 'amoled', 'abstract'],
-        src: 'https://raw.githubusercontent.com/D3Ext/aesthetic-wallpapers/main/images/wavy_dark.png',
-        createdAt: 15
-      },
-      {
-        id: 'd11',
-        title: 'Mobile Gradient',
-        category: 'Minimal',
-        orientation: 'mobile',
-        resolution: 'Mobile HD',
-        author: 'D3Ext / aesthetic-wallpapers',
-        likes: 315,
-        palette: ['#6366F1', '#EC4899', '#8B5CF6', '#1E1B4B'],
-        tags: ['gradient', 'minimal', 'mobile'],
-        src: 'https://raw.githubusercontent.com/D3Ext/aesthetic-wallpapers/main/images/mobile-gradient.png',
-        createdAt: 14
-      },
-      {
-        id: 'd12',
-        title: 'Android Dark Lines',
-        category: 'Minimal',
-        orientation: 'mobile',
-        resolution: 'Mobile HD',
-        author: 'D3Ext / aesthetic-wallpapers',
-        likes: 348,
-        palette: ['#09090B', '#18181B', '#3F3F46', '#D4D4D8'],
-        tags: ['dark', 'lines', 'minimal', 'amoled'],
-        src: 'https://raw.githubusercontent.com/D3Ext/aesthetic-wallpapers/main/images/android-dark-lines.jpg',
-        createdAt: 13
-      },
-      {
-        id: 'd13',
-        title: 'Catppuccin Rainbow Arch',
-        category: 'Unix',
-        orientation: 'desktop',
-        resolution: 'Desktop HD',
-        author: 'D3Ext / aesthetic-wallpapers',
-        likes: 612,
-        palette: ['#1E1E2E', '#CBA6F7', '#89B4FA', '#F38BA8'],
-        tags: ['arch', 'linux', 'catppuccin', 'unix', 'ricing'],
-        src: 'https://raw.githubusercontent.com/D3Ext/aesthetic-wallpapers/main/images/catppuccin-rainbow-arch.png',
-        createdAt: 12
-      },
-      {
-        id: 'd14',
-        title: 'Arch Nord Dark',
-        category: 'Unix',
-        orientation: 'desktop',
-        resolution: 'Desktop HD',
-        author: 'D3Ext / aesthetic-wallpapers',
-        likes: 540,
-        palette: ['#2E3440', '#3B4252', '#88C0D0', '#ECEFF4'],
-        tags: ['arch', 'nord', 'linux', 'unix'],
-        src: 'https://raw.githubusercontent.com/D3Ext/aesthetic-wallpapers/main/images/arch-nord-dark.png',
-        createdAt: 11
-      },
-      {
-        id: 'd15',
-        title: 'Tux Magenta Pink',
-        category: 'Unix',
-        orientation: 'desktop',
-        resolution: 'Desktop HD',
-        author: 'D3Ext / aesthetic-wallpapers',
-        likes: 329,
-        palette: ['#18181B', '#EC4899', '#D946EF', '#F4F4F5'],
-        tags: ['linux', 'tux', 'magenta', 'unix'],
-        src: 'https://raw.githubusercontent.com/D3Ext/aesthetic-wallpapers/main/images/tux-magenta-pink.png',
-        createdAt: 10
-      },
-      {
-        id: 'd16',
-        title: 'Ubuntu Magenta Blue',
-        category: 'Unix',
-        orientation: 'desktop',
-        resolution: 'Desktop HD',
-        author: 'D3Ext / aesthetic-wallpapers',
-        likes: 298,
-        palette: ['#2C001E', '#E95420', '#77216F', '#3B82F6'],
-        tags: ['ubuntu', 'linux', 'unix', 'gradient'],
-        src: 'https://raw.githubusercontent.com/D3Ext/aesthetic-wallpapers/main/images/ubuntu-magenta-blue.png',
-        createdAt: 9
-      },
-      {
-        id: 'd17',
-        title: 'NixOS Declarative',
-        category: 'Unix',
-        orientation: 'desktop',
-        resolution: 'Desktop HD',
-        author: 'D3Ext / aesthetic-wallpapers',
-        likes: 415,
-        palette: ['#1E293B', '#5277C3', '#7EBAE4', '#F8FAFC'],
-        tags: ['nixos', 'linux', 'unix'],
-        src: 'https://raw.githubusercontent.com/D3Ext/aesthetic-wallpapers/main/images/nixos-declarative.jpg',
-        createdAt: 8
-      },
-      {
-        id: 'd18',
-        title: 'Fedora Snake',
-        category: 'Unix',
-        orientation: 'desktop',
-        resolution: 'Desktop HD',
-        author: 'D3Ext / aesthetic-wallpapers',
-        likes: 307,
-        palette: ['#0F172A', '#294172', '#3C6EB4', '#E2E8F0'],
-        tags: ['fedora', 'linux', 'unix'],
-        src: 'https://raw.githubusercontent.com/D3Ext/aesthetic-wallpapers/main/images/fedora_snake.png',
-        createdAt: 7
-      }
-    ];
+    const INITIAL_WALLPAPERS = [];
 
     // Generate 2 extra procedural mesh wallpapers on init so gallery feels rich
     function createGradientDataUrl(c1, c2, c3, orient) {
@@ -775,7 +477,7 @@
             class="cat-btn shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
               active
                 ? 'bg-violet-600 text-white shadow-sm shadow-violet-600/30'
-                : 'bg-zinc-900 text-zinc-400 border border-zinc-800 hover:text-white hover:border-zinc-700'
+                : 'glass-pill text-zinc-300 hover:text-white hover:bg-white/10'
             }"
           >${cat}${favCount}</button>
         `;
@@ -805,7 +507,7 @@
         const isFav = state.favorites.includes(w.id);
         const aspectClass = w.orientation === 'mobile' ? 'aspect-[3/4]' : 'aspect-[16/10]';
         return `
-          <article class="group relative flex flex-col overflow-hidden rounded-2xl border border-zinc-800/80 bg-zinc-900/50 transition hover:border-zinc-700 hover:shadow-xl hover:shadow-black/40">
+          <article class="card-anim group relative flex flex-col overflow-hidden rounded-2xl glass-card transition-all duration-300 ease-out active:scale-[0.98] hover:border-white/25 hover:shadow-2xl hover:shadow-violet-950/40">
             <div class="relative ${aspectClass} w-full overflow-hidden bg-zinc-900 cursor-pointer" data-open-id="${w.id}">
               <img
                 src="${w.src}"
@@ -818,7 +520,7 @@
               <!-- Top Badges -->
               <div class="absolute left-3 top-3 flex items-center gap-1.5">
                 <span class="rounded-md bg-black/60 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-zinc-100 backdrop-blur-md">
-                  ${w.orientation === 'mobile' ? '9:16 Mobile' : '16:9 Desktop'}
+                  Android HD
                 </span>
               </div>
 
@@ -1073,37 +775,7 @@
     function initApp() {
       state.favorites = loadFavorites();
 
-      // Add 2 procedural mesh wallpapers to initial set
-      const extra = [
-        {
-          id: 'w7',
-          title: 'Aurora Borealis Mesh',
-          category: 'Abstract',
-          orientation: 'mobile',
-          resolution: '1440 × 2560',
-          author: 'RG X Generator',
-          likes: 194,
-          palette: ['#7C3AED', '#06B6D4', '#10B981', '#09090B'],
-          tags: ['gradient', 'mesh', 'aurora', 'minimal', 'amoled'],
-          src: createGradientDataUrl('#7C3AED', '#06B6D4', '#10B981', 'mobile'),
-          createdAt: 0
-        },
-        {
-          id: 'w8',
-          title: 'Solar Flare Horizon',
-          category: 'Minimal',
-          orientation: 'desktop',
-          resolution: '2560 × 1440',
-          author: 'RG X Generator',
-          likes: 162,
-          palette: ['#F97316', '#EC4899', '#6366F1', '#09090B'],
-          tags: ['gradient', 'minimal', 'warm', 'desktop'],
-          src: createGradientDataUrl('#F97316', '#EC4899', '#6366F1', 'desktop'),
-          createdAt: -1
-        }
-      ];
-
-      state.wallpapers = [...INITIAL_WALLPAPERS, ...extra];
+      state.wallpapers = [...INITIAL_WALLPAPERS];
       loadRemoteWallpapers();
 
       renderCategories();
@@ -1120,18 +792,7 @@
         renderGallery();
       });
 
-      document.getElementById('orientationFilter').addEventListener('click', e => {
-        const btn = e.target.closest('.orient-btn');
-        if (!btn) return;
-        state.orientation = btn.dataset.orient;
-        document.querySelectorAll('.orient-btn').forEach(b => {
-          const active = b.dataset.orient === state.orientation;
-          b.className = `orient-btn rounded-md px-2.5 py-1 font-medium transition flex items-center gap-1 ${
-            active ? 'bg-zinc-800 text-white' : 'text-zinc-400 hover:text-white'
-          }`;
-        });
-        renderGallery();
-      });
+
 
       document.getElementById('sortSelect').addEventListener('change', e => {
         state.sort = e.target.value;
@@ -1159,12 +820,7 @@
         state.search = '';
         searchInput.value = '';
         clearSearchBtn.classList.add('hidden');
-        document.querySelectorAll('.orient-btn').forEach(b => {
-          const active = b.dataset.orient === 'all';
-          b.className = `orient-btn rounded-md px-2.5 py-1 font-medium transition flex items-center gap-1 ${
-            active ? 'bg-zinc-800 text-white' : 'text-zinc-400 hover:text-white'
-          }`;
-        });
+
         renderCategories();
         renderGallery();
       });
