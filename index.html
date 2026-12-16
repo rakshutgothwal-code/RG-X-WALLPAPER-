@@ -2,8 +2,11 @@
 <html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>RG X WALLPAPER</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" type="image/png" href="icon-512.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -12,483 +15,407 @@
   <script>
     tailwind.config = {
       darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
-        }
-      }
+      theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] } } }
     };
   </script>
   <style>
     html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
-    body { font-family: 'Inter', system-ui, sans-serif; background-color: #09090b; color: #f4f4f5; overscroll-behavior-y: contain; }
+    body { font-family: 'Inter', system-ui, sans-serif; background-color: #000000; color: #f4f4f5; overscroll-behavior-y: contain; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .glass-bar {
+      background: rgba(12, 12, 16, 0.72);
+      backdrop-filter: blur(22px) saturate(170%);
+      -webkit-backdrop-filter: blur(22px) saturate(170%);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .glass-modal {
+      background: rgba(14, 14, 18, 0.86);
+      backdrop-filter: blur(24px) saturate(170%);
+      -webkit-backdrop-filter: blur(24px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .hero-track {
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+    .hero-slide {
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(10px) scale(0.98); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
-    .card-anim { animation: fadeUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
-    button, a, article { -webkit-tap-highlight-color: transparent; }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .glass {
-      background: rgba(18, 18, 24, 0.58);
-      backdrop-filter: blur(22px) saturate(170%);
-      -webkit-backdrop-filter: blur(22px) saturate(170%);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 10px 30px rgba(0, 0, 0, 0.45);
-    }
-    .glass-card {
-      background: rgba(24, 24, 32, 0.48);
-      backdrop-filter: blur(18px) saturate(160%);
-      -webkit-backdrop-filter: blur(18px) saturate(160%);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 12px 32px rgba(0, 0, 0, 0.45);
-    }
-    .glass-pill {
-      background: rgba(255, 255, 255, 0.06);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-    }
+    .card-anim { animation: fadeUp 0.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
     input[type="range"] { accent-color: #8b5cf6; }
   </style>
-<link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#09090b" />
-  <link rel="icon" type="image/png" href="icon-512.png" />
 </head>
-<body class="relative min-h-screen bg-zinc-950 text-zinc-100 antialiased selection:bg-violet-500/30 overflow-x-hidden">
-  <!-- Ambient Glassmorphism Glow Orbs -->
-  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-    <div class="absolute -left-24 -top-24 h-80 w-80 rounded-full bg-violet-600/25 blur-[110px]"></div>
-    <div class="absolute -right-24 top-1/3 h-80 w-80 rounded-full bg-cyan-500/20 blur-[120px]"></div>
-    <div class="absolute bottom-0 left-1/3 h-72 w-72 rounded-full bg-fuchsia-600/15 blur-[120px]"></div>
-  </div>
+<body class="min-h-screen bg-black text-zinc-100 antialiased pb-24 selection:bg-violet-500/30">
 
-  <!-- Header -->
-  <header class="sticky top-0 z-40 border-b border-zinc-800/80 glass">
-    <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-      <div class="flex items-center gap-2.5 shrink-0">
-        <img src="icon-512.png" alt="RG X Logo" class="h-10 w-10 rounded-xl object-cover shadow-lg shadow-violet-500/20 ring-1 ring-violet-500/40" />
-        <h1 class="text-base font-extrabold tracking-wide text-white sm:text-lg leading-none">RG X</h1>
+  <!-- Top AMOLED Header -->
+  <header class="sticky top-0 z-40 bg-black/85 backdrop-blur-xl border-b border-white/[0.06]">
+    <div class="mx-auto flex max-w-2xl items-center justify-between px-4 py-3">
+      <div class="flex items-center gap-2.5">
+        <img src="icon-512.png" alt="RG X" class="h-9 w-9 rounded-xl object-cover ring-1 ring-violet-500/40" />
+        <h1 class="text-lg font-extrabold tracking-wide text-white">RG X</h1>
       </div>
+      <div class="flex items-center gap-2">
+        <button id="toggleSearchBtn" type="button" class="flex h-9 w-9 items-center justify-center rounded-full text-zinc-300 hover:bg-white/10 hover:text-white transition" aria-label="Search">
+          <i data-lucide="search" class="h-5 w-5"></i>
+        </button>
+        <button id="openGeneratorBtn" type="button" class="flex h-9 w-9 items-center justify-center rounded-full bg-violet-600/90 text-white shadow-lg shadow-violet-600/25 hover:bg-violet-500 active:scale-95 transition" aria-label="Create Wallpaper">
+          <i data-lucide="wand-2" class="h-4 w-4"></i>
+        </button>
+      </div>
+    </div>
 
-      <!-- Search Bar -->
-      <div class="relative flex-1 max-w-md">
-        <i data-lucide="search" class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400"></i>
-        <input
-          id="searchInput"
-          type="text"
-          placeholder="Search nature, neon, minimal, 4K..."
-          class="w-full rounded-xl glass-pill py-2 pl-9 pr-8 text-sm text-zinc-100 placeholder-zinc-500 outline-none transition focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20"
-        />
-        <button id="clearSearchBtn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white" aria-label="Clear search">
+    <!-- Expandable Search Bar -->
+    <div id="searchBarWrap" class="hidden mx-auto max-w-2xl px-4 pb-3">
+      <div class="relative">
+        <i data-lucide="search" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400"></i>
+        <input id="searchInput" type="text" placeholder="Search cars, anime, space, jungle..." class="w-full rounded-xl glass-pill py-2 pl-10 pr-9 text-sm text-white placeholder-zinc-400 outline-none focus:border-violet-500" />
+        <button id="clearSearchBtn" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white" aria-label="Clear search">
           <i data-lucide="x" class="h-4 w-4"></i>
         </button>
       </div>
-
-      <!-- Actions -->
-      <div class="flex items-center gap-2 shrink-0">
-        <button id="openGeneratorBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-violet-600 px-3 py-2 text-xs font-semibold text-white shadow-md shadow-violet-600/25 transition hover:bg-violet-500 active:scale-95 sm:px-3.5 sm:text-sm">
-          <i data-lucide="wand-2" class="h-4 w-4"></i>
-          <span class="hidden sm:inline">Create</span>
-        </button>
-
-      </div>
     </div>
 
-    <!-- Filters Bar -->
-    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 pb-3 sm:px-6">
-      <div id="categoryBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 max-w-full">
-        <!-- Populated by JS -->
-      </div>
-
-      <div class="flex items-center gap-2 shrink-0">
-
-
-        <select id="sortSelect" class="rounded-lg border border-zinc-800 bg-zinc-900 px-2.5 py-1.5 text-xs font-medium text-zinc-200 outline-none focus:border-violet-500">
-          <option value="featured">Featured</option>
-          <option value="popular">Most Liked</option>
-          <option value="newest">Newest</option>
-        </select>
-      </div>
+    <!-- Minimal Underline Category Tabs -->
+    <div id="categoryBar" class="mx-auto flex max-w-2xl items-center gap-5 overflow-x-auto no-scrollbar px-4 pt-1">
+      <!-- Populated by JS -->
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6">
-    <!-- Stats / Info strip -->
-    <div class="mb-5 flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-400">
-      <p id="resultsCount">Showing 0 wallpapers</p>
-      <p class="flex items-center gap-1.5">
-        <span class="inline-block h-2 w-2 rounded-full bg-emerald-400"></span>
-        Tap any wallpaper to preview on Phone lockscreen &amp; customize filters
-      </p>
+  <main class="mx-auto max-w-2xl px-4 pt-4">
+    <!-- Swipeable 4-Slide Spotlight Hero Carousel -->
+    <section class="relative mb-6">
+      <div id="heroTrack" class="hero-track flex overflow-x-auto no-scrollbar rounded-2xl gap-3">
+        <!-- Slide 1: Cars -->
+        <div data-hero-cat="Cars" class="hero-slide relative w-full shrink-0 aspect-[16/10] overflow-hidden rounded-2xl border border-white/15 cursor-pointer group">
+          <img src="hero-cars.jpg" alt="Cars" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent"></div>
+          <div class="absolute left-3.5 top-3.5">
+            <span class="inline-flex items-center gap-1 rounded-full bg-violet-600/90 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow">
+              <i data-lucide="car" class="h-3 w-3"></i> Cars • 01
+            </span>
+          </div>
+          <div class="absolute inset-x-4 bottom-4 flex items-end justify-between gap-2">
+            <div>
+              <p class="text-[10px] font-semibold uppercase tracking-widest text-violet-300">Spotlight</p>
+              <h2 class="text-lg font-extrabold tracking-tight text-white">NEON SUPERCARS</h2>
+              <p class="text-[11px] text-zinc-300">Midnight Highway Collection</p>
+            </div>
+            <span class="glass-pill rounded-full px-3.5 py-1.5 text-xs font-semibold text-white shrink-0">Explore →</span>
+          </div>
+        </div>
+
+        <!-- Slide 2: Anime -->
+        <div data-hero-cat="Anime" class="hero-slide relative w-full shrink-0 aspect-[16/10] overflow-hidden rounded-2xl border border-white/15 cursor-pointer group">
+          <img src="hero-anime.jpg" alt="Anime" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent"></div>
+          <div class="absolute left-3.5 top-3.5">
+            <span class="inline-flex items-center gap-1 rounded-full bg-fuchsia-600/90 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow">
+              <i data-lucide="sparkles" class="h-3 w-3"></i> Anime • 02
+            </span>
+          </div>
+          <div class="absolute inset-x-4 bottom-4 flex items-end justify-between gap-2">
+            <div>
+              <p class="text-[10px] font-semibold uppercase tracking-widest text-fuchsia-300">Spotlight</p>
+              <h2 class="text-lg font-extrabold tracking-tight text-white">SHADOW AURORA</h2>
+              <p class="text-[11px] text-zinc-300">Cyber Samurai &amp; Dark Anime</p>
+            </div>
+            <span class="glass-pill rounded-full px-3.5 py-1.5 text-xs font-semibold text-white shrink-0">Explore →</span>
+          </div>
+        </div>
+
+        <!-- Slide 3: Space -->
+        <div data-hero-cat="Space" class="hero-slide relative w-full shrink-0 aspect-[16/10] overflow-hidden rounded-2xl border border-white/15 cursor-pointer group">
+          <img src="hero-space.jpg" alt="Space" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent"></div>
+          <div class="absolute left-3.5 top-3.5">
+            <span class="inline-flex items-center gap-1 rounded-full bg-cyan-600/90 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow">
+              <i data-lucide="orbit" class="h-3 w-3"></i> Space • 03
+            </span>
+          </div>
+          <div class="absolute inset-x-4 bottom-4 flex items-end justify-between gap-2">
+            <div>
+              <p class="text-[10px] font-semibold uppercase tracking-widest text-cyan-300">Spotlight</p>
+              <h2 class="text-lg font-extrabold tracking-tight text-white">COSMIC ECLIPSE</h2>
+              <p class="text-[11px] text-zinc-300">Deep Nebula &amp; Galaxies</p>
+            </div>
+            <span class="glass-pill rounded-full px-3.5 py-1.5 text-xs font-semibold text-white shrink-0">Explore →</span>
+          </div>
+        </div>
+
+        <!-- Slide 4: Jungle -->
+        <div data-hero-cat="Jungle" class="hero-slide relative w-full shrink-0 aspect-[16/10] overflow-hidden rounded-2xl border border-white/15 cursor-pointer group">
+          <img src="hero-jungle.jpg" alt="Jungle" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent"></div>
+          <div class="absolute left-3.5 top-3.5">
+            <span class="inline-flex items-center gap-1 rounded-full bg-emerald-600/90 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow">
+              <i data-lucide="trees" class="h-3 w-3"></i> Jungle • 04
+            </span>
+          </div>
+          <div class="absolute inset-x-4 bottom-4 flex items-end justify-between gap-2">
+            <div>
+              <p class="text-[10px] font-semibold uppercase tracking-widest text-emerald-300">Spotlight</p>
+              <h2 class="text-lg font-extrabold tracking-tight text-white">EMERALD FALLS</h2>
+              <p class="text-[11px] text-zinc-300">Wild Jungle &amp; Nature</p>
+            </div>
+            <span class="glass-pill rounded-full px-3.5 py-1.5 text-xs font-semibold text-white shrink-0">Explore →</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pagination Dots -->
+      <div id="heroDots" class="mt-2.5 flex items-center justify-center gap-1.5">
+        <button type="button" data-slide="0" class="hero-dot h-1.5 w-5 rounded-full bg-white transition-all" aria-label="Slide 1"></button>
+        <button type="button" data-slide="1" class="hero-dot h-1.5 w-1.5 rounded-full bg-zinc-700 transition-all" aria-label="Slide 2"></button>
+        <button type="button" data-slide="2" class="hero-dot h-1.5 w-1.5 rounded-full bg-zinc-700 transition-all" aria-label="Slide 3"></button>
+        <button type="button" data-slide="3" class="hero-dot h-1.5 w-1.5 rounded-full bg-zinc-700 transition-all" aria-label="Slide 4"></button>
+      </div>
+    </section>
+
+    <!-- Section Header -->
+    <div class="mb-3 flex items-center justify-between">
+      <h3 id="sectionTitle" class="text-sm font-bold tracking-wide text-white">All Wallpapers</h3>
+      <span id="resultsCount" class="text-[11px] text-zinc-400">0 wallpapers</span>
     </div>
 
-    <!-- Gallery Grid -->
-    <div id="galleryGrid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+    <!-- 2-Column AMOLED Grid -->
+    <div id="galleryGrid" class="grid grid-cols-2 gap-3 sm:grid-cols-3">
       <!-- Cards rendered by JS -->
     </div>
 
-    <!-- Empty State -->
-    <div id="emptyState" class="hidden flex-col items-center justify-center rounded-2xl border border-dashed border-zinc-800 bg-zinc-900/40 py-16 px-4 text-center">
-      <div class="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-zinc-800 text-zinc-400">
-        <i data-lucide="image-off" class="h-6 w-6"></i>
+    <!-- Clean Empty State -->
+    <div id="emptyState" class="hidden flex-col items-center justify-center rounded-2xl border border-dashed border-zinc-800 bg-zinc-950/80 py-14 px-5 text-center">
+      <div class="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-zinc-900 text-violet-400">
+        <i data-lucide="sparkles" class="h-6 w-6"></i>
       </div>
-      <h3 class="text-base font-semibold text-white">No wallpapers found</h3>
-      <p class="mt-1 max-w-sm text-sm text-zinc-400">Try clearing your search or switching category and orientation filters.</p>
-      <button id="resetFiltersBtn" type="button" class="mt-4 rounded-xl bg-zinc-800 px-4 py-2 text-xs font-semibold text-white hover:bg-zinc-700 transition">
-        Reset All Filters
-      </button>
+      <h3 class="text-sm font-bold text-white">No wallpapers here yet</h3>
+      <p class="mt-1 max-w-xs text-xs text-zinc-400">Add wallpapers via <code class="text-violet-300">wallpapers.json</code> or tap <b>Studio</b> below to create a custom gradient wallpaper.</p>
+      <button id="resetFiltersBtn" type="button" class="mt-4 rounded-full glass-pill px-4 py-1.5 text-xs font-semibold text-white">Show All</button>
     </div>
   </main>
 
-  <!-- Preview & Studio Modal -->
-  <div id="previewModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-3 backdrop-blur-sm sm:p-6" role="dialog" aria-modal="true">
-    <div class="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl glass-card shadow-2xl lg:flex-row">
-      <!-- Close Button -->
-      <button id="closePreviewBtn" type="button" class="absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-zinc-900/90 text-zinc-300 border border-zinc-700 hover:bg-zinc-800 hover:text-white transition" aria-label="Close preview">
-        <i data-lucide="x" class="h-5 w-5"></i>
+  <!-- Frosted Glass Bottom Navigation Bar -->
+  <nav class="fixed inset-x-0 bottom-0 z-40 glass-bar">
+    <div class="mx-auto flex max-w-md items-center justify-around py-2.5 px-2">
+      <button type="button" data-nav="home" class="nav-btn flex flex-col items-center gap-0.5 text-white transition">
+        <i data-lucide="home" class="h-5 w-5"></i>
+        <span class="text-[10px] font-medium">Home</span>
+      </button>
+      <button type="button" data-nav="explore" class="nav-btn flex flex-col items-center gap-0.5 text-zinc-400 hover:text-white transition">
+        <i data-lucide="compass" class="h-5 w-5"></i>
+        <span class="text-[10px] font-medium">Explore</span>
+      </button>
+      <button type="button" data-nav="studio" class="nav-btn flex flex-col items-center gap-0.5 text-zinc-400 hover:text-white transition">
+        <i data-lucide="plus-square" class="h-5 w-5"></i>
+        <span class="text-[10px] font-medium">Studio</span>
+      </button>
+      <button type="button" data-nav="saved" class="nav-btn flex flex-col items-center gap-0.5 text-zinc-400 hover:text-white transition">
+        <i data-lucide="heart" class="h-5 w-5"></i>
+        <span class="text-[10px] font-medium">Saved</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Preview & Studio Modal (Android Only) -->
+  <div id="previewModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-3 backdrop-blur-md" role="dialog" aria-modal="true">
+    <div class="relative flex max-h-[92vh] w-full max-w-lg flex-col overflow-hidden rounded-2xl glass-modal shadow-2xl">
+      <button id="closePreviewBtn" type="button" class="absolute right-3 top-3 z-20 flex h-8 w-8 items-center justify-center rounded-full glass-pill text-white" aria-label="Close">
+        <i data-lucide="x" class="h-4 w-4"></i>
       </button>
 
-      <!-- Left: Interactive Preview Stage -->
-      <div class="relative flex flex-1 flex-col items-center justify-center bg-zinc-900/60 p-4 sm:p-6 min-h-[300px] lg:min-h-[520px] overflow-hidden">
-        <!-- Mockup Mode Switcher -->
-        <div class="mb-4 flex items-center gap-1 rounded-xl border border-zinc-800 bg-zinc-950/90 p-1 text-xs z-10">
-          <button type="button" data-mockup="raw" class="mockup-btn rounded-lg px-3 py-1.5 font-medium bg-violet-600 text-white transition">Original</button>
-          <button type="button" data-mockup="phone" class="mockup-btn rounded-lg px-3 py-1.5 font-medium text-zinc-400 hover:text-white transition flex items-center gap-1">
-            <i data-lucide="smartphone" class="h-3.5 w-3.5"></i> Phone
+      <!-- Stage -->
+      <div class="flex flex-col items-center justify-center bg-black/60 p-4">
+        <div class="mb-3 flex items-center gap-1 rounded-full glass-pill p-1 text-xs">
+          <button type="button" data-mockup="raw" class="mockup-btn rounded-full px-3 py-1 font-medium bg-violet-600 text-white transition">Original</button>
+          <button type="button" data-mockup="phone" class="mockup-btn rounded-full px-3 py-1 font-medium text-zinc-300 transition flex items-center gap-1">
+            <i data-lucide="smartphone" class="h-3.5 w-3.5"></i> Lockscreen
           </button>
-
         </div>
 
-        <!-- Stage Container -->
-        <div id="previewStage" class="relative flex items-center justify-center w-full flex-1 overflow-hidden">
-          <!-- Raw View -->
-          <img id="previewImgRaw" src="" alt="Wallpaper preview" class="max-h-[56vh] max-w-full rounded-xl object-contain shadow-2xl transition-all duration-150" />
+        <img id="previewImgRaw" src="" alt="Preview" class="max-h-[40vh] max-w-full rounded-xl object-contain shadow-2xl" />
 
-          <!-- Phone Mockup -->
-          <div id="phoneMockup" class="hidden relative h-[420px] w-[210px] rounded-[34px] border-[6px] border-zinc-800 bg-black shadow-2xl overflow-hidden ring-1 ring-zinc-700">
-            <img id="previewImgPhone" src="" alt="Phone lockscreen" class="h-full w-full object-cover transition-all duration-150" />
-            <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-between py-6 px-4 bg-gradient-to-b from-black/35 via-transparent to-black/40">
-              <div class="text-center mt-2">
-                <div class="mx-auto mb-2 h-3.5 w-14 rounded-full bg-black/80"></div>
-                <p id="mockupDate" class="text-[11px] font-medium text-white/90 drop-shadow">Wednesday, Dec 16</p>
-                <p id="mockupTime" class="text-4xl font-bold tracking-tight text-white drop-shadow-md">22:18</p>
-              </div>
-              <div class="flex w-full items-center justify-between px-2">
-                <span class="flex h-7 w-7 items-center justify-center rounded-full bg-black/40 text-white/90 backdrop-blur-md">
-                  <i data-lucide="flashlight" class="h-3.5 w-3.5"></i>
-                </span>
-                <div class="h-1 w-16 rounded-full bg-white/70"></div>
-                <span class="flex h-7 w-7 items-center justify-center rounded-full bg-black/40 text-white/90 backdrop-blur-md">
-                  <i data-lucide="camera" class="h-3.5 w-3.5"></i>
-                </span>
-              </div>
+        <div id="phoneMockup" class="hidden relative h-[320px] w-[160px] rounded-[28px] border-[5px] border-zinc-800 bg-black shadow-2xl overflow-hidden">
+          <img id="previewImgPhone" src="" alt="Lockscreen" class="h-full w-full object-cover" />
+          <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-between py-4 px-3 bg-gradient-to-b from-black/35 via-transparent to-black/40">
+            <div class="text-center mt-1">
+              <p id="mockupDate" class="text-[9px] font-medium text-white/90">Thursday, Dec 17</p>
+              <p id="mockupTime" class="text-3xl font-bold text-white">01:40</p>
             </div>
-          </div>
-
-          <!-- Desktop Mockup -->
-          <div id="desktopMockup" class="hidden w-full max-w-lg flex-col items-center">
-            <div class="relative aspect-video w-full rounded-xl border-[6px] border-zinc-800 bg-black shadow-2xl overflow-hidden ring-1 ring-zinc-700">
-              <img id="previewImgDesktop" src="" alt="Desktop screen" class="h-full w-full object-cover transition-all duration-150" />
-              <!-- Desktop Dock -->
-              <div class="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-2 rounded-xl bg-black/45 px-3 py-1.5 backdrop-blur-md border border-white/10">
-                <span class="h-4 w-4 rounded bg-sky-400"></span>
-                <span class="h-4 w-4 rounded bg-emerald-400"></span>
-                <span class="h-4 w-4 rounded bg-violet-400"></span>
-                <span class="h-4 w-4 rounded bg-amber-400"></span>
-              </div>
-            </div>
-            <div class="h-5 w-14 bg-zinc-800"></div>
-            <div class="h-1.5 w-28 rounded-full bg-zinc-700"></div>
+            <div class="h-1 w-12 rounded-full bg-white/70"></div>
           </div>
         </div>
       </div>
 
-      <!-- Right: Details & Live Studio Controls -->
-      <div class="flex w-full flex-col justify-between border-t border-zinc-800 bg-zinc-950 p-5 lg:w-80 lg:border-l lg:border-t-0 overflow-y-auto max-h-[45vh] lg:max-h-[92vh]">
-        <div class="space-y-5">
+      <!-- Controls -->
+      <div class="overflow-y-auto p-4 space-y-4">
+        <div class="flex items-center justify-between gap-2">
           <div>
-            <div class="flex items-center gap-2">
-              <span id="modalCategory" class="rounded-md bg-violet-500/15 px-2 py-0.5 text-[11px] font-semibold text-violet-300">Category</span>
-              <span id="modalResolution" class="rounded-md bg-zinc-800 px-2 py-0.5 text-[11px] font-medium text-zinc-300">4K</span>
-            </div>
-            <h2 id="modalTitle" class="mt-2 text-lg font-bold text-white">Wallpaper Title</h2>
-            <p id="modalAuthor" class="text-xs text-zinc-400 mt-0.5">By RG X Studio</p>
+            <span id="modalCategory" class="rounded-md bg-violet-500/20 px-2 py-0.5 text-[10px] font-semibold text-violet-300">Category</span>
+            <h2 id="modalTitle" class="mt-1 text-base font-bold text-white">Title</h2>
           </div>
+          <div id="modalPalette" class="flex gap-1.5"></div>
+        </div>
 
-          <!-- Color Palette -->
-          <div>
-            <p class="mb-2 text-xs font-semibold uppercase tracking-wider text-zinc-400">Color Palette (Click to Copy)</p>
-            <div id="modalPalette" class="flex flex-wrap gap-2"></div>
+        <div class="space-y-2.5 rounded-xl glass-pill p-3">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-300">Studio Adjust</span>
+            <button id="resetAdjustBtn" type="button" class="text-[11px] text-violet-400">Reset</button>
           </div>
-
-          <!-- Studio Adjustments -->
-          <div class="space-y-3 rounded-xl glass-pill p-3.5">
-            <div class="flex items-center justify-between">
-              <p class="text-xs font-semibold uppercase tracking-wider text-zinc-300 flex items-center gap-1.5">
-                <i data-lucide="sliders" class="h-3.5 w-3.5 text-violet-400"></i> Studio Adjust
-              </p>
-              <button id="resetAdjustBtn" type="button" class="text-[11px] font-medium text-violet-400 hover:text-violet-300">Reset</button>
-            </div>
-
-            <div>
-              <div class="flex justify-between text-[11px] text-zinc-400 mb-1">
-                <span>Brightness</span><span id="valBrightness">100%</span>
-              </div>
-              <input id="filterBrightness" type="range" min="50" max="150" value="100" class="w-full h-1.5 rounded-lg bg-zinc-800 cursor-pointer" />
-            </div>
-
-            <div>
-              <div class="flex justify-between text-[11px] text-zinc-400 mb-1">
-                <span>Contrast</span><span id="valContrast">100%</span>
-              </div>
-              <input id="filterContrast" type="range" min="60" max="150" value="100" class="w-full h-1.5 rounded-lg bg-zinc-800 cursor-pointer" />
-            </div>
-
-            <div>
-              <div class="flex justify-between text-[11px] text-zinc-400 mb-1">
-                <span>Saturation</span><span id="valSaturate">100%</span>
-              </div>
-              <input id="filterSaturate" type="range" min="0" max="180" value="100" class="w-full h-1.5 rounded-lg bg-zinc-800 cursor-pointer" />
-            </div>
-
-            <div>
-              <div class="flex justify-between text-[11px] text-zinc-400 mb-1">
-                <span>Lockscreen Blur</span><span id="valBlur">0px</span>
-              </div>
-              <input id="filterBlur" type="range" min="0" max="16" value="0" class="w-full h-1.5 rounded-lg bg-zinc-800 cursor-pointer" />
-            </div>
+          <div class="grid grid-cols-2 gap-x-4 gap-y-2 text-[11px] text-zinc-300">
+            <label>Brightness <span id="valBrightness">100%</span><input id="filterBrightness" type="range" min="50" max="150" value="100" class="w-full h-1 mt-1" /></label>
+            <label>Contrast <span id="valContrast">100%</span><input id="filterContrast" type="range" min="60" max="150" value="100" class="w-full h-1 mt-1" /></label>
+            <label>Saturation <span id="valSaturate">100%</span><input id="filterSaturate" type="range" min="0" max="180" value="100" class="w-full h-1 mt-1" /></label>
+            <label>Blur <span id="valBlur">0px</span><input id="filterBlur" type="range" min="0" max="16" value="0" class="w-full h-1 mt-1" /></label>
           </div>
         </div>
 
-        <!-- Bottom Action Buttons -->
-        <div class="mt-5 flex items-center gap-2.5 pt-4 border-t border-zinc-800">
-          <button id="modalFavBtn" type="button" class="flex items-center justify-center gap-1.5 rounded-xl border border-zinc-700 bg-zinc-900 px-3.5 py-2.5 text-sm font-medium text-zinc-200 hover:bg-zinc-800 transition">
-            <i data-lucide="heart" class="h-4 w-4"></i>
-            <span id="modalFavText">Save</span>
-          </button>
-          <button id="modalDownloadBtn" type="button" class="flex-1 flex items-center justify-center gap-2 rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-violet-600/25 hover:bg-violet-500 active:scale-[0.99] transition">
-            <i data-lucide="download" class="h-4 w-4"></i>
-            Download PNG
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Gradient Wallpaper Generator Modal -->
-  <div id="generatorModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm" role="dialog" aria-modal="true">
-    <div class="w-full max-w-2xl overflow-hidden rounded-2xl glass-card shadow-2xl">
-      <div class="flex items-center justify-between border-b border-zinc-800 px-5 py-4">
         <div class="flex items-center gap-2">
-          <i data-lucide="wand-2" class="h-5 w-5 text-violet-400"></i>
-          <h2 class="text-base font-bold text-white">Mesh Gradient Wallpaper Maker</h2>
-        </div>
-        <button id="closeGeneratorBtn" type="button" class="rounded-lg p-1.5 text-zinc-400 hover:bg-zinc-800 hover:text-white transition" aria-label="Close generator">
-          <i data-lucide="x" class="h-5 w-5"></i>
-        </button>
-      </div>
-
-      <div class="grid gap-5 p-5 sm:grid-cols-2">
-        <div class="flex items-center justify-center rounded-xl border border-zinc-800 bg-zinc-900 p-3">
-          <canvas id="genCanvas" width="540" height="960" class="max-h-72 w-auto rounded-lg shadow-lg"></canvas>
-        </div>
-
-        <div class="flex flex-col justify-between space-y-4">
-          <div class="space-y-3">
-            <div>
-              <label class="block text-xs font-medium text-zinc-400 mb-1">Wallpaper Name</label>
-              <input id="genTitle" type="text" value="Aurora Silk" class="w-full rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-2 text-sm text-white outline-none focus:border-violet-500" />
-            </div>
-
-
-
-            <div>
-              <label class="block text-xs font-medium text-zinc-400 mb-1.5">Colors</label>
-              <div class="flex items-center gap-3">
-                <input id="genColor1" type="color" value="#6d28d9" class="h-9 w-12 cursor-pointer rounded border border-zinc-700 bg-transparent" />
-                <input id="genColor2" type="color" value="#06b6d4" class="h-9 w-12 cursor-pointer rounded border border-zinc-700 bg-transparent" />
-                <input id="genColor3" type="color" value="#ec4899" class="h-9 w-12 cursor-pointer rounded border border-zinc-700 bg-transparent" />
-                <button id="genRandomBtn" type="button" class="ml-auto inline-flex items-center gap-1 rounded-lg border border-zinc-700 bg-zinc-900 px-2.5 py-2 text-xs font-medium text-zinc-200 hover:bg-zinc-800">
-                  <i data-lucide="shuffle" class="h-3.5 w-3.5"></i> Random
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="flex gap-2 pt-2">
-            <button id="genAddGalleryBtn" type="button" class="flex-1 rounded-xl bg-violet-600 py-2.5 text-sm font-semibold text-white hover:bg-violet-500 transition">
-              Add to Gallery
-            </button>
-            <button id="genDownloadBtn" type="button" class="rounded-xl border border-zinc-700 bg-zinc-900 px-3.5 py-2.5 text-sm font-medium text-white hover:bg-zinc-800 transition" aria-label="Download generated wallpaper">
-              <i data-lucide="download" class="h-4 w-4"></i>
-            </button>
-          </div>
+          <button id="modalFavBtn" type="button" class="flex items-center justify-center gap-1.5 rounded-xl glass-pill px-4 py-2.5 text-xs font-semibold text-white">
+            <i data-lucide="heart" class="h-4 w-4"></i> <span id="modalFavText">Save</span>
+          </button>
+          <button id="modalDownloadBtn" type="button" class="flex-1 flex items-center justify-center gap-2 rounded-xl bg-violet-600 py-2.5 text-xs font-semibold text-white shadow-lg shadow-violet-600/25">
+            <i data-lucide="download" class="h-4 w-4"></i> Download PNG
+          </button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 z-[60] -translate-x-1/2 translate-y-4 opacity-0 transition-all duration-200">
-    <div id="toastMsg" class="rounded-xl border border-zinc-700 bg-zinc-900/95 px-4 py-2.5 text-xs font-medium text-white shadow-xl backdrop-blur-md"></div>
+  <!-- Android Mesh Gradient Studio Modal -->
+  <div id="generatorModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4 backdrop-blur-md" role="dialog" aria-modal="true">
+    <div class="w-full max-w-md overflow-hidden rounded-2xl glass-modal shadow-2xl">
+      <div class="flex items-center justify-between border-b border-white/10 px-4 py-3">
+        <h2 class="text-sm font-bold text-white flex items-center gap-2">
+          <i data-lucide="wand-2" class="h-4 w-4 text-violet-400"></i> Mesh Wallpaper Maker
+        </h2>
+        <button id="closeGeneratorBtn" type="button" class="text-zinc-400 hover:text-white" aria-label="Close"><i data-lucide="x" class="h-5 w-5"></i></button>
+      </div>
+      <div class="p-4 space-y-4">
+        <div class="flex justify-center rounded-xl bg-black/50 p-3">
+          <canvas id="genCanvas" width="540" height="960" class="max-h-56 w-auto rounded-lg shadow-lg"></canvas>
+        </div>
+        <input id="genTitle" type="text" value="RG X Aurora" class="w-full rounded-xl glass-pill px-3 py-2 text-xs text-white outline-none" />
+        <div class="flex items-center gap-3">
+          <input id="genColor1" type="color" value="#6d28d9" class="h-8 w-10 cursor-pointer rounded bg-transparent" />
+          <input id="genColor2" type="color" value="#06b6d4" class="h-8 w-10 cursor-pointer rounded bg-transparent" />
+          <input id="genColor3" type="color" value="#ec4899" class="h-8 w-10 cursor-pointer rounded bg-transparent" />
+          <button id="genRandomBtn" type="button" class="ml-auto rounded-lg glass-pill px-3 py-1.5 text-xs text-white">Random</button>
+        </div>
+        <div class="flex gap-2">
+          <button id="genAddGalleryBtn" type="button" class="flex-1 rounded-xl bg-violet-600 py-2.5 text-xs font-semibold text-white">Add to Gallery</button>
+          <button id="genDownloadBtn" type="button" class="rounded-xl glass-pill px-4 py-2.5 text-xs text-white" aria-label="Download"><i data-lucide="download" class="h-4 w-4"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="pointer-events-none fixed bottom-20 left-1/2 z-[60] -translate-x-1/2 translate-y-4 opacity-0 transition-all duration-200">
+    <div id="toastMsg" class="rounded-full glass-pill px-4 py-2 text-xs font-medium text-white shadow-xl"></div>
   </div>
 
   <script>
-    // Initial curated wallpapers (AI-generated + Procedural)
-    const INITIAL_WALLPAPERS = [];
-
-    // Generate 2 extra procedural mesh wallpapers on init so gallery feels rich
-    function createGradientDataUrl(c1, c2, c3, orient) {
-      const canvas = document.createElement('canvas');
-      canvas.width = orient === 'desktop' ? 1280 : 720;
-      canvas.height = orient === 'desktop' ? 720 : 1280;
-      const ctx = canvas.getContext('2d');
-      drawMeshGradient(ctx, canvas.width, canvas.height, c1, c2, c3);
-      return canvas.toDataURL('image/png');
-    }
-
-    function drawMeshGradient(ctx, w, h, c1, c2, c3) {
-      ctx.fillStyle = '#09090b';
-      ctx.fillRect(0, 0, w, h);
-
-      const g1 = ctx.createRadialGradient(w * 0.2, h * 0.25, 0, w * 0.2, h * 0.25, Math.max(w, h) * 0.85);
-      g1.addColorStop(0, c1);
-      g1.addColorStop(1, 'transparent');
-      ctx.fillStyle = g1;
-      ctx.fillRect(0, 0, w, h);
-
-      const g2 = ctx.createRadialGradient(w * 0.85, h * 0.35, 0, w * 0.85, h * 0.35, Math.max(w, h) * 0.8);
-      g2.addColorStop(0, c2);
-      g2.addColorStop(1, 'transparent');
-      ctx.fillStyle = g2;
-      ctx.fillRect(0, 0, w, h);
-
-      const g3 = ctx.createRadialGradient(w * 0.45, h * 0.85, 0, w * 0.45, h * 0.85, Math.max(w, h) * 0.85);
-      g3.addColorStop(0, c3);
-      g3.addColorStop(1, 'transparent');
-      ctx.fillStyle = g3;
-      ctx.fillRect(0, 0, w, h);
-    }
-
-    const CATEGORIES = ['All', 'Nature', 'Abstract', 'Space', 'Cyberpunk', 'Minimal', 'Anime', 'Unix', 'Favorites'];
+    const CATEGORIES = ['All', 'Cars', 'Anime', 'Space', 'Jungle', 'Cyberpunk', 'Abstract', 'Saved'];
 
     const state = {
       wallpapers: [],
       favorites: [],
       category: 'All',
-      orientation: 'all',
-      sort: 'featured',
       search: '',
       activeId: null,
       mockup: 'raw',
       filters: { brightness: 100, contrast: 100, saturate: 100, blur: 0 },
-      genOrient: 'mobile'
+      slideIdx: 0
     };
 
-    // Safe localStorage helpers
     function loadFavorites() {
-      try {
-        const raw = localStorage.getItem('wallcraft_favorites');
-        return raw ? JSON.parse(raw) : [];
-      } catch (e) {
-        return [];
-      }
+      try { return JSON.parse(localStorage.getItem('rgx_favorites') || '[]'); } catch (e) { return []; }
     }
-
-    function saveFavorites(favs) {
-      try {
-        localStorage.setItem('wallcraft_favorites', JSON.stringify(favs));
-      } catch (e) {
-        // Ignore storage restrictions
-      }
+    function saveFavorites(f) {
+      try { localStorage.setItem('rgx_favorites', JSON.stringify(f)); } catch (e) {}
     }
 
     function showToast(msg) {
-      const toast = document.getElementById('toast');
-      const toastMsg = document.getElementById('toastMsg');
-      toastMsg.textContent = msg;
-      toast.classList.remove('opacity-0', 'translate-y-4');
-      toast.classList.add('opacity-100', 'translate-y-0');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => {
-        toast.classList.remove('opacity-100', 'translate-y-0');
-        toast.classList.add('opacity-0', 'translate-y-4');
-      }, 2200);
+      const t = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      t.classList.remove('opacity-0', 'translate-y-4');
+      t.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => {
+        t.classList.remove('opacity-100', 'translate-y-0');
+        t.classList.add('opacity-0', 'translate-y-4');
+      }, 2000);
     }
 
     function copyText(text) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast('Copied ' + text)).catch(() => fallbackCopy(text));
+        navigator.clipboard.writeText(text).then(() => showToast('Copied ' + text)).catch(() => showToast(text));
       } else {
-        fallbackCopy(text);
+        showToast(text);
       }
     }
 
-    function fallbackCopy(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast('Copied ' + text);
-      } catch (e) {
-        showToast('Color: ' + text);
-      }
-      document.body.removeChild(ta);
-    }
-
-    function getFilteredWallpapers() {
-      const q = state.search.trim().toLowerCase();
-      let list = state.wallpapers.filter(w => {
-        if (state.category === 'Favorites' && !state.favorites.includes(w.id)) return false;
-        if (state.category !== 'All' && state.category !== 'Favorites' && w.category !== state.category) return false;
-        if (state.orientation !== 'all' && w.orientation !== state.orientation) return false;
-        if (q) {
-          const hay = (w.title + ' ' + w.category + ' ' + w.tags.join(' ')).toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
+    function drawMeshGradient(ctx, w, h, c1, c2, c3) {
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(0, 0, w, h);
+      [[0.2, 0.25, c1], [0.85, 0.35, c2], [0.45, 0.85, c3]].forEach(([px, py, col]) => {
+        const g = ctx.createRadialGradient(w * px, h * py, 0, w * px, h * py, Math.max(w, h) * 0.85);
+        g.addColorStop(0, col);
+        g.addColorStop(1, 'transparent');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
       });
+    }
 
-      if (state.sort === 'popular') {
-        list = [...list].sort((a, b) => b.likes - a.likes);
-      } else if (state.sort === 'newest') {
-        list = [...list].sort((a, b) => b.createdAt - a.createdAt);
-      }
-      return list;
+    function createGradientDataUrl(c1, c2, c3) {
+      const c = document.createElement('canvas');
+      c.width = 720; c.height = 1280;
+      drawMeshGradient(c.getContext('2d'), 720, 1280, c1, c2, c3);
+      return c.toDataURL('image/png');
     }
 
     function renderCategories() {
       const bar = document.getElementById('categoryBar');
       bar.innerHTML = CATEGORIES.map(cat => {
         const active = state.category === cat;
-        const favCount = cat === 'Favorites' ? ` (${state.favorites.length})` : '';
+        const label = cat === 'Saved' && state.favorites.length ? `${cat} (${state.favorites.length})` : cat;
         return `
-          <button
-            type="button"
-            data-cat="${cat}"
-            class="cat-btn shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
-              active
-                ? 'bg-violet-600 text-white shadow-sm shadow-violet-600/30'
-                : 'glass-pill text-zinc-300 hover:text-white hover:bg-white/10'
-            }"
-          >${cat}${favCount}</button>
+          <button type="button" data-cat="${cat}" class="cat-btn shrink-0 pb-2.5 text-xs font-semibold transition border-b-2 ${
+            active ? 'border-white text-white' : 'border-transparent text-zinc-500 hover:text-zinc-200'
+          }">${label}</button>
         `;
       }).join('');
+    }
+
+    function getFiltered() {
+      const q = state.search.trim().toLowerCase();
+      return state.wallpapers.filter(w => {
+        if (state.category === 'Saved' && !state.favorites.includes(w.id)) return false;
+        if (state.category !== 'All' && state.category !== 'Saved' && w.category !== state.category) return false;
+        if (q && !(w.title + ' ' + w.category + ' ' + (w.tags || []).join(' ')).toLowerCase().includes(q)) return false;
+        return true;
+      });
     }
 
     function renderGallery() {
       const grid = document.getElementById('galleryGrid');
       const empty = document.getElementById('emptyState');
-      const countEl = document.getElementById('resultsCount');
-      const items = getFilteredWallpapers();
+      const items = getFiltered();
+      document.getElementById('sectionTitle').textContent = state.category === 'All' ? 'All Wallpapers' : `${state.category} Wallpapers`;
+      document.getElementById('resultsCount').textContent = `${items.length} wallpaper${items.length === 1 ? '' : 's'}`;
 
-      countEl.textContent = `Showing ${items.length} wallpaper${items.length === 1 ? '' : 's'}`;
-
-      if (items.length === 0) {
+      if (!items.length) {
         grid.innerHTML = '';
         empty.classList.remove('hidden');
         empty.classList.add('flex');
@@ -501,234 +428,127 @@
 
       grid.innerHTML = items.map(w => {
         const isFav = state.favorites.includes(w.id);
-        const aspectClass = w.orientation === 'mobile' ? 'aspect-[3/4]' : 'aspect-[16/10]';
         return `
-          <article class="card-anim group relative flex flex-col overflow-hidden rounded-2xl glass-card transition-all duration-300 ease-out active:scale-[0.98] hover:border-white/25 hover:shadow-2xl hover:shadow-violet-950/40">
-            <div class="relative ${aspectClass} w-full overflow-hidden bg-zinc-900 cursor-pointer" data-open-id="${w.id}">
-              <img
-                src="${w.src}"
-                alt="${w.title}"
-                loading="lazy"
-                class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition duration-300"></div>
-
-              <!-- Top Badges -->
-              <div class="absolute left-3 top-3 flex items-center gap-1.5">
-                <span class="rounded-md bg-black/60 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-zinc-100 backdrop-blur-md">
-                  Android HD
-                </span>
-              </div>
-
-              <!-- Favorite Button -->
-              <button
-                type="button"
-                data-fav-id="${w.id}"
-                class="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-black/55 backdrop-blur-md transition hover:scale-110 ${
-                  isFav ? 'text-rose-500' : 'text-zinc-200 hover:text-white'
-                }"
-                aria-label="Toggle favorite"
-              >
-                <i data-lucide="heart" class="h-4 w-4 ${isFav ? 'fill-current' : ''}"></i>
-              </button>
-
-              <!-- Bottom Overlay Info -->
-              <div class="absolute inset-x-3 bottom-3 flex items-end justify-between gap-2 sm:translate-y-2 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100 transition duration-300">
-                <div class="min-w-0">
-                  <h3 class="truncate text-sm font-semibold text-white">${w.title}</h3>
-                  <p class="text-[11px] text-zinc-300">${w.category} • ${w.resolution}</p>
-                </div>
-                <span class="shrink-0 rounded-lg bg-white/15 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-md">
-                  Preview
-                </span>
-              </div>
-            </div>
-
-            <!-- Card Footer -->
-            <div class="flex items-center justify-between px-3.5 py-2.5 text-xs">
-              <span class="truncate font-medium text-zinc-200">${w.title}</span>
-              <span class="flex items-center gap-1 text-zinc-400 shrink-0">
-                <i data-lucide="heart" class="h-3.5 w-3.5 ${isFav ? 'text-rose-500 fill-current' : ''}"></i>
-                ${w.likes + (isFav ? 1 : 0)}
-              </span>
+          <article class="card-anim group relative aspect-[3/4] overflow-hidden rounded-2xl border border-white/10 bg-zinc-950 cursor-pointer active:scale-[0.98] transition" data-open-id="${w.id}">
+            <img src="${w.src}" alt="${w.title}" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent"></div>
+            <button type="button" data-fav-id="${w.id}" class="absolute right-2.5 top-2.5 flex h-7 w-7 items-center justify-center rounded-full glass-pill ${isFav ? 'text-rose-500' : 'text-white/80'}" aria-label="Save">
+              <i data-lucide="heart" class="h-3.5 w-3.5 ${isFav ? 'fill-current' : ''}"></i>
+            </button>
+            <div class="absolute inset-x-2.5 bottom-2.5">
+              <p class="truncate text-xs font-semibold text-white">${w.title}</p>
+              <p class="text-[10px] text-zinc-400">${w.category}</p>
             </div>
           </article>
         `;
       }).join('');
-
       lucide.createIcons();
     }
 
     function toggleFavorite(id) {
-      const idx = state.favorites.indexOf(id);
-      if (idx === -1) {
-        state.favorites.push(id);
-        showToast('Saved to Favorites');
-      } else {
-        state.favorites.splice(idx, 1);
-        showToast('Removed from Favorites');
-      }
+      const i = state.favorites.indexOf(id);
+      if (i === -1) { state.favorites.push(id); showToast('Saved!'); }
+      else { state.favorites.splice(i, 1); showToast('Removed'); }
       saveFavorites(state.favorites);
       renderCategories();
       renderGallery();
-      if (state.activeId === id) {
-        updateModalFavButton();
-      }
+      if (state.activeId === id) updateModalFavBtn();
+    }
+
+    function updateModalFavBtn() {
+      const isFav = state.favorites.includes(state.activeId);
+      document.getElementById('modalFavText').textContent = isFav ? 'Saved' : 'Save';
+      document.getElementById('modalFavBtn').classList.toggle('text-rose-400', isFav);
     }
 
     function openPreview(id) {
       const w = state.wallpapers.find(x => x.id === id);
       if (!w) return;
       state.activeId = id;
-      state.mockup = w.orientation === 'mobile' ? 'phone' : 'raw';
-      resetFiltersState();
-
+      state.mockup = 'raw';
+      resetFilters();
       document.getElementById('modalCategory').textContent = w.category;
-      document.getElementById('modalResolution').textContent = w.resolution;
       document.getElementById('modalTitle').textContent = w.title;
-      document.getElementById('modalAuthor').textContent = 'By ' + w.author;
-
       document.getElementById('previewImgRaw').src = w.src;
       document.getElementById('previewImgPhone').src = w.src;
-      document.getElementById('previewImgDesktop').src = w.src;
-
-      // Update live clock on phone mockup
       const now = new Date();
       document.getElementById('mockupTime').textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
       document.getElementById('mockupDate').textContent = now.toLocaleDateString([], { weekday: 'long', month: 'short', day: 'numeric' });
-
-      // Palette
-      const paletteEl = document.getElementById('modalPalette');
-      paletteEl.innerHTML = w.palette.map(hex => `
-        <button type="button" data-copy-hex="${hex}" class="group flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900 px-2 py-1 text-[11px] font-mono text-zinc-300 hover:border-zinc-600 transition">
-          <span class="h-3.5 w-3.5 rounded-sm border border-white/10" style="background:${hex}"></span>
-          ${hex}
-        </button>
-      `).join('');
-
+      document.getElementById('modalPalette').innerHTML = (w.palette || ['#7C3AED', '#06B6D4']).map(hex =>
+        `<button type="button" data-copy-hex="${hex}" class="h-5 w-5 rounded-full border border-white/20" style="background:${hex}" aria-label="${hex}"></button>`
+      ).join('');
       updateMockupView();
-      updateModalFavButton();
-      applyStudioFilters();
-
-      const modal = document.getElementById('previewModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      updateModalFavBtn();
+      document.getElementById('previewModal').classList.remove('hidden');
+      document.getElementById('previewModal').classList.add('flex');
       lucide.createIcons();
     }
 
     function closePreview() {
-      const modal = document.getElementById('previewModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      document.getElementById('previewModal').classList.add('hidden');
+      document.getElementById('previewModal').classList.remove('flex');
       state.activeId = null;
     }
 
     function updateMockupView() {
-      const raw = document.getElementById('previewImgRaw');
-      const phone = document.getElementById('phoneMockup');
-      const desktop = document.getElementById('desktopMockup');
-
-      raw.classList.toggle('hidden', state.mockup !== 'raw');
-      phone.classList.toggle('hidden', state.mockup !== 'phone');
-      desktop.classList.toggle('hidden', state.mockup !== 'desktop');
-      if (state.mockup === 'desktop') desktop.classList.add('flex');
-      else desktop.classList.remove('flex');
-
-      document.querySelectorAll('.mockup-btn').forEach(btn => {
-        const active = btn.dataset.mockup === state.mockup;
-        btn.className = `mockup-btn rounded-lg px-3 py-1.5 font-medium transition flex items-center gap-1 ${
-          active ? 'bg-violet-600 text-white' : 'text-zinc-400 hover:text-white'
-        }`;
+      document.getElementById('previewImgRaw').classList.toggle('hidden', state.mockup !== 'raw');
+      document.getElementById('phoneMockup').classList.toggle('hidden', state.mockup !== 'phone');
+      document.querySelectorAll('.mockup-btn').forEach(b => {
+        const act = b.dataset.mockup === state.mockup;
+        b.className = `mockup-btn rounded-full px-3 py-1 font-medium transition flex items-center gap-1 ${act ? 'bg-violet-600 text-white' : 'text-zinc-300'}`;
       });
     }
 
-    function updateModalFavButton() {
-      const isFav = state.favorites.includes(state.activeId);
-      const btn = document.getElementById('modalFavBtn');
-      const txt = document.getElementById('modalFavText');
-      txt.textContent = isFav ? 'Saved' : 'Save';
-      btn.classList.toggle('border-rose-500/60', isFav);
-      btn.classList.toggle('text-rose-400', isFav);
-      const icon = btn.querySelector('svg, i');
-      if (icon) {
-        if (isFav) icon.classList.add('fill-current');
-        else icon.classList.remove('fill-current');
-      }
-    }
-
-    function resetFiltersState() {
+    function resetFilters() {
       state.filters = { brightness: 100, contrast: 100, saturate: 100, blur: 0 };
-      document.getElementById('filterBrightness').value = 100;
-      document.getElementById('filterContrast').value = 100;
-      document.getElementById('filterSaturate').value = 100;
-      document.getElementById('filterBlur').value = 0;
-      applyStudioFilters();
+      ['Brightness', 'Contrast', 'Saturate', 'Blur'].forEach(n => {
+        document.getElementById('filter' + n).value = state.filters[n.toLowerCase()];
+      });
+      applyFilters();
     }
 
-    function applyStudioFilters() {
+    function applyFilters() {
       const { brightness, contrast, saturate, blur } = state.filters;
       document.getElementById('valBrightness').textContent = brightness + '%';
       document.getElementById('valContrast').textContent = contrast + '%';
       document.getElementById('valSaturate').textContent = saturate + '%';
       document.getElementById('valBlur').textContent = blur + 'px';
-
-      const cssFilter = `brightness(${brightness}%) contrast(${contrast}%) saturate(${saturate}%) blur(${blur}px)`;
-      document.getElementById('previewImgRaw').style.filter = cssFilter;
-      document.getElementById('previewImgPhone').style.filter = cssFilter;
-      document.getElementById('previewImgDesktop').style.filter = cssFilter;
+      const f = `brightness(${brightness}%) contrast(${contrast}%) saturate(${saturate}%) blur(${blur}px)`;
+      document.getElementById('previewImgRaw').style.filter = f;
+      document.getElementById('previewImgPhone').style.filter = f;
     }
 
-    function downloadActiveWallpaper() {
+    function downloadActive() {
       const w = state.wallpapers.find(x => x.id === state.activeId);
       if (!w) return;
       const img = new Image();
       img.crossOrigin = 'anonymous';
       img.onload = () => {
-        const canvas = document.createElement('canvas');
-        canvas.width = img.naturalWidth || 1280;
-        canvas.height = img.naturalHeight || 720;
-        const ctx = canvas.getContext('2d');
+        const c = document.createElement('canvas');
+        c.width = img.naturalWidth || 1080;
+        c.height = img.naturalHeight || 1920;
+        const ctx = c.getContext('2d');
         const { brightness, contrast, saturate, blur } = state.filters;
         ctx.filter = `brightness(${brightness}%) contrast(${contrast}%) saturate(${saturate}%) blur(${blur}px)`;
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
-        const link = document.createElement('a');
-        link.download = w.title.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.png';
-        try {
-          link.href = canvas.toDataURL('image/png');
-        } catch (err) {
-          link.href = w.src;
-          link.target = '_blank';
-        }
-        link.click();
-        showToast('Downloading ' + w.title);
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+        const a = document.createElement('a');
+        a.download = w.title.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.png';
+        try { a.href = c.toDataURL('image/png'); } catch (e) { a.href = w.src; a.target = '_blank'; }
+        a.click();
+        showToast('Downloading...');
       };
       img.onerror = () => {
-        const link = document.createElement('a');
-        link.href = w.src;
-        link.target = '_blank';
-        link.download = w.title.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.png';
-        link.click();
-        showToast('Opening ' + w.title);
+        const a = document.createElement('a');
+        a.href = w.src; a.target = '_blank'; a.download = 'wallpaper.png'; a.click();
       };
       img.src = w.src;
     }
 
-    // Mesh Generator
-    function renderGeneratorCanvas() {
-      const canvas = document.getElementById('genCanvas');
-      const isDesk = state.genOrient === 'desktop';
-      canvas.width = isDesk ? 960 : 540;
-      canvas.height = isDesk ? 540 : 960;
-      const ctx = canvas.getContext('2d');
-      const c1 = document.getElementById('genColor1').value;
-      const c2 = document.getElementById('genColor2').value;
-      const c3 = document.getElementById('genColor3').value;
-      drawMeshGradient(ctx, canvas.width, canvas.height, c1, c2, c3);
-    }
-
-    function randomHex() {
-      return '#' + Math.floor(Math.random() * 16777215).toString(16).padStart(6, '0');
+    function updateHeroDots(idx) {
+      state.slideIdx = idx;
+      document.querySelectorAll('.hero-dot').forEach((d, i) => {
+        d.className = `hero-dot h-1.5 rounded-full transition-all ${i === idx ? 'w-5 bg-white' : 'w-1.5 bg-zinc-700'}`;
+      });
     }
 
     async function loadRemoteWallpapers() {
@@ -737,233 +557,157 @@
         const res = await fetch(base + 'wallpapers.json?t=' + Date.now());
         if (!res.ok) return;
         const list = await res.json();
-        if (!Array.isArray(list) || list.length === 0) return;
-        const existingSrc = new Set(state.wallpapers.map(w => w.src));
-        const mapped = list
-          .filter(item => item && item.src)
-          .map((item, idx) => {
-            const rawSrc = item.src.startsWith('http') ? item.src : base + item.src.replace(/^\.?\//, '');
-            return {
-              id: item.id || ('remote_' + idx + '_' + Date.now()),
-              title: item.title || 'RG X Wallpaper',
-              category: item.category || 'Anime',
-              orientation: item.orientation === 'desktop' ? 'desktop' : 'mobile',
-              resolution: item.resolution || (item.orientation === 'desktop' ? 'Desktop HD' : 'Mobile HD'),
-              author: item.author || 'RG X Studio',
-              likes: typeof item.likes === 'number' ? item.likes : 100,
-              palette: Array.isArray(item.palette) && item.palette.length ? item.palette : ['#7C3AED', '#06B6D4', '#18181B'],
-              tags: Array.isArray(item.tags) ? item.tags : [String(item.category || 'anime').toLowerCase()],
-              src: rawSrc,
-              createdAt: 1000 + idx
-            };
-          })
-          .filter(item => !existingSrc.has(item.src));
-        if (mapped.length > 0) {
-          state.wallpapers = [...mapped.reverse(), ...state.wallpapers];
-          renderCategories();
-          renderGallery();
-        }
-      } catch (e) {
-        // Offline or wallpapers.json not created yet; silently keep built-in wallpapers
-      }
+        if (!Array.isArray(list) || !list.length) return;
+        const mapped = list.filter(x => x && x.src).map((x, idx) => ({
+          id: x.id || ('r_' + idx),
+          title: x.title || 'RG X Wallpaper',
+          category: x.category || 'Anime',
+          palette: x.palette || ['#7C3AED', '#06B6D4', '#18181B'],
+          tags: x.tags || [String(x.category || 'anime').toLowerCase()],
+          src: x.src.startsWith('http') ? x.src : base + x.src.replace(/^\.?\//, '')
+        }));
+        state.wallpapers = [...mapped.reverse(), ...state.wallpapers];
+        renderCategories();
+        renderGallery();
+      } catch (e) {}
+    }
+
+    function renderGeneratorCanvas() {
+      const c = document.getElementById('genCanvas');
+      drawMeshGradient(c.getContext('2d'), 540, 960,
+        document.getElementById('genColor1').value,
+        document.getElementById('genColor2').value,
+        document.getElementById('genColor3').value);
     }
 
     function initApp() {
       state.favorites = loadFavorites();
-
-      state.wallpapers = [...INITIAL_WALLPAPERS];
-      loadRemoteWallpapers();
-
       renderCategories();
       renderGallery();
       renderGeneratorCanvas();
+      loadRemoteWallpapers();
       lucide.createIcons();
 
-      // Event Listeners
+      // Category tabs
       document.getElementById('categoryBar').addEventListener('click', e => {
-        const btn = e.target.closest('.cat-btn');
-        if (!btn) return;
-        state.category = btn.dataset.cat;
+        const b = e.target.closest('.cat-btn');
+        if (!b) return;
+        state.category = b.dataset.cat;
         renderCategories();
         renderGallery();
       });
 
+      // Hero swipe sync & tap to filter category
+      const track = document.getElementById('heroTrack');
+      track.addEventListener('scroll', () => {
+        const idx = Math.round(track.scrollLeft / track.clientWidth);
+        if (idx !== state.slideIdx && idx >= 0 && idx < 4) updateHeroDots(idx);
+      }, { passive: true });
 
-
-      document.getElementById('sortSelect').addEventListener('change', e => {
-        state.sort = e.target.value;
+      track.addEventListener('click', e => {
+        const slide = e.target.closest('[data-hero-cat]');
+        if (!slide) return;
+        state.category = slide.dataset.heroCat;
+        renderCategories();
         renderGallery();
+        document.getElementById('sectionTitle').scrollIntoView({ behavior: 'smooth' });
       });
 
+      document.getElementById('heroDots').addEventListener('click', e => {
+        const d = e.target.closest('[data-slide]');
+        if (!d) return;
+        const idx = Number(d.dataset.slide);
+        track.scrollTo({ left: idx * track.clientWidth, behavior: 'smooth' });
+        updateHeroDots(idx);
+      });
+
+      // Search toggle
+      const searchWrap = document.getElementById('searchBarWrap');
       const searchInput = document.getElementById('searchInput');
-      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      const clearBtn = document.getElementById('clearSearchBtn');
+      document.getElementById('toggleSearchBtn').addEventListener('click', () => {
+        searchWrap.classList.toggle('hidden');
+        if (!searchWrap.classList.contains('hidden')) searchInput.focus();
+      });
       searchInput.addEventListener('input', e => {
         state.search = e.target.value;
-        clearSearchBtn.classList.toggle('hidden', !state.search);
+        clearBtn.classList.toggle('hidden', !state.search);
         renderGallery();
       });
-
-      clearSearchBtn.addEventListener('click', () => {
-        searchInput.value = '';
-        state.search = '';
-        clearSearchBtn.classList.add('hidden');
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = ''; state.search = '';
+        clearBtn.classList.add('hidden');
         renderGallery();
       });
 
       document.getElementById('resetFiltersBtn').addEventListener('click', () => {
-        state.category = 'All';
-        state.orientation = 'all';
-        state.search = '';
-        searchInput.value = '';
-        clearSearchBtn.classList.add('hidden');
-
-        renderCategories();
-        renderGallery();
+        state.category = 'All'; state.search = ''; searchInput.value = '';
+        renderCategories(); renderGallery();
       });
 
-      // Gallery delegation
+      // Gallery click delegation
       document.getElementById('galleryGrid').addEventListener('click', e => {
-        const favBtn = e.target.closest('[data-fav-id]');
-        if (favBtn) {
-          e.stopPropagation();
-          toggleFavorite(favBtn.dataset.favId);
-          return;
-        }
+        const f = e.target.closest('[data-fav-id]');
+        if (f) { e.stopPropagation(); toggleFavorite(f.dataset.favId); return; }
         const card = e.target.closest('[data-open-id]');
-        if (card) {
-          openPreview(card.dataset.openId);
-        }
+        if (card) openPreview(card.dataset.openId);
       });
 
-      // Modal controls
+      // Bottom nav
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const nav = btn.dataset.nav;
+          if (nav === 'home') {
+            state.category = 'All'; renderCategories(); renderGallery();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          } else if (nav === 'explore') {
+            searchWrap.classList.remove('hidden'); searchInput.focus();
+          } else if (nav === 'studio') {
+            document.getElementById('generatorModal').classList.remove('hidden');
+            document.getElementById('generatorModal').classList.add('flex');
+            renderGeneratorCanvas();
+          } else if (nav === 'saved') {
+            state.category = 'Saved'; renderCategories(); renderGallery();
+          }
+        });
+      });
+
+      // Preview modal
       document.getElementById('closePreviewBtn').addEventListener('click', closePreview);
-      document.getElementById('previewModal').addEventListener('click', e => {
-        if (e.target.id === 'previewModal') closePreview();
+      document.getElementById('previewModal').addEventListener('click', e => { if (e.target.id === 'previewModal') closePreview(); });
+      document.querySelectorAll('.mockup-btn').forEach(b => b.addEventListener('click', () => { state.mockup = b.dataset.mockup; updateMockupView(); }));
+      document.getElementById('modalPalette').addEventListener('click', e => { const b = e.target.closest('[data-copy-hex]'); if (b) copyText(b.dataset.copyHex); });
+      ['Brightness', 'Contrast', 'Saturate', 'Blur'].forEach(n => {
+        document.getElementById('filter' + n).addEventListener('input', e => { state.filters[n.toLowerCase()] = Number(e.target.value); applyFilters(); });
       });
+      document.getElementById('resetAdjustBtn').addEventListener('click', resetFilters);
+      document.getElementById('modalFavBtn').addEventListener('click', () => { if (state.activeId) toggleFavorite(state.activeId); });
+      document.getElementById('modalDownloadBtn').addEventListener('click', downloadActive);
 
-      document.querySelectorAll('.mockup-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.mockup = btn.dataset.mockup;
-          updateMockupView();
-        });
-      });
-
-      document.getElementById('modalPalette').addEventListener('click', e => {
-        const btn = e.target.closest('[data-copy-hex]');
-        if (btn) copyText(btn.dataset.copyHex);
-      });
-
-      ['Brightness', 'Contrast', 'Saturate', 'Blur'].forEach(name => {
-        document.getElementById('filter' + name).addEventListener('input', e => {
-          state.filters[name.toLowerCase()] = Number(e.target.value);
-          applyStudioFilters();
-        });
-      });
-
-      document.getElementById('resetAdjustBtn').addEventListener('click', resetFiltersState);
-      document.getElementById('modalFavBtn').addEventListener('click', () => {
-        if (state.activeId) toggleFavorite(state.activeId);
-      });
-      document.getElementById('modalDownloadBtn').addEventListener('click', downloadActiveWallpaper);
-
-
-
-      // Generator Modal
-      const genModal = document.getElementById('generatorModal');
-      document.getElementById('openGeneratorBtn').addEventListener('click', () => {
-        genModal.classList.remove('hidden');
-        genModal.classList.add('flex');
-        renderGeneratorCanvas();
-      });
-      document.getElementById('closeGeneratorBtn').addEventListener('click', () => {
-        genModal.classList.add('hidden');
-        genModal.classList.remove('flex');
-      });
-      genModal.addEventListener('click', e => {
-        if (e.target.id === 'generatorModal') {
-          genModal.classList.add('hidden');
-          genModal.classList.remove('flex');
-        }
-      });
-
-      document.querySelectorAll('.gen-orient-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.genOrient = btn.dataset.genOrient;
-          document.querySelectorAll('.gen-orient-btn').forEach(b => {
-            const active = b.dataset.genOrient === state.genOrient;
-            b.className = active
-              ? 'gen-orient-btn rounded-lg border border-violet-500 bg-violet-500/15 py-1.5 text-xs font-semibold text-violet-200'
-              : 'gen-orient-btn rounded-lg border border-zinc-800 bg-zinc-900 py-1.5 text-xs font-semibold text-zinc-400';
-          });
-          renderGeneratorCanvas();
-        });
-      });
-
-      ['genColor1', 'genColor2', 'genColor3'].forEach(id => {
-        document.getElementById(id).addEventListener('input', renderGeneratorCanvas);
-      });
-
+      // Generator modal
+      const gm = document.getElementById('generatorModal');
+      document.getElementById('openGeneratorBtn').addEventListener('click', () => { gm.classList.remove('hidden'); gm.classList.add('flex'); renderGeneratorCanvas(); });
+      document.getElementById('closeGeneratorBtn').addEventListener('click', () => { gm.classList.add('hidden'); gm.classList.remove('flex'); });
+      ['genColor1', 'genColor2', 'genColor3'].forEach(id => document.getElementById(id).addEventListener('input', renderGeneratorCanvas));
       document.getElementById('genRandomBtn').addEventListener('click', () => {
-        document.getElementById('genColor1').value = randomHex();
-        document.getElementById('genColor2').value = randomHex();
-        document.getElementById('genColor3').value = randomHex();
+        ['genColor1', 'genColor2', 'genColor3'].forEach(id => document.getElementById(id).value = '#' + Math.floor(Math.random() * 16777215).toString(16).padStart(6, '0'));
         renderGeneratorCanvas();
       });
-
       document.getElementById('genAddGalleryBtn').addEventListener('click', () => {
-        const c1 = document.getElementById('genColor1').value;
-        const c2 = document.getElementById('genColor2').value;
-        const c3 = document.getElementById('genColor3').value;
-        const title = document.getElementById('genTitle').value.trim() || 'Custom Mesh';
-        const src = createGradientDataUrl(c1, c2, c3, state.genOrient);
-        const newItem = {
-          id: 'gen_' + Date.now(),
-          title,
-          category: 'Abstract',
-          orientation: state.genOrient,
-          resolution: state.genOrient === 'desktop' ? '1280 × 720' : '720 × 1280',
-          author: 'You (RG X Maker)',
-          likes: 1,
-          palette: [c1, c2, c3],
-          tags: ['custom', 'gradient', 'mesh'],
-          src,
-          createdAt: Date.now()
-        };
-        state.wallpapers.unshift(newItem);
+        const c1 = document.getElementById('genColor1').value, c2 = document.getElementById('genColor2').value, c3 = document.getElementById('genColor3').value;
+        const title = document.getElementById('genTitle').value.trim() || 'RG X Mesh';
+        state.wallpapers.unshift({ id: 'g_' + Date.now(), title, category: 'Abstract', palette: [c1, c2, c3], tags: ['gradient'], src: createGradientDataUrl(c1, c2, c3) });
         renderGallery();
-        genModal.classList.add('hidden');
-        genModal.classList.remove('flex');
-        showToast('Added "' + title + '" to gallery!');
+        gm.classList.add('hidden'); gm.classList.remove('flex');
+        showToast('Added to Gallery!');
       });
-
       document.getElementById('genDownloadBtn').addEventListener('click', () => {
-        const canvas = document.getElementById('genCanvas');
-        const link = document.createElement('a');
-        const title = document.getElementById('genTitle').value.trim() || 'rgx-mesh';
-        link.download = title.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.png';
-        link.href = canvas.toDataURL('image/png');
-        link.click();
-        showToast('Downloaded generated wallpaper!');
-      });
-
-      // Escape key closes modals
-      document.addEventListener('keydown', e => {
-        if (e.key === 'Escape') {
-          closePreview();
-          genModal.classList.add('hidden');
-          genModal.classList.remove('flex');
-        }
+        const a = document.createElement('a'); a.download = 'rgx-mesh.png'; a.href = document.getElementById('genCanvas').toDataURL('image/png'); a.click();
       });
     }
 
     window.addEventListener('DOMContentLoaded', initApp);
-  </script>
-<script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      });
-    }
+    if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {})); }
   </script>
 </body>
 </html>
