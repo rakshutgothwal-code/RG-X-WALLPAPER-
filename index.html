@@ -91,11 +91,7 @@
           <i data-lucide="wand-2" class="h-4 w-4"></i>
           <span class="hidden sm:inline">Create</span>
         </button>
-        <label class="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-zinc-700/80 bg-zinc-900 px-3 py-2 text-xs font-medium text-zinc-200 transition hover:bg-zinc-800 active:scale-95 sm:px-3.5 sm:text-sm">
-          <i data-lucide="upload" class="h-4 w-4"></i>
-          <span class="hidden md:inline">Upload</span>
-          <input id="uploadInput" type="file" accept="image/*" class="hidden" />
-        </label>
+
       </div>
     </div>
 
@@ -870,38 +866,7 @@
       });
       document.getElementById('modalDownloadBtn').addEventListener('click', downloadActiveWallpaper);
 
-      // Upload custom image
-      document.getElementById('uploadInput').addEventListener('change', e => {
-        const file = e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = ev => {
-          const img = new Image();
-          img.onload = () => {
-            const orient = img.width >= img.height ? 'desktop' : 'mobile';
-            const newItem = {
-              id: 'u_' + Date.now(),
-              title: file.name.replace(/\.[^/.]+$/, ''),
-              category: 'Abstract',
-              orientation: orient,
-              resolution: `${img.width} × ${img.height}`,
-              author: 'Your Upload',
-              likes: 1,
-              palette: ['#8B5CF6', '#EC4899', '#18181B'],
-              tags: ['custom', 'upload'],
-              src: ev.target.result,
-              createdAt: Date.now()
-            };
-            state.wallpapers.unshift(newItem);
-            renderGallery();
-            openPreview(newItem.id);
-            showToast('Uploaded & opened in Studio!');
-          };
-          img.src = ev.target.result;
-        };
-        reader.readAsDataURL(file);
-        e.target.value = '';
-      });
+
 
       // Generator Modal
       const genModal = document.getElementById('generatorModal');
