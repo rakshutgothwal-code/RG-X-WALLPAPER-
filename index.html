@@ -563,27 +563,42 @@
       const repo = 'rakshutgothwal-code/RG-X-WALLPAPER-';
       const rawBase = `https://raw.githubusercontent.com/${repo}/main/`;
       const apiBase = `https://api.github.com/repos/${repo}/contents/`;
-      const folders = ['cars', 'anime', 'space', 'jungle', 'cyberpunk', 'abstract'];
       const added = [];
       const existingSrc = new Set(state.wallpapers.map(w => w.src));
 
-      // 1. Auto-sync every image inside category folders on GitHub
+      // 1. Discover category folders case-insensitively from repo root (1 API call)
+      let folders = ['cars', 'anime', 'space', 'jungle', 'cyberpunk', 'abstract', 'Cars', 'Anime', 'Space', 'Jungle', 'Cyberpunk', 'Abstract'];
+      try {
+        const rootRes = await fetch(apiBase);
+        if (rootRes.ok) {
+          const rootItems = await rootRes.json();
+          if (Array.isArray(rootItems)) {
+            const found = rootItems
+              .filter(it => it && it.type === 'dir' && !it.name.startsWith('.'))
+              .map(it => it.name);
+            if (found.length) folders = found;
+          }
+        }
+      } catch (e) {}
+
+      // 2. Fetch every image inside discovered folders
       const folderPromises = folders.map(async folder => {
         try {
-          const res = await fetch(apiBase + folder);
+          const res = await fetch(apiBase + encodeURIComponent(folder));
           if (!res.ok) return [];
           const files = await res.json();
           if (!Array.isArray(files)) return [];
-          const catName = folder.charAt(0).toUpperCase() + folder.slice(1);
+          const lower = folder.toLowerCase();
+          const catName = lower.charAt(0).toUpperCase() + lower.slice(1);
           return files
             .filter(f => f && f.type === 'file' && /\.(jpg|jpeg|png|webp|gif)$/i.test(f.name))
             .map(f => ({
-              id: 'gh_' + folder + '_' + f.name,
+              id: 'gh_' + lower + '_' + f.name,
               title: formatWallpaperTitle(f.name),
               category: catName,
               palette: ['#7C3AED', '#06B6D4', '#18181B'],
-              tags: [folder, 'android', 'hd'],
-              src: f.download_url || (rawBase + folder + '/' + encodeURIComponent(f.name))
+              tags: [lower, 'android', 'hd'],
+              src: f.download_url || (rawBase + encodeURIComponent(folder) + '/' + encodeURIComponent(f.name))
             }));
         } catch (e) {
           return [];
