@@ -15,7 +15,7 @@
           }
           return 0;
         }
-        var BUNDLED_VER = '8.8';
+        var BUNDLED_VER = '8.9';
         var savedVer = localStorage.getItem('rgx_ui_version');
         var savedHtml = localStorage.getItem('rgx_ota_html');
         if (savedHtml && savedVer && cmpVer(savedVer, BUNDLED_VER) > 0 && savedHtml.indexOf('<!DOCTYPE html>') !== -1) {
@@ -90,16 +90,14 @@
     }
     .glass-dock {
       position: relative;
-      background: linear-gradient(165deg, rgba(255, 255, 255, 0.10) 0%, rgba(30, 28, 42, 0.16) 45%, rgba(12, 12, 20, 0.22) 100%);
-      backdrop-filter: blur(46px) saturate(230%) brightness(1.10);
-      -webkit-backdrop-filter: blur(46px) saturate(230%) brightness(1.10);
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: linear-gradient(165deg, rgba(16, 18, 28, 0.46) 0%, rgba(10, 12, 20, 0.54) 100%);
+      backdrop-filter: blur(52px) saturate(145%) brightness(0.72);
+      -webkit-backdrop-filter: blur(52px) saturate(145%) brightness(0.72);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       box-shadow:
-        0 18px 44px rgba(0, 0, 0, 0.52),
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.48),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.12),
-        inset 1px 0 0 rgba(255, 255, 255, 0.16),
-        inset -1px 0 0 rgba(255, 255, 255, 0.10);
+        0 18px 44px rgba(0, 0, 0, 0.60),
+        inset 0 1px 0 rgba(255, 255, 255, 0.32),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.08);
     }
     .glass-card {
       background: rgba(20, 22, 30, 0.5);
@@ -1912,7 +1910,7 @@
     }
 
 
-    const RGX_APP_VERSION = '8.8';
+    const RGX_APP_VERSION = '8.9';
 
     function compareVersions(a, b) {
       const pa = String(a || '0').split('.').map(Number);
