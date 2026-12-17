@@ -1,4 +1,4 @@
 {
-  "version": "7.8",
-  "notes": "Test Banner & Interstitial AdMob ads turned ON."
+  "version": "7.9",
+  "notes": "Fixed AdMob banner overlap on Apply sheet, Glass Edit sheet, and toast messages."
 }

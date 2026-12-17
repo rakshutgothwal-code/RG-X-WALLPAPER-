@@ -15,7 +15,7 @@
           }
           return 0;
         }
-        var BUNDLED_VER = '7.8';
+        var BUNDLED_VER = '7.9';
         var savedVer = localStorage.getItem('rgx_ui_version');
         var savedHtml = localStorage.getItem('rgx_ota_html');
         if (savedHtml && savedVer && cmpVer(savedVer, BUNDLED_VER) > 0 && savedHtml.indexOf('<!DOCTYPE html>') !== -1) {
@@ -153,6 +153,15 @@
     body.has-admob-banner #bottomDockWrap {
       bottom: calc(max(env(safe-area-inset-bottom, 0px), 16px) + 60px) !important;
       transition: bottom 0.3s ease;
+    }
+    body.has-admob-banner #applyModal {
+      padding-bottom: calc(max(env(safe-area-inset-bottom, 0px), 16px) + 68px) !important;
+    }
+    body.has-admob-banner #studioEditSheet {
+      padding-bottom: calc(max(env(safe-area-inset-bottom, 0px), 16px) + 68px) !important;
+    }
+    body.has-admob-banner #toast {
+      bottom: 132px !important;
     }
     .glass-edit-sheet {
       background: linear-gradient(165deg, rgba(24, 22, 38, 0.72), rgba(10, 10, 18, 0.86));
@@ -1661,7 +1670,7 @@
     }
 
 
-    const RGX_APP_VERSION = '7.8';
+    const RGX_APP_VERSION = '7.9';
 
     function compareVersions(a, b) {
       const pa = String(a || '0').split('.').map(Number);
