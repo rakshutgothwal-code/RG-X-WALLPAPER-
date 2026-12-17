@@ -1,4 +1,5 @@
 {
-  "version": "7.6",
-  "notes": "Fixed wallpaper framing: zero top/bottom cropping, dead-center portrait alignment, and natural parallax only for wide wallpapers."
+  "version": "7.7",
+  "notes": "Liquid Glass Software Update popup and built-in In-App APK Self-Updater (no browser needed for future updates).",
+  "apkUrl": "https://github.com/rakshutgothwal-code/RG-X-WALLPAPER-/releases/latest/download/rgx-latest.apk"
 }
