@@ -1,4 +1,4 @@
 {
-  "version": "7.5",
-  "notes": "New frosted-glass Software Update popup with RG X banner, smooth progress bar, and instant Install Now."
+  "version": "7.6",
+  "notes": "Fixed wallpaper framing: zero top/bottom cropping, dead-center portrait alignment, and natural parallax only for wide wallpapers."
 }
