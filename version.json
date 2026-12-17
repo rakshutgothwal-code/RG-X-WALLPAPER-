@@ -1,4 +1,4 @@
 {
-  "version": "7.9",
-  "notes": "Fixed AdMob banner overlap on Apply sheet, Glass Edit sheet, and toast messages."
+  "version": "8.0",
+  "notes": "Ultra-transparent Liquid Glass applied to both the Software Update popup and the bottom Home/Downloads dock."
 }
