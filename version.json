@@ -1,4 +1,4 @@
 {
-  "version": "8.2",
-  "notes": "Slower category scroll blur animation, full touch lock during updates, and Update First gate before opening wallpapers."
+  "version": "8.3",
+  "notes": "Replaced top-right Mesh Wallpaper button with a clean 3-line Menu icon."
 }

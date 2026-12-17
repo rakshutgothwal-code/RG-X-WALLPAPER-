@@ -15,7 +15,7 @@
           }
           return 0;
         }
-        var BUNDLED_VER = '8.2';
+        var BUNDLED_VER = '8.3';
         var savedVer = localStorage.getItem('rgx_ui_version');
         var savedHtml = localStorage.getItem('rgx_ota_html');
         if (savedHtml && savedVer && cmpVer(savedVer, BUNDLED_VER) > 0 && savedHtml.indexOf('<!DOCTYPE html>') !== -1) {
@@ -276,8 +276,8 @@
         <span class="truncate text-xs font-medium text-zinc-400">Search anime, cars, space...</span>
       </button>
 
-      <button id="openGeneratorBtn" type="button" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full glass-pill-active active:scale-95 transition" aria-label="Create Wallpaper">
-        <i data-lucide="wand-2" class="h-4 w-4"></i>
+      <button id="openMenuBtn" type="button" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full glass-btn text-white active:scale-95 transition" aria-label="Menu">
+        <i data-lucide="menu" class="h-4 w-4"></i>
       </button>
     </div>
 
@@ -1774,7 +1774,7 @@
     }
 
 
-    const RGX_APP_VERSION = '8.2';
+    const RGX_APP_VERSION = '8.3';
 
     function compareVersions(a, b) {
       const pa = String(a || '0').split('.').map(Number);
@@ -2339,7 +2339,7 @@
 
       // Generator Modal
       const gm = document.getElementById('generatorModal');
-      document.getElementById('openGeneratorBtn').addEventListener('click', () => { gm.classList.remove('hidden'); gm.classList.add('flex'); renderGeneratorCanvas(); });
+      document.getElementById('openMenuBtn')?.addEventListener('click', () => showToast('Menu ready for customization!'));
       document.getElementById('closeGeneratorBtn').addEventListener('click', () => { gm.classList.add('hidden'); gm.classList.remove('flex'); });
       ['genColor1', 'genColor2', 'genColor3'].forEach(id => document.getElementById(id).addEventListener('input', renderGeneratorCanvas));
       document.getElementById('genRandomBtn').addEventListener('click', () => {
