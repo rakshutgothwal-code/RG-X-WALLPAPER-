@@ -1,4 +1,4 @@
 {
-  "version": "8.3",
-  "notes": "Replaced top-right Mesh Wallpaper button with a clean 3-line Menu icon."
+  "version": "8.4",
+  "notes": "Seamless progressive top header blur (no boxy line) and slow scroll morph for Search bar into compact icon."
 }

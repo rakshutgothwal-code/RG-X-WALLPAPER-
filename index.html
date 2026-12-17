@@ -15,7 +15,7 @@
           }
           return 0;
         }
-        var BUNDLED_VER = '8.3';
+        var BUNDLED_VER = '8.4';
         var savedVer = localStorage.getItem('rgx_ui_version');
         var savedHtml = localStorage.getItem('rgx_ota_html');
         if (savedHtml && savedVer && cmpVer(savedVer, BUNDLED_VER) > 0 && savedHtml.indexOf('<!DOCTYPE html>') !== -1) {
@@ -245,6 +245,72 @@
       position: relative;
       z-index: 1;
     }
+    /* True Multi-Layer Progressive Top Blur (zero hard box line!) */
+    .rgx-prog-blur {
+      position: absolute;
+      inset: 0;
+      bottom: -22px;
+      pointer-events: none;
+      z-index: -1;
+    }
+    .rgx-prog-blur > span {
+      position: absolute;
+      inset: 0;
+      display: block;
+    }
+    .rgx-prog-blur .b1 {
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.85) 55%, rgba(0,0,0,0) 100%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.85) 55%, rgba(0,0,0,0) 100%);
+    }
+    .rgx-prog-blur .b2 {
+      backdrop-filter: blur(12px) saturate(160%);
+      -webkit-backdrop-filter: blur(12px) saturate(160%);
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.9) 38%, rgba(0,0,0,0) 78%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.9) 38%, rgba(0,0,0,0) 78%);
+    }
+    .rgx-prog-blur .b3 {
+      backdrop-filter: blur(26px) saturate(190%);
+      -webkit-backdrop-filter: blur(26px) saturate(190%);
+      background: linear-gradient(to bottom, rgba(0,0,0,0.68) 0%, rgba(0,0,0,0.34) 48%, rgba(0,0,0,0) 100%);
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.85) 32%, rgba(0,0,0,0) 68%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.85) 32%, rgba(0,0,0,0) 68%);
+    }
+    /* Smooth Search Pill -> Compact Circle Icon Morph */
+    #openSearchBarBtn {
+      transition:
+        flex-grow 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+        max-width 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+        width 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+        padding 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+        gap 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.4s ease,
+        border-color 0.4s ease;
+    }
+    #openSearchBarBtn.search-compact {
+      flex-grow: 0 !important;
+      width: 36px !important;
+      max-width: 36px !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+      gap: 0 !important;
+      justify-content: center !important;
+    }
+    #searchBarLabel {
+      transition:
+        opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        max-width 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.38s ease;
+      max-width: 240px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    #openSearchBarBtn.search-compact #searchBarLabel {
+      opacity: 0;
+      max-width: 0;
+      filter: blur(4px);
+    }
     .rgx-update-banner {
       background: radial-gradient(circle at 22% 50%, rgba(139,92,246,0.38), transparent 55%),
                   radial-gradient(circle at 80% 50%, rgba(34,211,238,0.28), transparent 55%),
@@ -262,23 +328,30 @@
     <div class="absolute bottom-16 left-1/4 h-72 w-72 rounded-full bg-fuchsia-600/12 blur-[130px]"></div>
   </div>
 
-  <!-- Home Top Glass Header -->
-  <header style="padding-top: max(env(safe-area-inset-top, 0px), 36px);" class="sticky top-0 z-30 bg-black/55 backdrop-blur-2xl border-b border-white/[0.07]">
+  <!-- Home Top Progressive-Blur Glass Header (Zero Boxy Line) -->
+  <header style="padding-top: max(env(safe-area-inset-top, 0px), 36px);" class="sticky top-0 z-30 relative">
+    <div class="rgx-prog-blur" aria-hidden="true">
+      <span class="b1"></span>
+      <span class="b2"></span>
+      <span class="b3"></span>
+    </div>
     <div class="mx-auto flex max-w-2xl items-center justify-between gap-2.5 px-4 py-3">
       <div class="flex items-center gap-2 shrink-0">
         <img src="icon-512.png" alt="RG X" class="h-9 w-9 rounded-2xl object-cover ring-1 ring-violet-400/50 shadow-lg shadow-violet-600/20" />
         <h1 class="text-base font-extrabold tracking-wide text-white">RG X</h1>
       </div>
 
-      <!-- Stylish Clickable Glass Search Bar (Opens Dedicated Search Page) -->
-      <button id="openSearchBarBtn" type="button" class="flex flex-1 items-center gap-2.5 rounded-full glass-search-bar px-3.5 py-2 text-left active:scale-[0.98] transition min-w-0">
-        <i data-lucide="search" class="h-4 w-4 shrink-0 text-violet-300"></i>
-        <span class="truncate text-xs font-medium text-zinc-400">Search anime, cars, space...</span>
-      </button>
+      <div class="flex flex-1 items-center justify-end gap-2 min-w-0">
+        <!-- Morphing Glass Search Pill -> Compact Search Icon on Scroll -->
+        <button id="openSearchBarBtn" type="button" class="flex flex-1 max-w-[260px] h-9 items-center gap-2 rounded-full glass-search-bar px-3.5 text-left active:scale-[0.96] min-w-0 overflow-hidden" aria-label="Search">
+          <i data-lucide="search" class="h-4 w-4 shrink-0 text-violet-300"></i>
+          <span id="searchBarLabel" class="truncate text-xs font-medium text-zinc-400">Search anime, cars, space...</span>
+        </button>
 
-      <button id="openMenuBtn" type="button" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full glass-btn text-white active:scale-95 transition" aria-label="Menu">
-        <i data-lucide="menu" class="h-4 w-4"></i>
-      </button>
+        <button id="openMenuBtn" type="button" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full glass-btn text-white active:scale-95 transition" aria-label="Menu">
+          <i data-lucide="menu" class="h-4 w-4"></i>
+        </button>
+      </div>
     </div>
 
     <!-- Glowing Frosted Glass Category Pills (Tapping Any Category Opens Its Own Page) -->
@@ -924,6 +997,8 @@
 
       // Only collapse smoothly when on Home with 'All' selected
       if (overlayOpen || state.homeMode !== 'All') {
+        const sBtnR = document.getElementById('openSearchBarBtn');
+        if (sBtnR) sBtnR.classList.remove('search-compact');
         others.forEach(btn => {
           btn.style.transform = '';
           btn.style.opacity = '';
@@ -957,6 +1032,11 @@
         btn.style.opacity = opacity.toFixed(3);
         btn.style.pointerEvents = ease > 0.7 ? 'none' : '';
       });
+
+      const sBtn = document.getElementById('openSearchBarBtn');
+      if (sBtn) {
+        sBtn.classList.toggle('search-compact', window.scrollY > 95);
+      }
     }
 
     function smartShuffleAll(list) {
@@ -1774,7 +1854,7 @@
     }
 
 
-    const RGX_APP_VERSION = '8.3';
+    const RGX_APP_VERSION = '8.4';
 
     function compareVersions(a, b) {
       const pa = String(a || '0').split('.').map(Number);
