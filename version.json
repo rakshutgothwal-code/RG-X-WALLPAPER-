@@ -1,4 +1,4 @@
 {
-  "version": "8.5",
-  "notes": "Smoother category tuck timing and pixel-accurate search bar morph into an exact round circle matching the Menu button."
+  "version": "8.6",
+  "notes": "Fixed missing Anime & Space wallpapers: switched to 1-call recursive loader (avoids GitHub rate limit), finds nested folders, and caches wallpapers locally."
 }

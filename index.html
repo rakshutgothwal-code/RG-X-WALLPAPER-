@@ -15,7 +15,7 @@
           }
           return 0;
         }
-        var BUNDLED_VER = '8.5';
+        var BUNDLED_VER = '8.6';
         var savedVer = localStorage.getItem('rgx_ui_version');
         var savedHtml = localStorage.getItem('rgx_ota_html');
         if (savedHtml && savedVer && cmpVer(savedVer, BUNDLED_VER) > 0 && savedHtml.indexOf('<!DOCTYPE html>') !== -1) {
@@ -1782,85 +1782,121 @@
         .replace(/\b\w/g, c => c.toUpperCase()) || 'RG X Wallpaper';
     }
 
+    function mergeWallpapersUnique(baseList, newList) {
+      const seen = new Set();
+      const out = [];
+      [...newList, ...baseList].forEach(w => {
+        if (!w || !w.src) return;
+        if (!seen.has(w.src)) {
+          seen.add(w.src);
+          out.push(w);
+        }
+      });
+      return out;
+    }
+
+    function saveWallpapersCache(list) {
+      try {
+        // Cache only remote URLs (never huge base64 studio items) to stay way under quota
+        const slim = list.filter(w => w && w.src && /^https?:\/\//i.test(w.src)).slice(0, 600);
+        if (slim.length > 0) {
+          localStorage.setItem('rgx_wallpapers_cache', JSON.stringify(slim));
+        }
+      } catch (e) {}
+    }
+
+    function hydrateCachedWallpapers() {
+      try {
+        const cached = JSON.parse(localStorage.getItem('rgx_wallpapers_cache') || '[]');
+        if (Array.isArray(cached) && cached.length > 0) {
+          state.wallpapers = mergeWallpapersUnique(state.wallpapers, cached);
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+
     async function loadRemoteWallpapers() {
       const repo = 'rakshutgothwal-code/RG-X-WALLPAPER-';
       const rawBase = `https://raw.githubusercontent.com/${repo}/main/`;
-      const apiBase = `https://api.github.com/repos/${repo}/contents/`;
-      const added = [];
-      const existingSrc = new Set(state.wallpapers.map(w => w.src));
+      const fetched = [];
 
-      let folders = ['cars', 'anime', 'space', 'jungle', 'cyberpunk', 'abstract', 'Cars', 'Anime', 'Space', 'Jungle', 'Cyberpunk', 'Abstract'];
+      // 1. Try wallpapers.json on raw.githubusercontent.com first (NO API rate limit!)
       try {
-        const rootRes = await fetch(apiBase);
-        if (rootRes.ok) {
-          const rootItems = await rootRes.json();
-          if (Array.isArray(rootItems)) {
-            const found = rootItems
-              .filter(it => it && it.type === 'dir' && !it.name.startsWith('.'))
-              .map(it => it.name);
-            if (found.length) folders = found;
-          }
-        }
-      } catch (e) {}
-
-      const folderPromises = folders.map(async folder => {
-        try {
-          const res = await fetch(apiBase + encodeURIComponent(folder));
-          if (!res.ok) return [];
-          const files = await res.json();
-          if (!Array.isArray(files)) return [];
-          const lower = folder.toLowerCase();
-          const catName = lower.charAt(0).toUpperCase() + lower.slice(1);
-          return files
-            .filter(f => f && f.type === 'file' && /\.(jpg|jpeg|png|webp|gif)$/i.test(f.name))
-            .map(f => ({
-              id: 'gh_' + lower + '_' + f.name,
-              title: formatWallpaperTitle(f.name),
-              category: catName,
-              palette: ['#8B5CF6', '#06B6D4', '#18181B'],
-              tags: [lower, 'android', 'hd'],
-              src: f.download_url || (rawBase + encodeURIComponent(folder) + '/' + encodeURIComponent(f.name))
-            }));
-        } catch (e) { return []; }
-      });
-
-      const results = await Promise.all(folderPromises);
-      results.flat().forEach(item => {
-        if (!existingSrc.has(item.src)) {
-          existingSrc.add(item.src);
-          added.push(item);
-        }
-      });
-
-      try {
-        const res = await fetch(rawBase + 'wallpapers.json?t=' + Date.now());
+        const res = await fetch(rawBase + 'wallpapers.json?t=' + Date.now(), { cache: 'no-store' });
         if (res.ok) {
           const list = await res.json();
           if (Array.isArray(list)) {
             list.filter(x => x && x.src).forEach((x, idx) => {
               const src = x.src.startsWith('http') ? x.src : rawBase + x.src.replace(/^\.?\//, '');
-              if (!existingSrc.has(src)) {
-                existingSrc.add(src);
-                added.push({
-                  id: x.id || ('r_' + idx),
-                  title: x.title || 'RG X Wallpaper',
-                  category: x.category || 'Anime',
-                  palette: x.palette || ['#8B5CF6', '#06B6D4', '#18181B'],
-                  tags: x.tags || [String(x.category || 'anime').toLowerCase()],
-                  src
-                });
-              }
+              const cat = String(x.category || 'Anime');
+              fetched.push({
+                id: x.id || ('r_' + idx),
+                title: x.title || 'RG X Wallpaper',
+                category: cat.charAt(0).toUpperCase() + cat.slice(1).toLowerCase(),
+                palette: x.palette || ['#8B5CF6', '#06B6D4', '#18181B'],
+                tags: x.tags || [cat.toLowerCase()],
+                src
+              });
             });
           }
         }
       } catch (e) {}
 
-      if (added.length > 0) {
-        state.wallpapers = smartShuffleAll([...added, ...state.wallpapers]);
+      // 2. Use Git Recursive Trees API (ONLY 1 API request instead of 13! Also finds nested subfolders!)
+      const lastTreeAt = Number(localStorage.getItem('rgx_tree_fetched_at') || '0');
+      const hasCache = state.wallpapers.some(w => /^https?:\/\//i.test(w.src || ''));
+      const cooldownOk = !hasCache || (Date.now() - lastTreeAt > 90000); // 90s smart throttle saves rate limit
+
+      if (cooldownOk) {
+        try {
+          const treeRes = await fetch(`https://api.github.com/repos/${repo}/git/trees/main?recursive=1`);
+          if (treeRes.ok) {
+            const treeData = await treeRes.json();
+            if (treeData && Array.isArray(treeData.tree)) {
+              localStorage.setItem('rgx_tree_fetched_at', String(Date.now()));
+              const skipNames = /^(icon-|hero-|rgx-)/i;
+              treeData.tree.forEach(node => {
+                if (!node || node.type !== 'blob' || !node.path) return;
+                if (node.path.startsWith('.') || node.path.startsWith('android/') || node.path.startsWith('www/')) return;
+                if (!/\.(jpg|jpeg|png|webp|gif)$/i.test(node.path)) return;
+                const parts = node.path.split('/');
+                if (parts.length < 2) return; // Only folder wallpapers (not root icons/hero images)
+                const filename = parts[parts.length - 1];
+                if (skipNames.test(filename)) return;
+                const folder = parts[0].toLowerCase();
+                const catName = folder.charAt(0).toUpperCase() + folder.slice(1);
+                const encodedPath = parts.map(encodeURIComponent).join('/');
+                fetched.push({
+                  id: 'gh_' + node.path.toLowerCase().replace(/[^a-z0-9]+/g, '_'),
+                  title: formatWallpaperTitle(filename),
+                  category: catName,
+                  palette: ['#8B5CF6', '#06B6D4', '#18181B'],
+                  tags: [folder, 'android', 'hd', ...parts.slice(1, -1).map(s => s.toLowerCase())],
+                  src: rawBase + encodedPath
+                });
+              });
+            }
+          }
+        } catch (e) {}
+      }
+
+      // 3. Fallback: if tree API didn't return anything (rate limit), try jsDelivr / cached wallpapers
+      if (fetched.length > 0) {
+        const merged = mergeWallpapersUnique(state.wallpapers, fetched);
+        state.wallpapers = smartShuffleAll(merged);
+        saveWallpapersCache(state.wallpapers);
         renderCategories();
         renderGallery();
         if (state.activeCatPage) renderCategoryPage(state.activeCatPage);
         if (!document.getElementById('searchPage').classList.contains('hidden')) renderSearchState();
+      } else if (!hasCache) {
+        if (hydrateCachedWallpapers()) {
+          hydrateCachedWallpapers();
+      state.wallpapers = smartShuffleAll(state.wallpapers);
+          renderCategories();
+          renderGallery();
+        }
       }
     }
 
@@ -1873,7 +1909,7 @@
     }
 
 
-    const RGX_APP_VERSION = '8.5';
+    const RGX_APP_VERSION = '8.6';
 
     function compareVersions(a, b) {
       const pa = String(a || '0').split('.').map(Number);
