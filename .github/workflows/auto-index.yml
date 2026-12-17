@@ -1,0 +1,69 @@
+name: Auto Generate wallpapers.json
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Scan All Wallpaper Folders & Write wallpapers.json
+        run: |
+          python3 - << 'PYEOF'
+          import os, json, re
+
+          EXTS = (".jpg", ".jpeg", ".png", ".webp", ".gif")
+          SKIP_DIRS = {".git", ".github", "android", "www", "node_modules"}
+          SKIP_FILES = re.compile(r"^(icon-|hero-|rgx-)", re.I)
+
+          items = []
+          for root, dirs, files in os.walk("."):
+              dirs[:] = sorted([d for d in dirs if d not in SKIP_DIRS and not d.startswith(".")])
+              rel_root = os.path.relpath(root, ".")
+              if rel_root == ".":
+                  continue
+              parts = rel_root.split(os.sep)
+              folder = parts[0].strip()
+              cat = folder.capitalize()
+              for fn in sorted(files):
+                  if not fn.lower().endswith(EXTS):
+                      continue
+                  if SKIP_FILES.match(fn):
+                      continue
+                  rel_path = os.path.join(rel_root, fn).replace("\\", "/")
+                  title = re.sub(r"\.[^.]+$", "", fn)
+                  title = re.sub(r"[-_]+", " ", title).strip().title() or "RG X Wallpaper"
+                  item_id = "wp_" + re.sub(r"[^a-z0-9]+", "_", rel_path.lower()).strip("_")
+                  items.append({
+                      "id": item_id,
+                      "title": title,
+                      "category": cat,
+                      "palette": ["#8B5CF6", "#06B6D4", "#18181B"],
+                      "tags": [folder.lower(), "amoled", "4k", "hd"] + [p.lower() for p in parts[1:]],
+                      "src": rel_path
+                  })
+
+          with open("wallpapers.json", "w", encoding="utf-8") as f:
+              json.dump(items, f, indent=2)
+          print(f"Indexed {len(items)} wallpapers into wallpapers.json!")
+          PYEOF
+
+      - name: Commit wallpapers.json if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add wallpapers.json
+          if git diff --cached --quiet; then
+            echo "wallpapers.json already up to date."
+          else
+            git commit -m "Auto-update wallpapers.json"
+            git push
+          fi
