@@ -475,7 +475,7 @@
     function cardMarkup(w) {
       const isFav = state.favorites.includes(w.id);
       return `
-        <article class="card-anim group relative aspect-[3/4] overflow-hidden rounded-3xl glass-card cursor-pointer active:scale-[0.97] transition duration-300" data-open-id="${w.id}">
+        <article class="card-anim group relative aspect-[2/3] overflow-hidden rounded-3xl glass-card cursor-pointer active:scale-[0.97] transition duration-300" data-open-id="${w.id}">
           <img src="${w.src}" alt="${w.title}" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
           <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
           <button type="button" data-fav-id="${w.id}" class="absolute right-2.5 top-2.5 flex h-8 w-8 items-center justify-center rounded-full glass-btn active:scale-90 transition ${isFav ? 'text-rose-400' : 'text-white/90'}" aria-label="Save">
