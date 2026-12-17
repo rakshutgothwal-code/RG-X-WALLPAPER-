@@ -15,7 +15,7 @@
           }
           return 0;
         }
-        var BUNDLED_VER = '7.1';
+        var BUNDLED_VER = '7.2';
         var savedVer = localStorage.getItem('rgx_ui_version');
         var savedHtml = localStorage.getItem('rgx_ota_html');
         if (savedHtml && savedVer && cmpVer(savedVer, BUNDLED_VER) > 0 && savedHtml.indexOf('<!DOCTYPE html>') !== -1) {
@@ -549,15 +549,49 @@
           </div>
         </div>
 
-        <div class="flex items-center gap-2.5">
-          <button id="modalFavBtn" type="button" class="flex items-center justify-center gap-1.5 rounded-2xl glass-btn px-4 py-3 text-xs font-semibold text-white active:scale-95 transition">
-            <i data-lucide="heart" class="h-4 w-4"></i> <span id="modalFavText">Save</span>
+        <div class="flex items-center gap-2">
+          <button id="modalFavBtn" type="button" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl glass-btn text-white active:scale-95 transition" aria-label="Save">
+            <i data-lucide="heart" class="h-4 w-4"></i>
+            <span id="modalFavText" class="sr-only">Save</span>
           </button>
-          <button id="modalDownloadBtn" type="button" class="flex-1 flex items-center justify-center gap-2 rounded-2xl glass-pill-active py-3 text-xs font-bold active:scale-95 transition">
-            <i data-lucide="download" class="h-4 w-4"></i> Download PNG
+          <button id="modalDownloadBtn" type="button" class="flex-1 flex items-center justify-center gap-1.5 rounded-2xl glass-btn py-3 text-xs font-semibold text-white active:scale-95 transition">
+            <i data-lucide="download" class="h-4 w-4"></i> Download
+          </button>
+          <button id="modalApplyBtn" type="button" class="flex-1 flex items-center justify-center gap-1.5 rounded-2xl glass-pill-active py-3 text-xs font-bold active:scale-95 transition">
+            <i data-lucide="wallpaper" class="h-4 w-4"></i> Apply
           </button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Frosted Glass Apply Wallpaper Sheet (Home / Lock / Both) -->
+  <div id="applyModal" class="fixed inset-0 z-[75] hidden items-end justify-center bg-black/75 p-4 backdrop-blur-md" role="dialog" aria-modal="true">
+    <div class="w-full max-w-sm rounded-3xl glass-surface p-4 shadow-2xl border border-white/15 space-y-2.5">
+      <div class="flex items-center justify-between px-1 pb-1">
+        <div class="flex items-center gap-2">
+          <div class="flex h-8 w-8 items-center justify-center rounded-xl glass-pill-active">
+            <i data-lucide="smartphone" class="h-4 w-4 text-white"></i>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-white leading-tight">Apply Wallpaper</h3>
+            <p class="text-[11px] text-zinc-400">Choose where to set it</p>
+          </div>
+        </div>
+        <button id="closeApplyModalBtn" type="button" class="flex h-8 w-8 items-center justify-center rounded-full glass-btn text-zinc-300 active:scale-90 transition" aria-label="Close">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+
+      <button type="button" data-apply-target="home" class="apply-opt-btn flex w-full items-center gap-3 rounded-2xl glass-btn px-4 py-3 text-left text-sm font-semibold text-white active:scale-[0.98] transition">
+        <i data-lucide="home" class="h-4 w-4 text-violet-300"></i> Home Screen
+      </button>
+      <button type="button" data-apply-target="lock" class="apply-opt-btn flex w-full items-center gap-3 rounded-2xl glass-btn px-4 py-3 text-left text-sm font-semibold text-white active:scale-[0.98] transition">
+        <i data-lucide="lock" class="h-4 w-4 text-cyan-300"></i> Lock Screen
+      </button>
+      <button type="button" data-apply-target="both" class="apply-opt-btn flex w-full items-center justify-center gap-2 rounded-2xl glass-pill-active px-4 py-3 text-sm font-bold text-white active:scale-[0.98] transition">
+        <i data-lucide="check-circle-2" class="h-4 w-4"></i> Home & Lock Screen
+      </button>
     </div>
   </div>
 
@@ -1225,6 +1259,97 @@
       } catch (e) {}
     }
 
+    window.__rgxWallpaperApplied = function(ok, msg) {
+      const btn = document.getElementById('modalApplyBtn');
+      if (btn) {
+        btn.disabled = false;
+        btn.innerHTML = '<i data-lucide="wallpaper" class="h-4 w-4"></i> Apply';
+        lucide.createIcons();
+      }
+      showToast(msg || (ok ? 'Wallpaper applied!' : 'Apply failed'));
+    };
+
+    function openApplyModal() {
+      const m = document.getElementById('applyModal');
+      if (!m) return;
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeApplyModal() {
+      const m = document.getElementById('applyModal');
+      if (!m) return;
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    async function applyActiveWallpaper(target) {
+      const w = state.wallpapers.find(x => x.id === state.activeId) || state.downloads.find(x => x.id === state.activeId);
+      if (!w) return;
+      closeApplyModal();
+
+      const btn = document.getElementById('modalApplyBtn');
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<i data-lucide="loader-2" class="h-4 w-4 animate-spin"></i> Applying...';
+        lucide.createIcons();
+      }
+      showToast('Applying wallpaper...');
+
+      if (!window.RGXWallpaper) {
+        setTimeout(() => window.__rgxWallpaperApplied(false, 'Install v7.2 APK to apply natively'), 300);
+        return;
+      }
+
+      const hasFilters = state.filters.brightness !== 100 || state.filters.contrast !== 100 || state.filters.saturate !== 100 || state.filters.blur !== 0;
+
+      // For remote URLs with no filters, prefer native direct download (faster & full quality!)
+      if (!hasFilters && /^https?:\/\//i.test(w.src) && typeof window.RGXWallpaper.setFromUrl === 'function') {
+        try {
+          window.RGXWallpaper.setFromUrl(w.src, target);
+          return;
+        } catch (e) {}
+      }
+
+      // Otherwise render active image (with any Studio Adjust filters) to JPEG base64 and send to WallpaperManager
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => {
+        try {
+          const maxW = 1440;
+          const nw = img.naturalWidth || 1080;
+          const nh = img.naturalHeight || 1920;
+          const scale = nw > maxW ? maxW / nw : 1;
+          const c = document.createElement('canvas');
+          c.width = Math.round(nw * scale);
+          c.height = Math.round(nh * scale);
+          const ctx = c.getContext('2d');
+          if (hasFilters) {
+            const { brightness, contrast, saturate, blur } = state.filters;
+            ctx.filter = `brightness(${brightness}%) contrast(${contrast}%) saturate(${saturate}%) blur(${blur}px)`;
+          }
+          ctx.drawImage(img, 0, 0, c.width, c.height);
+          const dataUrl = c.toDataURL('image/jpeg', 0.92);
+          window.RGXWallpaper.setFromBase64(dataUrl, target);
+        } catch (err) {
+          if (/^https?:\/\//i.test(w.src) && typeof window.RGXWallpaper.setFromUrl === 'function') {
+            window.RGXWallpaper.setFromUrl(w.src, target);
+          } else {
+            window.__rgxWallpaperApplied(false, 'Apply failed, try again');
+          }
+        }
+      };
+      img.onerror = () => {
+        if (/^https?:\/\//i.test(w.src) && typeof window.RGXWallpaper.setFromUrl === 'function') {
+          window.RGXWallpaper.setFromUrl(w.src, target);
+        } else {
+          window.__rgxWallpaperApplied(false, 'Could not load wallpaper');
+        }
+      };
+      img.src = w.src;
+    }
+
     function downloadActive() {
       const w = state.wallpapers.find(x => x.id === state.activeId) || state.downloads.find(x => x.id === state.activeId);
       if (!w) return;
@@ -1366,7 +1491,7 @@
     }
 
 
-    const RGX_APP_VERSION = '7.1';
+    const RGX_APP_VERSION = '7.2';
 
     function compareVersions(a, b) {
       const pa = String(a || '0').split('.').map(Number);
@@ -1872,6 +1997,12 @@
       document.getElementById('resetAdjustBtn').addEventListener('click', resetFilters);
       document.getElementById('modalFavBtn').addEventListener('click', () => { if (state.activeId) toggleFavorite(state.activeId); });
       document.getElementById('modalDownloadBtn').addEventListener('click', downloadActive);
+      document.getElementById('modalApplyBtn')?.addEventListener('click', openApplyModal);
+      document.getElementById('closeApplyModalBtn')?.addEventListener('click', closeApplyModal);
+      document.getElementById('applyModal')?.addEventListener('click', e => { if (e.target.id === 'applyModal') closeApplyModal(); });
+      document.querySelectorAll('.apply-opt-btn').forEach(b => {
+        b.addEventListener('click', () => applyActiveWallpaper(b.dataset.applyTarget));
+      });
 
       // Generator Modal
       const gm = document.getElementById('generatorModal');
