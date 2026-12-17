@@ -47,7 +47,7 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      - name: Configure Google AdMob App ID in AndroidManifest & strings.xml
+      - name: Configure AdMob App ID & SET_WALLPAPER Permission
         run: |
           python3 - << 'PYEOF'
           # 1. Inject admob_app_id into strings.xml
@@ -62,19 +62,131 @@ jobs:
               with open(s_path, "w", encoding="utf-8") as f:
                   f.write(s_xml)
 
-          # 2. Inject APPLICATION_ID meta-data inside <application> in AndroidManifest.xml
+          # 2. Inject SET_WALLPAPER permission & AdMob APPLICATION_ID meta-data in AndroidManifest.xml
           m_path = "android/app/src/main/AndroidManifest.xml"
           with open(m_path, "r", encoding="utf-8") as f:
               m_xml = f.read()
+          if "android.permission.SET_WALLPAPER" not in m_xml:
+              m_xml = m_xml.replace(
+                  "</manifest>",
+                  '    <uses-permission android:name="android.permission.SET_WALLPAPER" />\n</manifest>'
+              )
           if "com.google.android.gms.ads.APPLICATION_ID" not in m_xml:
               m_xml = m_xml.replace(
                   "</application>",
                   '        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="@string/admob_app_id" />\n    </application>'
               )
-              with open(m_path, "w", encoding="utf-8") as f:
-                  f.write(m_xml)
-          print("AdMob App ID configured cleanly in strings.xml & AndroidManifest.xml!")
+          with open(m_path, "w", encoding="utf-8") as f:
+              f.write(m_xml)
+          print("AdMob App ID & SET_WALLPAPER permission configured cleanly!")
           PYEOF
+
+      - name: Add Native Android WallpaperManager Bridge
+        run: |
+          cat << 'JAVAEOF' > android/app/src/main/java/com/rgx/wallpaper/MainActivity.java
+          package com.rgx.wallpaper;
+
+          import android.app.WallpaperManager;
+          import android.graphics.Bitmap;
+          import android.graphics.BitmapFactory;
+          import android.os.Build;
+          import android.os.Bundle;
+          import android.util.Base64;
+          import android.webkit.JavascriptInterface;
+          import com.getcapacitor.BridgeActivity;
+          import java.io.InputStream;
+          import java.net.HttpURLConnection;
+          import java.net.URL;
+
+          public class MainActivity extends BridgeActivity {
+              @Override
+              public void onCreate(Bundle savedInstanceState) {
+                  super.onCreate(savedInstanceState);
+                  if (this.bridge != null && this.bridge.getWebView() != null) {
+                      this.bridge.getWebView().addJavascriptInterface(new RGXWallpaperBridge(), "RGXWallpaper");
+                  }
+              }
+
+              private void notifyResult(final boolean ok, final String msg) {
+                  final String safe = (msg == null ? "" : msg).replace("'", "").replace("\n", " ").replace("\r", " ");
+                  runOnUiThread(() -> {
+                      if (bridge != null && bridge.getWebView() != null) {
+                          bridge.getWebView().evaluateJavascript(
+                              "window.__rgxWallpaperApplied && window.__rgxWallpaperApplied(" + ok + ", '" + safe + "')",
+                              null
+                          );
+                      }
+                  });
+              }
+
+              private void applyBitmap(Bitmap bitmap, String target) throws Exception {
+                  if (bitmap == null) throw new Exception("Invalid image");
+                  WallpaperManager wm = WallpaperManager.getInstance(getApplicationContext());
+                  String mode = target == null ? "both" : target.toLowerCase();
+                  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                      if ("home".equals(mode)) {
+                          wm.setBitmap(bitmap, null, true, WallpaperManager.FLAG_SYSTEM);
+                      } else if ("lock".equals(mode)) {
+                          wm.setBitmap(bitmap, null, true, WallpaperManager.FLAG_LOCK);
+                      } else {
+                          wm.setBitmap(bitmap, null, true, WallpaperManager.FLAG_SYSTEM | WallpaperManager.FLAG_LOCK);
+                      }
+                  } else {
+                      wm.setBitmap(bitmap);
+                  }
+                  if ("home".equals(mode)) {
+                      notifyResult(true, "Applied to Home Screen!");
+                  } else if ("lock".equals(mode)) {
+                      notifyResult(true, "Applied to Lock Screen!");
+                  } else {
+                      notifyResult(true, "Applied to Home & Lock Screen!");
+                  }
+              }
+
+              public class RGXWallpaperBridge {
+                  @JavascriptInterface
+                  public void setFromBase64(final String base64Data, final String target) {
+                      new Thread(() -> {
+                          try {
+                              String clean = base64Data == null ? "" : base64Data;
+                              int commaIdx = clean.indexOf(",");
+                              if (commaIdx != -1) {
+                                  clean = clean.substring(commaIdx + 1);
+                              }
+                              byte[] bytes = Base64.decode(clean, Base64.DEFAULT);
+                              Bitmap bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.length);
+                              applyBitmap(bitmap, target);
+                          } catch (Exception e) {
+                              notifyResult(false, "Apply failed: " + e.getMessage());
+                          }
+                      }).start();
+                  }
+
+                  @JavascriptInterface
+                  public void setFromUrl(final String imageUrl, final String target) {
+                      new Thread(() -> {
+                          try {
+                              URL url = new URL(imageUrl);
+                              HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+                              conn.setConnectTimeout(12000);
+                              conn.setReadTimeout(20000);
+                              conn.setInstanceFollowRedirects(true);
+                              conn.connect();
+                              try (InputStream is = conn.getInputStream()) {
+                                  Bitmap bitmap = BitmapFactory.decodeStream(is);
+                                  applyBitmap(bitmap, target);
+                              } finally {
+                                  conn.disconnect();
+                              }
+                          } catch (Exception e) {
+                              notifyResult(false, "Apply failed: " + e.getMessage());
+                          }
+                      }).start();
+                  }
+              }
+          }
+          JAVAEOF
+          sed -i 's/^          //' android/app/src/main/java/com/rgx/wallpaper/MainActivity.java
 
       - name: Restore Custom RG X App Icon
         run: |
@@ -84,10 +196,10 @@ jobs:
             echo "Custom RG X icon applied!"
           fi
 
-      - name: Set App Version 7.0.0
+      - name: Set App Version 7.2.0
         run: |
-          sed -i 's/versionName ".*"/versionName "7.0.0"/' android/app/build.gradle
-          sed -i 's/versionCode [0-9]*/versionCode 10/' android/app/build.gradle
+          sed -i 's/versionName ".*"/versionName "7.2.0"/' android/app/build.gradle
+          sed -i 's/versionCode [0-9]*/versionCode 11/' android/app/build.gradle
 
       - name: Build Debug APK
         run: |
@@ -99,5 +211,5 @@ jobs:
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: RG-X-Wallpaper-v7.0-AdMob-APK
+          name: RG-X-Wallpaper-v7.2-Apply-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
