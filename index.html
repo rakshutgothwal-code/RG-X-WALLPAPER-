@@ -15,7 +15,7 @@
           }
           return 0;
         }
-        var BUNDLED_VER = '7.2';
+        var BUNDLED_VER = '7.3';
         var savedVer = localStorage.getItem('rgx_ui_version');
         var savedHtml = localStorage.getItem('rgx_ota_html');
         if (savedHtml && savedVer && cmpVer(savedVer, BUNDLED_VER) > 0 && savedHtml.indexOf('<!DOCTYPE html>') !== -1) {
@@ -153,6 +153,43 @@
     body.has-admob-banner #bottomDockWrap {
       bottom: calc(max(env(safe-area-inset-bottom, 0px), 16px) + 60px) !important;
       transition: bottom 0.3s ease;
+    }
+    .glass-edit-sheet {
+      background: linear-gradient(165deg, rgba(24, 22, 38, 0.72), rgba(10, 10, 18, 0.86));
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      animation: fadeUp 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .glass-slider-card {
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .rgx-glass-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(167,139,250,0.45), rgba(34,211,238,0.45));
+      outline: none;
+      cursor: pointer;
+    }
+    .rgx-glass-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #c4b5fd, #22d3ee);
+      border: 2px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 0 12px rgba(139, 92, 246, 0.75);
+      transition: transform 0.15s ease;
+    }
+    .rgx-glass-slider::-webkit-slider-thumb:active {
+      transform: scale(1.18);
     }
   </style>
 </head>
@@ -513,7 +550,7 @@
           </button>
         </div>
 
-        <img id="previewImgRaw" src="" alt="Preview" class="max-h-[42vh] max-w-full rounded-2xl object-contain shadow-2xl" />
+        <img id="previewImgRaw" src="" alt="Preview" class="max-h-[54vh] max-w-full rounded-2xl object-contain shadow-2xl transition-all duration-300" />
 
         <div id="phoneMockup" class="hidden relative h-[320px] w-[160px] rounded-[28px] border-[5px] border-zinc-800 bg-black shadow-2xl overflow-hidden">
           <img id="previewImgPhone" src="" alt="Lockscreen" class="h-full w-full object-cover" />
@@ -536,23 +573,13 @@
           <div id="modalPalette" class="flex gap-1.5 shrink-0"></div>
         </div>
 
-        <div class="space-y-2.5 rounded-2xl glass-btn p-3.5">
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-300">Studio Adjust</span>
-            <button id="resetAdjustBtn" type="button" class="text-[11px] font-medium text-violet-300">Reset</button>
-          </div>
-          <div class="grid grid-cols-2 gap-x-4 gap-y-2 text-[11px] text-zinc-300">
-            <label>Brightness <span id="valBrightness">100%</span><input id="filterBrightness" type="range" min="50" max="150" value="100" class="w-full h-1 mt-1" /></label>
-            <label>Contrast <span id="valContrast">100%</span><input id="filterContrast" type="range" min="60" max="150" value="100" class="w-full h-1 mt-1" /></label>
-            <label>Saturation <span id="valSaturate">100%</span><input id="filterSaturate" type="range" min="0" max="180" value="100" class="w-full h-1 mt-1" /></label>
-            <label>Blur <span id="valBlur">0px</span><input id="filterBlur" type="range" min="0" max="16" value="0" class="w-full h-1 mt-1" /></label>
-          </div>
-        </div>
-
         <div class="flex items-center gap-2">
           <button id="modalFavBtn" type="button" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl glass-btn text-white active:scale-95 transition" aria-label="Save">
             <i data-lucide="heart" class="h-4 w-4"></i>
             <span id="modalFavText" class="sr-only">Save</span>
+          </button>
+          <button id="modalEditBtn" type="button" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl glass-btn text-violet-200 hover:text-white active:scale-95 transition" aria-label="Edit Wallpaper">
+            <i data-lucide="sliders-horizontal" class="h-4 w-4"></i>
           </button>
           <button id="modalDownloadBtn" type="button" class="flex-1 flex items-center justify-center gap-1.5 rounded-2xl glass-btn py-3 text-xs font-semibold text-white active:scale-95 transition">
             <i data-lucide="download" class="h-4 w-4"></i> Download
@@ -560,6 +587,62 @@
           <button id="modalApplyBtn" type="button" class="flex-1 flex items-center justify-center gap-1.5 rounded-2xl glass-pill-active py-3 text-xs font-bold active:scale-95 transition">
             <i data-lucide="wallpaper" class="h-4 w-4"></i> Apply
           </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sleek Frosted-Glass Live Edit Studio Sheet -->
+  <div id="studioEditSheet" class="fixed inset-x-0 bottom-0 z-[72] hidden justify-center p-3 pointer-events-none" style="padding-bottom: max(env(safe-area-inset-bottom, 0px), 16px);">
+    <div class="pointer-events-auto w-full max-w-md rounded-3xl glass-edit-sheet p-4 space-y-3">
+      <div class="mx-auto h-1 w-10 rounded-full bg-white/25 mb-1"></div>
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="flex h-8 w-8 items-center justify-center rounded-xl glass-pill-active">
+            <i data-lucide="sliders-horizontal" class="h-4 w-4 text-white"></i>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-white leading-tight">Glass Edit</h3>
+            <p class="text-[10px] text-zinc-400">Live wallpaper adjust</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="resetAdjustBtn" type="button" class="rounded-full glass-btn px-3 py-1.5 text-[11px] font-semibold text-violet-300 active:scale-95 transition">Reset</button>
+          <button id="closeEditSheetBtn" type="button" class="rounded-full glass-pill-active px-3.5 py-1.5 text-[11px] font-bold text-white active:scale-95 transition">Done</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-2">
+        <div class="glass-slider-card rounded-2xl px-3.5 py-2.5 space-y-1.5">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="flex items-center gap-1.5 font-semibold text-zinc-200"><i data-lucide="sun" class="h-3.5 w-3.5 text-amber-300"></i> Brightness</span>
+            <span id="valBrightness" class="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-bold text-violet-200">100%</span>
+          </div>
+          <input id="filterBrightness" type="range" min="50" max="150" value="100" class="rgx-glass-slider" />
+        </div>
+
+        <div class="glass-slider-card rounded-2xl px-3.5 py-2.5 space-y-1.5">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="flex items-center gap-1.5 font-semibold text-zinc-200"><i data-lucide="contrast" class="h-3.5 w-3.5 text-violet-300"></i> Contrast</span>
+            <span id="valContrast" class="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-bold text-violet-200">100%</span>
+          </div>
+          <input id="filterContrast" type="range" min="60" max="150" value="100" class="rgx-glass-slider" />
+        </div>
+
+        <div class="glass-slider-card rounded-2xl px-3.5 py-2.5 space-y-1.5">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="flex items-center gap-1.5 font-semibold text-zinc-200"><i data-lucide="droplet" class="h-3.5 w-3.5 text-cyan-300"></i> Saturation</span>
+            <span id="valSaturate" class="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-bold text-violet-200">100%</span>
+          </div>
+          <input id="filterSaturate" type="range" min="0" max="180" value="100" class="rgx-glass-slider" />
+        </div>
+
+        <div class="glass-slider-card rounded-2xl px-3.5 py-2.5 space-y-1.5">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="flex items-center gap-1.5 font-semibold text-zinc-200"><i data-lucide="sparkles" class="h-3.5 w-3.5 text-fuchsia-300"></i> Blur</span>
+            <span id="valBlur" class="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-bold text-violet-200">0px</span>
+          </div>
+          <input id="filterBlur" type="range" min="0" max="16" value="0" class="rgx-glass-slider" />
         </div>
       </div>
     </div>
@@ -1064,7 +1147,30 @@
       lucide.createIcons();
     }
 
+    function closeEditSheet() {
+      const es = document.getElementById('studioEditSheet');
+      if (!es) return;
+      es.classList.add('hidden');
+      es.classList.remove('flex');
+      document.getElementById('modalEditBtn')?.classList.remove('glass-pill-active');
+    }
+
+    function toggleEditSheet() {
+      const es = document.getElementById('studioEditSheet');
+      if (!es) return;
+      const isHidden = es.classList.contains('hidden');
+      if (isHidden) {
+        es.classList.remove('hidden');
+        es.classList.add('flex');
+        document.getElementById('modalEditBtn')?.classList.add('glass-pill-active');
+        lucide.createIcons();
+      } else {
+        closeEditSheet();
+      }
+    }
+
     function closePreview() {
+      closeEditSheet();
       document.getElementById('previewModal').classList.add('hidden');
       document.getElementById('previewModal').classList.remove('flex');
       state.activeId = null;
@@ -1491,7 +1597,7 @@
     }
 
 
-    const RGX_APP_VERSION = '7.2';
+    const RGX_APP_VERSION = '7.3';
 
     function compareVersions(a, b) {
       const pa = String(a || '0').split('.').map(Number);
@@ -1997,7 +2103,9 @@
       document.getElementById('resetAdjustBtn').addEventListener('click', resetFilters);
       document.getElementById('modalFavBtn').addEventListener('click', () => { if (state.activeId) toggleFavorite(state.activeId); });
       document.getElementById('modalDownloadBtn').addEventListener('click', downloadActive);
-      document.getElementById('modalApplyBtn')?.addEventListener('click', openApplyModal);
+      document.getElementById('modalEditBtn')?.addEventListener('click', toggleEditSheet);
+      document.getElementById('closeEditSheetBtn')?.addEventListener('click', closeEditSheet);
+      document.getElementById('modalApplyBtn')?.addEventListener('click', () => { closeEditSheet(); openApplyModal(); });
       document.getElementById('closeApplyModalBtn')?.addEventListener('click', closeApplyModal);
       document.getElementById('applyModal')?.addEventListener('click', e => { if (e.target.id === 'applyModal') closeApplyModal(); });
       document.querySelectorAll('.apply-opt-btn').forEach(b => {
