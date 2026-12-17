@@ -15,7 +15,7 @@
           }
           return 0;
         }
-        var BUNDLED_VER = '8.0';
+        var BUNDLED_VER = '8.1';
         var savedVer = localStorage.getItem('rgx_ui_version');
         var savedHtml = localStorage.getItem('rgx_ota_html');
         if (savedHtml && savedVer && cmpVer(savedVer, BUNDLED_VER) > 0 && savedHtml.indexOf('<!DOCTYPE html>') !== -1) {
@@ -228,6 +228,21 @@
       border-radius: 28px;
       background: radial-gradient(ellipse at 25% 0%, rgba(255,255,255,0.22), transparent 55%),
                   radial-gradient(ellipse at 85% 100%, rgba(139,92,246,0.16), transparent 50%);
+    }
+    .cat-btn {
+      will-change: transform, opacity, filter;
+    }
+    .cat-btn-all-pinned {
+      position: sticky;
+      left: 0;
+      z-index: 4;
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.72), rgba(6, 182, 212, 0.56)) !important;
+      backdrop-filter: blur(20px) saturate(200%);
+      -webkit-backdrop-filter: blur(20px) saturate(200%);
+    }
+    .cat-btn-tuck {
+      position: relative;
+      z-index: 1;
     }
     .rgx-update-banner {
       background: radial-gradient(circle at 22% 50%, rgba(139,92,246,0.38), transparent 55%),
@@ -881,13 +896,66 @@
       const bar = document.getElementById('categoryBar');
       bar.innerHTML = CATEGORIES.map(cat => {
         const active = !state.activeCatPage && state.homeMode === cat;
+        const isAll = cat === 'All';
         const label = cat === 'Saved' && state.favorites.length ? `${cat} (${state.favorites.length})` : cat;
         return `
-          <button type="button" data-cat="${cat}" class="cat-btn shrink-0 rounded-full px-4 py-1.5 text-xs font-semibold transition active:scale-95 ${
+          <button type="button" data-cat="${cat}" class="cat-btn shrink-0 rounded-full px-4 py-1.5 text-xs font-semibold active:scale-95 ${
+            isAll ? 'cat-btn-all-pinned' : 'cat-btn-tuck'
+          } ${
             active ? 'glass-pill-active' : 'glass-btn text-zinc-300 hover:text-white'
           }">${label}</button>
         `;
       }).join('');
+      applyCategoryScrollCollapse();
+    }
+
+    let _catScrollRaf = 0;
+    function applyCategoryScrollCollapse() {
+      const bar = document.getElementById('categoryBar');
+      if (!bar) return;
+      const allBtn = bar.querySelector('[data-cat="All"]');
+      const others = bar.querySelectorAll('.cat-btn-tuck');
+      if (!others.length) return;
+
+      const overlayOpen = state.activeCatPage ||
+        !document.getElementById('searchPage')?.classList.contains('hidden') ||
+        !document.getElementById('downloadsPage')?.classList.contains('hidden');
+
+      // Only collapse smoothly when on Home with 'All' selected
+      if (overlayOpen || state.homeMode !== 'All') {
+        others.forEach(btn => {
+          btn.style.transform = '';
+          btn.style.opacity = '';
+          btn.style.filter = '';
+          btn.style.pointerEvents = '';
+        });
+        return;
+      }
+
+      const p = Math.max(0, Math.min(window.scrollY / 115, 1));
+      // Ease curve for silky blur + tuck
+      const ease = p * p * (3 - 2 * p);
+      const anchorLeft = allBtn ? allBtn.offsetLeft : 16;
+
+      others.forEach(btn => {
+        if (ease <= 0.005) {
+          btn.style.transform = '';
+          btn.style.opacity = '';
+          btn.style.filter = '';
+          btn.style.pointerEvents = '';
+          return;
+        }
+        const distToAll = Math.max(0, btn.offsetLeft - anchorLeft);
+        const shiftX = distToAll * ease;
+        const scale = 1 - ease * 0.16;
+        const blurPx = (ease * 7.5).toFixed(2);
+        const opacity = Math.max(0, 1 - ease * 1.15);
+
+        btn.style.transform = `translate3d(-${shiftX.toFixed(1)}px, 0, 0) scale(${scale.toFixed(3)})`;
+        btn.style.filter = `blur(${blurPx}px)`;
+        btn.style.opacity = opacity.toFixed(3);
+        btn.style.pointerEvents = ease > 0.7 ? 'none' : '';
+      });
     }
 
     function smartShuffleAll(list) {
@@ -1371,7 +1439,7 @@
 
     // Google AdMob Manager (Test Mode ON for safe testing; flip ADMOB_TEST_MODE to false via OTA when going live!)
     const ADMOB_CONFIG = {
-      enabled: true, // Ads ON (Test Mode safe)
+      enabled: false, // Ads OFF until user asks to turn ON
       testMode: true,
       testBannerId: 'ca-app-pub-3940256099942544/6300978111',
       testInterstitialId: 'ca-app-pub-3940256099942544/1033173712',
@@ -1676,7 +1744,7 @@
     }
 
 
-    const RGX_APP_VERSION = '8.0';
+    const RGX_APP_VERSION = '8.1';
 
     function compareVersions(a, b) {
       const pa = String(a || '0').split('.').map(Number);
@@ -1911,6 +1979,14 @@
       renderGeneratorCanvas();
       loadRemoteWallpapers();
       checkForUiUpdate();
+      window.addEventListener('scroll', () => {
+        if (_catScrollRaf) return;
+        _catScrollRaf = requestAnimationFrame(() => {
+          _catScrollRaf = 0;
+          applyCategoryScrollCollapse();
+        });
+      }, { passive: true });
+      applyCategoryScrollCollapse();
       setTimeout(initAdMob, 900);
       lucide.createIcons();
 

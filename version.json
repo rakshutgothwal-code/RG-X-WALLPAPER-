@@ -1,4 +1,4 @@
 {
-  "version": "8.0",
-  "notes": "Ultra-transparent Liquid Glass applied to both the Software Update popup and the bottom Home/Downloads dock."
+  "version": "8.1",
+  "notes": "Category pills now smoothly blur and tuck under the All pill on scroll, and AdMob ads are turned OFF."
 }
