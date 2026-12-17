@@ -14,14 +14,6 @@
       },
       "oauth_client": [
         {
-          "client_id": "302663308379-4utbmav58gujhdao1ijo9vmvda1j5m00.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.rgx.wallpaper",
-            "certificate_hash": "943d2503bb3c79909d1268000446be3c995895c7"
-          }
-        },
-        {
           "client_id": "302663308379-5fudas7vulp4krn57488e5m1octp70m7.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
