@@ -2,6 +2,35 @@
 <html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
+  <script>
+    (function() {
+      try {
+        if (window.__RGX_OTA_BOOTED__) return;
+        function cmpVer(a, b) {
+          var pa = String(a || '0').split('.').map(Number);
+          var pb = String(b || '0').split('.').map(Number);
+          for (var i = 0; i < Math.max(pa.length, pb.length); i++) {
+            var da = pa[i] || 0, db = pb[i] || 0;
+            if (da !== db) return da > db ? 1 : -1;
+          }
+          return 0;
+        }
+        var BUNDLED_VER = '4.1';
+        var savedVer = localStorage.getItem('rgx_ui_version');
+        var savedHtml = localStorage.getItem('rgx_ota_html');
+        if (savedHtml && savedVer && cmpVer(savedVer, BUNDLED_VER) > 0 && savedHtml.indexOf('<!DOCTYPE html>') !== -1) {
+          window.__RGX_OTA_REPLACING__ = true;
+          setTimeout(function() {
+            window.__RGX_OTA_REPLACING__ = false;
+            window.__RGX_OTA_BOOTED__ = true;
+            document.open();
+            document.write(savedHtml);
+            document.close();
+          }, 0);
+        }
+      } catch (e) {}
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>RG X WALLPAPER</title>
   <link rel="manifest" href="manifest.json" />
@@ -468,7 +497,30 @@
     <div id="toastMsg" class="rounded-full glass-surface px-4 py-2 text-xs font-semibold text-white"></div>
   </div>
 
+  <!-- In-App Live OTA Update Modal -->
+  <div id="otaUpdateModal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/75 backdrop-blur-md p-5">
+    <div class="w-full max-w-sm rounded-3xl glass-surface p-5 shadow-2xl border border-violet-400/25">
+      <div class="mb-3 flex items-center justify-between">
+        <span class="inline-flex items-center gap-1.5 rounded-full glass-pill-active px-3 py-1 text-[10px] font-bold uppercase tracking-wider">
+          <i data-lucide="sparkles" class="h-3 w-3"></i> Update Available
+        </span>
+        <span id="otaNewVerBadge" class="rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-semibold text-cyan-300">v4.2</span>
+      </div>
+      <h3 class="text-base font-extrabold text-white">New RG X UI Ready!</h3>
+      <p id="otaUpdateNotes" class="mt-1.5 text-xs leading-relaxed text-zinc-300">Naya UI update aa gaya hai. Bina naya APK download kiye yahin se instant update kar lo.</p>
+      <div class="mt-5 flex items-center gap-2.5">
+        <button id="otaLaterBtn" type="button" class="flex-1 rounded-2xl glass-btn py-2.5 text-xs font-semibold text-zinc-300 active:scale-95 transition">Later</button>
+        <button id="otaInstallBtn" type="button" class="flex-[1.5] inline-flex items-center justify-center gap-1.5 rounded-2xl glass-pill-active py-2.5 text-xs font-bold text-white active:scale-95 transition">
+          <i data-lucide="download" class="h-3.5 w-3.5"></i>
+          <span id="otaInstallText">Update Now</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
+  (() => {
+    if (window.__RGX_OTA_REPLACING__) return;
     const CATEGORIES = ['All', 'Cars', 'Anime', 'Space', 'Jungle', 'Cyberpunk', 'Abstract', 'Saved'];
     const TRENDING_TAGS = ['Anime', 'Cars', 'Space', 'Jungle', 'Dark', 'Samurai', 'Neon', 'AMOLED', 'Cyberpunk', 'Supercar', 'Galaxy', 'Forest'];
 
@@ -1045,6 +1097,69 @@
         document.getElementById('genColor3').value);
     }
 
+    const RGX_APP_VERSION = '4.1';
+
+    function compareVersions(a, b) {
+      const pa = String(a || '0').split('.').map(Number);
+      const pb = String(b || '0').split('.').map(Number);
+      for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+        const da = pa[i] || 0, db = pb[i] || 0;
+        if (da !== db) return da > db ? 1 : -1;
+      }
+      return 0;
+    }
+
+    async function checkForUiUpdate() {
+      const repo = 'rakshutgothwal-code/RG-X-WALLPAPER-';
+      const rawBase = `https://raw.githubusercontent.com/${repo}/main/`;
+      try {
+        const res = await fetch(rawBase + 'version.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) return;
+        const info = await res.json();
+        if (!info || !info.version) return;
+        const currentVer = localStorage.getItem('rgx_ui_version') || RGX_APP_VERSION;
+        const effectiveVer = compareVersions(RGX_APP_VERSION, currentVer) > 0 ? RGX_APP_VERSION : currentVer;
+        if (compareVersions(info.version, effectiveVer) > 0) {
+          const modal = document.getElementById('otaUpdateModal');
+          const badge = document.getElementById('otaNewVerBadge');
+          const notes = document.getElementById('otaUpdateNotes');
+          const laterBtn = document.getElementById('otaLaterBtn');
+          const installBtn = document.getElementById('otaInstallBtn');
+          const installTxt = document.getElementById('otaInstallText');
+          if (!modal) return;
+          badge.textContent = 'v' + info.version;
+          if (info.notes) notes.textContent = info.notes;
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+          lucide.createIcons();
+
+          laterBtn.onclick = () => {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+          };
+
+          installBtn.onclick = async () => {
+            installBtn.disabled = true;
+            installTxt.textContent = 'Updating...';
+            try {
+              const htmlRes = await fetch(rawBase + 'index.html?t=' + Date.now(), { cache: 'no-store' });
+              if (!htmlRes.ok) throw new Error('Fetch failed');
+              const newHtml = await htmlRes.text();
+              if (!newHtml.includes('<!DOCTYPE html>') || !newHtml.includes('RG X')) throw new Error('Invalid UI');
+              localStorage.setItem('rgx_ota_html', newHtml);
+              localStorage.setItem('rgx_ui_version', String(info.version));
+              installTxt.textContent = 'Done! Restarting...';
+              setTimeout(() => location.reload(), 350);
+            } catch (err) {
+              installBtn.disabled = false;
+              installTxt.textContent = 'Retry Update';
+              showToast('Update failed, net check karo');
+            }
+          };
+        }
+      } catch (e) {}
+    }
+
     function initApp() {
       state.favorites = loadStorage('rgx_favorites', []);
       state.searchHistory = loadStorage('rgx_search_history', []);
@@ -1061,6 +1176,7 @@
       renderTrendingTags();
       renderGeneratorCanvas();
       loadRemoteWallpapers();
+      checkForUiUpdate();
       lucide.createIcons();
 
       // Category Pills: 'All' & 'Saved' stay on Home; every category pill opens its own dedicated page
@@ -1261,8 +1377,13 @@
       });
     }
 
-    window.addEventListener('DOMContentLoaded', initApp);
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
     if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {})); }
+  })();
   </script>
 </body>
 </html>
