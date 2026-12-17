@@ -15,7 +15,7 @@
           }
           return 0;
         }
-        var BUNDLED_VER = '6.5';
+        var BUNDLED_VER = '6.6';
         var savedVer = localStorage.getItem('rgx_ui_version');
         var savedHtml = localStorage.getItem('rgx_ota_html');
         if (savedHtml && savedVer && cmpVer(savedVer, BUNDLED_VER) > 0 && savedHtml.indexOf('<!DOCTYPE html>') !== -1) {
@@ -450,7 +450,7 @@
               <h2 class="text-base font-extrabold tracking-wide text-white">Downloads</h2>
               <span id="downloadsCountBadge" class="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-bold text-violet-300">0</span>
             </div>
-            <p class="text-[10px] text-zinc-400">Saved in Phone Gallery • Pictures/RG X</p>
+            <p class="text-[10px] text-zinc-400">Saved inside RG X App</p>
           </div>
         </div>
 
@@ -468,7 +468,7 @@
           <i data-lucide="download" class="h-6 w-6"></i>
         </div>
         <h3 class="text-sm font-bold text-white">No downloads yet</h3>
-        <p class="mt-1 text-xs text-zinc-400 max-w-[240px]">Download any wallpaper and it will save straight to your Phone Gallery & appear here.</p>
+        <p class="mt-1 text-xs text-zinc-400 max-w-[240px]">Download any wallpaper and it will be saved right here inside the app.</p>
       </div>
     </div>
   </div>
@@ -1140,73 +1140,37 @@
       }
     }
 
-    function saveDataUrlToDevice(dataUrl, filename, fallbackUrl) {
-      if (window.RGXNative && typeof window.RGXNative.saveToGallery === 'function') {
-        showToast('Saving to Gallery...');
-        try {
-          window.RGXNative.saveToGallery(dataUrl, filename);
-          return;
-        } catch (e) {}
-      }
-      const a = document.createElement('a');
-      a.download = filename;
-      a.href = dataUrl || fallbackUrl;
-      if (!dataUrl) a.target = '_blank';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      showToast('Saved to Downloads!');
-    }
-
-    async function downloadActive() {
+    function downloadActive() {
       const w = state.wallpapers.find(x => x.id === state.activeId) || state.downloads.find(x => x.id === state.activeId);
       if (!w) return;
-      const safeFile = (w.title || 'rgx-wallpaper').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.jpg';
-      recordDownloadItem(w);
-      showToast('Preparing download...');
-
       const hasFilters = state.filters.brightness !== 100 || state.filters.contrast !== 100 || state.filters.saturate !== 100 || state.filters.blur !== 0;
 
-      const tryCanvasSave = () => new Promise((resolve, reject) => {
+      if (hasFilters) {
         const img = new Image();
         img.crossOrigin = 'anonymous';
         img.onload = () => {
           try {
             const c = document.createElement('canvas');
-            c.width = img.naturalWidth || 1080;
-            c.height = img.naturalHeight || 1920;
+            c.width = Math.min(img.naturalWidth || 720, 720);
+            c.height = Math.round(c.width * ((img.naturalHeight || 1280) / (img.naturalWidth || 720)));
             const ctx = c.getContext('2d');
-            if (hasFilters) {
-              const { brightness, contrast, saturate, blur } = state.filters;
-              ctx.filter = `brightness(${brightness}%) contrast(${contrast}%) saturate(${saturate}%) blur(${blur}px)`;
-            }
+            const { brightness, contrast, saturate, blur } = state.filters;
+            ctx.filter = `brightness(${brightness}%) contrast(${contrast}%) saturate(${saturate}%) blur(${blur}px)`;
             ctx.drawImage(img, 0, 0, c.width, c.height);
-            resolve(c.toDataURL('image/jpeg', 0.95));
-          } catch (err) {
-            reject(err);
+            recordDownloadItem({ ...w, id: w.id + '_ed_' + Date.now(), src: c.toDataURL('image/jpeg', 0.85) });
+          } catch (e) {
+            recordDownloadItem(w);
           }
+          showToast('Saved to App Downloads!');
         };
-        img.onerror = reject;
+        img.onerror = () => {
+          recordDownloadItem(w);
+          showToast('Saved to App Downloads!');
+        };
         img.src = w.src;
-      });
-
-      try {
-        const dataUrl = await tryCanvasSave();
-        saveDataUrlToDevice(dataUrl, safeFile, w.src);
-      } catch (e) {
-        try {
-          const resp = await fetch(w.src);
-          const blob = await resp.blob();
-          const dataUrl = await new Promise((res, rej) => {
-            const r = new FileReader();
-            r.onloadend = () => res(r.result);
-            r.onerror = rej;
-            r.readAsDataURL(blob);
-          });
-          saveDataUrlToDevice(dataUrl, safeFile, w.src);
-        } catch (err2) {
-          saveDataUrlToDevice('', safeFile, w.src);
-        }
+      } else {
+        recordDownloadItem(w);
+        showToast('Saved to App Downloads!');
       }
     }
 
@@ -1316,7 +1280,7 @@
     }
 
 
-    const RGX_APP_VERSION = '6.5';
+    const RGX_APP_VERSION = '6.6';
 
     function compareVersions(a, b) {
       const pa = String(a || '0').split('.').map(Number);
@@ -1841,9 +1805,9 @@
       });
       document.getElementById('genDownloadBtn').addEventListener('click', () => {
         const title = document.getElementById('genTitle').value.trim() || 'RG X Mesh';
-        const dataUrl = document.getElementById('genCanvas').toDataURL('image/png');
+        const dataUrl = document.getElementById('genCanvas').toDataURL('image/jpeg', 0.9);
         recordDownloadItem({ id: 'dl_mesh_' + Date.now(), title, category: 'Studio', src: dataUrl, palette: [document.getElementById('genColor1').value, document.getElementById('genColor2').value], tags: ['studio'] });
-        saveDataUrlToDevice(dataUrl, title.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.png', dataUrl);
+        showToast('Saved to App Downloads!');
       });
     }
 
