@@ -1,4 +1,4 @@
 {
-  "version": "9.1",
-  "notes": "90fps Performance Polish: virtualized offscreen cards, zero per-card GPU blur lag, async image decoding, and zero-reflow cached scroll engine."
+  "version": "9.2",
+  "notes": "Sleek half-width Search pill tucked right next to the Menu button with smooth circle morph on scroll."
 }
