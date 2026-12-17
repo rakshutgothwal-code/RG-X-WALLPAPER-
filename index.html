@@ -15,7 +15,7 @@
           }
           return 0;
         }
-        var BUNDLED_VER = '8.9';
+        var BUNDLED_VER = '9.0';
         var savedVer = localStorage.getItem('rgx_ui_version');
         var savedHtml = localStorage.getItem('rgx_ota_html');
         if (savedHtml && savedVer && cmpVer(savedVer, BUNDLED_VER) > 0 && savedHtml.indexOf('<!DOCTYPE html>') !== -1) {
@@ -88,16 +88,19 @@
       box-shadow: 0 0 18px rgba(139, 92, 246, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
       color: #ffffff;
     }
+    /* Clean See-Through Optical Glass (Reference Style: soft 10px blur, zero harsh glow!) */
     .glass-dock {
       position: relative;
-      background: linear-gradient(165deg, rgba(16, 18, 28, 0.46) 0%, rgba(10, 12, 20, 0.54) 100%);
-      backdrop-filter: blur(52px) saturate(145%) brightness(0.72);
-      -webkit-backdrop-filter: blur(52px) saturate(145%) brightness(0.72);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(20, 20, 26, 0.18) 55%, rgba(255, 255, 255, 0.06) 100%);
+      backdrop-filter: blur(10px) saturate(115%) brightness(0.92);
+      -webkit-backdrop-filter: blur(10px) saturate(115%) brightness(0.92);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       box-shadow:
-        0 18px 44px rgba(0, 0, 0, 0.60),
-        inset 0 1px 0 rgba(255, 255, 255, 0.32),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+        0 12px 32px rgba(0, 0, 0, 0.48),
+        inset 0 1.2px 0.5px rgba(255, 255, 255, 0.52),
+        inset 0 -1px 0.5px rgba(255, 255, 255, 0.26),
+        inset 1px 0 0 rgba(255, 255, 255, 0.18),
+        inset -1px 0 0 rgba(255, 255, 255, 0.14);
     }
     .glass-card {
       background: rgba(20, 22, 30, 0.5);
@@ -1330,7 +1333,7 @@
       document.querySelectorAll('.nav-btn').forEach(b => {
         const act = b.dataset.nav === nav;
         b.className = `nav-btn flex h-10 w-12 items-center justify-center rounded-full transition active:scale-90 ${
-          act ? 'text-violet-300 bg-white/10 shadow-inner' : 'text-zinc-400 hover:text-white'
+          act ? 'text-white bg-white/18 shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]' : 'text-zinc-200/80 hover:text-white'
         }`;
       });
     }
@@ -1910,7 +1913,7 @@
     }
 
 
-    const RGX_APP_VERSION = '8.9';
+    const RGX_APP_VERSION = '9.0';
 
     function compareVersions(a, b) {
       const pa = String(a || '0').split('.').map(Number);
