@@ -15,7 +15,7 @@
           }
           return 0;
         }
-        var BUNDLED_VER = '6.1';
+        var BUNDLED_VER = '6.2';
         var savedVer = localStorage.getItem('rgx_ui_version');
         var savedHtml = localStorage.getItem('rgx_ota_html');
         if (savedHtml && savedVer && cmpVer(savedVer, BUNDLED_VER) > 0 && savedHtml.indexOf('<!DOCTYPE html>') !== -1) {
@@ -1116,7 +1116,7 @@
     }
 
 
-    const RGX_APP_VERSION = '6.1';
+    const RGX_APP_VERSION = '6.2';
 
     function compareVersions(a, b) {
       const pa = String(a || '0').split('.').map(Number);
@@ -1205,13 +1205,22 @@
 
       document.getElementById('refreshAllBtn')?.addEventListener('click', refreshAndShuffle);
 
-      // Shorter, Smooth Circular Glass Pull-to-Refresh (No Text)
+      // Balanced Circular Glass Pull-to-Refresh with Slide-Back-Up to Cancel
       let ptrStartY = 0, ptrPull = 0, ptrActive = false;
       const ptrEl = document.getElementById('ptrIndicator');
       const ptrSvg = document.getElementById('ptrRingSvg');
       const ptrArc = document.getElementById('ptrRingArc');
       const PTR_CIRC = 65.97;
-      const PTR_THRESHOLD = 34;
+      const PTR_DEADZONE = 12;
+      const PTR_THRESHOLD = 48; // Balanced pull (~85-90px finger drag)
+
+      function hidePtrRing() {
+        if (ptrEl) {
+          ptrEl.style.opacity = '0';
+          ptrEl.style.transform = 'translate(-50%, -64px) scale(0.75)';
+        }
+        if (ptrArc) ptrArc.style.strokeDashoffset = String(PTR_CIRC);
+      }
 
       window.addEventListener('touchstart', e => {
         const modalOpen = state.activeCatPage ||
@@ -1230,28 +1239,35 @@
       window.addEventListener('touchmove', e => {
         if (!ptrActive) return;
         const dy = e.touches[0].clientY - ptrStartY;
-        if (dy > 8 && window.scrollY <= 2) {
-          ptrPull = Math.min(dy * 0.75, 56);
-          const progress = Math.min(ptrPull / PTR_THRESHOLD, 1);
-          if (ptrEl) {
-            ptrEl.style.opacity = String(Math.min(progress * 1.15, 1));
-            ptrEl.style.transform = `translate(-50%, ${ptrPull - 30}px) scale(${0.78 + progress * 0.22})`;
-          }
-          if (ptrArc) {
-            ptrArc.style.strokeDashoffset = String(PTR_CIRC * (1 - progress));
-          }
-          if (ptrSvg) {
-            ptrSvg.style.transform = `rotate(${-90 + progress * 220}deg)`;
-          }
-        } else if (dy < -4) {
-          ptrActive = false;
+        if (window.scrollY > 2) {
+          ptrPull = 0;
+          hidePtrRing();
+          return;
+        }
+        // If user slides back up, ptrPull smoothly drops back to 0 and cancels refresh!
+        if (dy <= PTR_DEADZONE) {
+          ptrPull = 0;
+          hidePtrRing();
+          return;
+        }
+        ptrPull = Math.min((dy - PTR_DEADZONE) * 0.62, 68);
+        const progress = Math.min(ptrPull / PTR_THRESHOLD, 1);
+        if (ptrEl) {
+          ptrEl.style.opacity = String(Math.min(progress * 1.15, 1));
+          ptrEl.style.transform = `translate(-50%, ${ptrPull - 38}px) scale(${0.75 + progress * 0.25})`;
+        }
+        if (ptrArc) {
+          ptrArc.style.strokeDashoffset = String(PTR_CIRC * (1 - progress));
+        }
+        if (ptrSvg) {
+          ptrSvg.style.transform = `rotate(${-90 + progress * 240}deg)`;
         }
       }, { passive: true });
 
       window.addEventListener('touchend', () => {
         if (!ptrActive) return;
         ptrActive = false;
-        const shouldTrigger = ptrPull >= PTR_THRESHOLD;
+        const shouldTrigger = ptrPull >= PTR_THRESHOLD && window.scrollY <= 2;
         ptrPull = 0;
         if (ptrEl) ptrEl.style.transition = 'opacity 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1)';
         if (shouldTrigger) {
