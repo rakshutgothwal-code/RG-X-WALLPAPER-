@@ -1,0 +1,16 @@
+{
+  "appId": "com.rgx.wallpaper",
+  "appName": "RG X",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "FirebaseAuthentication": {
+      "skipNativeAuth": false,
+      "providers": [
+        "google.com"
+      ]
+    }
+  }
+}
