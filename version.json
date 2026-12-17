@@ -1,4 +1,4 @@
 {
-  "version": "8.6",
-  "notes": "Fixed missing Anime & Space wallpapers: switched to 1-call recursive loader (avoids GitHub rate limit), finds nested folders, and caches wallpapers locally."
+  "version": "8.7",
+  "notes": "Permanent zero rate-limit wallpaper loading via auto-index.yml CDN index + instant local cache."
 }

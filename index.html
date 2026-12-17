@@ -15,7 +15,7 @@
           }
           return 0;
         }
-        var BUNDLED_VER = '8.6';
+        var BUNDLED_VER = '8.7';
         var savedVer = localStorage.getItem('rgx_ui_version');
         var savedHtml = localStorage.getItem('rgx_ota_html');
         if (savedHtml && savedVer && cmpVer(savedVer, BUNDLED_VER) > 0 && savedHtml.indexOf('<!DOCTYPE html>') !== -1) {
@@ -1828,7 +1828,7 @@
           const list = await res.json();
           if (Array.isArray(list)) {
             list.filter(x => x && x.src).forEach((x, idx) => {
-              const src = x.src.startsWith('http') ? x.src : rawBase + x.src.replace(/^\.?\//, '');
+              const src = x.src.startsWith('http') ? x.src : rawBase + x.src.replace(/^\.?\//, '').split('/').map(encodeURIComponent).join('/');
               const cat = String(x.category || 'Anime');
               fetched.push({
                 id: x.id || ('r_' + idx),
@@ -1892,10 +1892,11 @@
         if (!document.getElementById('searchPage').classList.contains('hidden')) renderSearchState();
       } else if (!hasCache) {
         if (hydrateCachedWallpapers()) {
-          hydrateCachedWallpapers();
-      state.wallpapers = smartShuffleAll(state.wallpapers);
+          state.wallpapers = smartShuffleAll(state.wallpapers);
           renderCategories();
           renderGallery();
+        } else {
+          showToast('Syncing wallpapers... add auto-index.yml once');
         }
       }
     }
@@ -1909,7 +1910,7 @@
     }
 
 
-    const RGX_APP_VERSION = '8.6';
+    const RGX_APP_VERSION = '8.7';
 
     function compareVersions(a, b) {
       const pa = String(a || '0').split('.').map(Number);
@@ -2008,6 +2009,7 @@
       state.favorites = loadStorage('rgx_favorites', []);
       state.searchHistory = loadStorage('rgx_search_history', []);
       state.downloads = loadStorage('rgx_downloads', []);
+      hydrateCachedWallpapers();
       state.wallpapers = smartShuffleAll(state.wallpapers);
       updateDockHighlight('home');
       renderCategories();
@@ -2021,7 +2023,7 @@
         if (icon) icon.classList.add('animate-spin');
         state.wallpapers = smartShuffleAll(state.wallpapers);
         renderGallery();
-        try { await loadRemoteWallpapers(); } catch (e) {}
+        try { localStorage.removeItem('rgx_tree_fetched_at'); await loadRemoteWallpapers(); } catch (e) {}
         setTimeout(() => {
           if (icon) icon.classList.remove('animate-spin');
           isRefreshing = false;
