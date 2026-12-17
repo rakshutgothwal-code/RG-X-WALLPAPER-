@@ -15,7 +15,7 @@
           }
           return 0;
         }
-        var BUNDLED_VER = '9.4';
+        var BUNDLED_VER = '9.5';
         var savedVer = localStorage.getItem('rgx_ui_version');
         var savedHtml = localStorage.getItem('rgx_ota_html');
         if (savedHtml && savedVer && cmpVer(savedVer, BUNDLED_VER) > 0 && savedHtml.indexOf('<!DOCTYPE html>') !== -1) {
@@ -358,37 +358,58 @@
       <div class="flex items-center gap-2 shrink-0">
         <img src="icon-512.png" alt="RG X" class="h-9 w-9 rounded-2xl object-cover ring-1 ring-violet-400/50 shadow-lg shadow-violet-600/20" />
         <h1 class="flex items-center shrink-0" aria-label="RG X">
-          <svg class="h-[28px] w-auto overflow-visible" viewBox="0 0 124 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg class="h-[30px] w-auto overflow-visible" viewBox="0 0 132 42" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="rgxSlashGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#ff2e63" />
-                <stop offset="52%" stop-color="#d926ef" />
-                <stop offset="100%" stop-color="#7c3aed" />
+              <!-- Option 2 Balanced Rose-Pink Halo for RG -->
+              <filter id="rgPinkGlow" x="-45%" y="-45%" width="190%" height="190%">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="2.6" result="b1" />
+                <feColorMatrix in="b1" type="matrix" values="
+                  1 0 0 0 0.22
+                  0 0.35 0 0 0
+                  0 0 0.62 0 0.08
+                  0 0 0 0.85 0" result="pinkAura" />
+                <feMerge>
+                  <feMergeNode in="pinkAura" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+
+              <!-- Vibrant Coral-Red -> Hot Pink -> Electric Violet Gradient for X -->
+              <linearGradient id="xBladeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ff3b5c" />
+                <stop offset="48%" stop-color="#ec4899" />
+                <stop offset="100%" stop-color="#8b5cf6" />
               </linearGradient>
-              <linearGradient id="rgxSlashHot" x1="1" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#ff4d6d" />
-                <stop offset="100%" stop-color="#a855f7" />
+              <linearGradient id="xSlashLine" x1="100%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#e879f9" />
+                <stop offset="45%" stop-color="#ff4d7d" />
+                <stop offset="100%" stop-color="#ff2e55" />
               </linearGradient>
-              <filter id="rgxGlow" x="-40%" y="-40%" width="180%" height="180%">
-                <feGaussianBlur stdDeviation="2.2" result="blur" />
+              <filter id="xNeonGlow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="2.4" result="blur" />
                 <feMerge>
                   <feMergeNode in="blur" />
                   <feMergeNode in="SourceGraphic" />
                 </feMerge>
               </filter>
             </defs>
-            <!-- Bold Futuristic White R -->
-            <path d="M4 29V7h16.5c4.2 0 6.8 2.2 6.8 6.1 0 3.1-1.6 5.1-4.3 5.8l5.2 10.1h-6.6l-4.5-9.2H10.2V29H4zm6.2-14.3h9.1c1.3 0 2-.7 2-1.8 0-1.2-.7-1.8-2-1.8h-9.1v3.6z" fill="#FFFFFF"/>
-            <!-- Bold Futuristic White G -->
-            <path d="M32.5 18c0-6.8 4.4-11.2 11.4-11.2h12.2v5.4H44.3c-3.4 0-5.4 2.1-5.4 5.8 0 3.8 2 5.8 5.4 5.8h6.2v-3.7h-5.8v-4.7h11.8V29H43.9c-7 0-11.4-4.3-11.4-11z" fill="#FFFFFF"/>
-            <!-- Glowing Split-Blade Cyber X (Scaled Bigger for Bold Impact) -->
-            <g filter="url(#rgxGlow)" transform="translate(86, 18) scale(1.28) translate(-85, -18)">
-              <!-- Main X outer blades -->
-              <polygon points="69,5 76.8,5 85.2,16.6 93.8,5 101.6,5 89.2,21.2 102.6,31 94.4,31 85.2,23.6 76,31 67.8,31 81.2,21.2" fill="url(#rgxSlashGrad)"/>
-              <!-- Razor diagonal energy slash cutting cleanly across X -->
-              <polygon points="65,33.5 96.5,2.5 99.8,2.5 68.3,33.5" fill="url(#rgxSlashHot)" opacity="0.95"/>
-              <!-- Crisp inner highlight core -->
-              <polygon points="73.5,7.2 76.6,7.2 85.2,18.8 93.8,7.2 96.8,7.2 87,20.2 97.5,28.8 94.2,28.8 85.2,21.5 76.2,28.8 72.9,28.8 83.4,20.2" fill="rgba(0,0,0,0.58)"/>
+
+            <!-- Crisp White Bold RG with Balanced Option 2 Rose-Pink Rim Glow -->
+            <g filter="url(#rgPinkGlow)">
+              <path d="M5 32V9.5h16.2c4.4 0 7.1 2.3 7.1 6.2 0 3.1-1.6 5.2-4.4 5.9l5.3 10.4h-6.8l-4.5-9.4H11.3V32H5zm6.3-14.5h9.1c1.3 0 2-.7 2-1.8 0-1.2-.7-1.9-2-1.9h-9.1v3.7z" fill="#FFFFFF" stroke="#ff7aa8" stroke-width="0.7" stroke-linejoin="round"/>
+              <path d="M33.2 20.8c0-6.9 4.4-11.3 11.4-11.3h12.2v5.4H45c-3.4 0-5.4 2.1-5.4 5.9 0 3.8 2 5.8 5.4 5.8h6.2v-3.7h-5.8v-4.7h11.8V32H44.6c-7 0-11.4-4.3-11.4-11.2z" fill="#FFFFFF" stroke="#ff7aa8" stroke-width="0.7" stroke-linejoin="round"/>
+            </g>
+
+            <!-- Option 2 Custom Hollow-Core Razor Cyber X with Tall Diagonal Energy Slash -->
+            <g filter="url(#xNeonGlow)" transform="translate(94, 21) scale(1.16) translate(-94, -21)">
+              <!-- Outer glowing beveled X frame -->
+              <polygon points="75,7 84.5,7 94,18.2 103.5,7 113,7 99.6,21.5 113.5,35 103.6,35 94,24.4 84.4,35 74.5,35 88.4,21.5" fill="none" stroke="url(#xBladeGrad)" stroke-width="2.1" stroke-linejoin="round"/>
+              <!-- Translucent glowing neon inner fill -->
+              <polygon points="75,7 84.5,7 94,18.2 103.5,7 113,7 99.6,21.5 113.5,35 103.6,35 94,24.4 84.4,35 74.5,35 88.4,21.5" fill="url(#xBladeGrad)" fill-opacity="0.22"/>
+              <!-- Dramatic tall razor energy slash cutting across X (top-right to bottom-left) -->
+              <polygon points="70,39.5 116.5,2.5 118.4,2.5 72.2,39.5" fill="url(#xSlashLine)"/>
+              <!-- Secondary crisp inner reflection rib -->
+              <line x1="78.5" y1="9.2" x2="109.5" y2="32.8" stroke="rgba(255,255,255,0.45)" stroke-width="0.8"/>
             </g>
           </svg>
         </h1>
@@ -1988,7 +2009,7 @@
     }
 
 
-    const RGX_APP_VERSION = '9.4';
+    const RGX_APP_VERSION = '9.5';
 
     function compareVersions(a, b) {
       const pa = String(a || '0').split('.').map(Number);
