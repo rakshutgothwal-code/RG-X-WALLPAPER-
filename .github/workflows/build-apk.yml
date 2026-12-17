@@ -75,7 +75,8 @@ jobs:
       - name: Print Debug SHA-1 (Paste this in Firebase)
         if: success()
         run: |
-          keytool -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey -storepass android -keypass android | grep -E "SHA1:|SHA256:" || true
+          keytool -printcert -jarfile android/app/build/outputs/apk/debug/app-debug.apk | grep -E "SHA1:|SHA256:"
+                 
 
       - name: Upload APK
         if: success()
