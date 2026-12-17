@@ -52,7 +52,8 @@ jobs:
           fi
           sed -i 's/versionName ".*"/versionName "5.0.0"/' android/app/build.gradle
           sed -i 's/versionCode [0-9]*/versionCode 5/' android/app/build.gradle
-
+          sed -i 's/minSdkVersion = [0-9]*/minSdkVersion = 24/' android/variables.gradle
+          
       - name: Build Debug APK
         run: |
           cd android
