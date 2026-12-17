@@ -12,12 +12,12 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Setup Node.js 20
         uses: actions/setup-node@v4
         with:
           node-version: 20
 
-      - name: Setup Java 21
+      - name: Setup Java 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -26,45 +26,59 @@ jobs:
       - name: Prepare web assets
         run: |
           mkdir -p www
-          cp index.html www/ || true
-          cp version.json www/ || true
-          cp manifest.json www/ || true
-          cp sw.js www/ || true
-          cp *.png *.jpg www/ 2>/dev/null || true
+          cp index.html www/
+          cp version.json www/ 2>/dev/null || true
+          cp manifest.json www/ 2>/dev/null || true
+          cp sw.js www/ 2>/dev/null || true
+          cp *.png *.jpg *.jpeg *.webp www/ 2>/dev/null || true
 
-      - name: Init Capacitor & install Firebase Auth
+      - name: Init Capacitor 6 & install Firebase Auth
         run: |
+          rm -rf node_modules package.json package-lock.json android
           npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor-firebase/authentication firebase
+          npm install --no-audit --no-fund @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor-firebase/authentication@6 firebase@10
           npx cap add android
           npx cap sync android
 
-      - name: Add google-services.json & bump versionName
+      - name: Configure google-services.json, SDK & Version
         run: |
           if [ -f google-services.json ]; then
             cp google-services.json android/app/google-services.json
+            echo "Copied google-services.json"
+          else
+            echo "WARNING: google-services.json not found in repo root!"
           fi
+
           if ! grep -q "com.google.gms:google-services" android/build.gradle; then
             sed -i "/dependencies {/a \        classpath 'com.google.gms:google-services:4.4.2'" android/build.gradle
           fi
+
           if ! grep -q "com.google.gms.google-services" android/app/build.gradle; then
-            echo "apply plugin: 'com.google.gms.google-services'" >> android/app/build.gradle
+            printf "\napply plugin: 'com.google.gms.google-services'\n" >> android/app/build.gradle
           fi
+
+          if [ -f android/variables.gradle ]; then
+            sed -i 's/minSdkVersion = [0-9]*/minSdkVersion = 23/' android/variables.gradle
+            sed -i 's/compileSdkVersion = [0-9]*/compileSdkVersion = 34/' android/variables.gradle
+            sed -i 's/targetSdkVersion = [0-9]*/targetSdkVersion = 34/' android/variables.gradle
+          fi
+
           sed -i 's/versionName ".*"/versionName "5.0.0"/' android/app/build.gradle
           sed -i 's/versionCode [0-9]*/versionCode 5/' android/app/build.gradle
-          sed -i 's/minSdkVersion = [0-9]*/minSdkVersion = 24/' android/variables.gradle
-          
+
       - name: Build Debug APK
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug --no-daemon
 
       - name: Print Debug SHA-1 (Paste this in Firebase)
+        if: success()
         run: |
           keytool -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey -storepass android -keypass android | grep -E "SHA1:|SHA256:" || true
 
       - name: Upload APK
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: RG-X-Wallpaper-v5.0-APK
