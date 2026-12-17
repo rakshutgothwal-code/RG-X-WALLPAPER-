@@ -1056,7 +1056,7 @@
           <span class="text-[13.5px] font-semibold text-white">Check for Updates</span>
           <span id="menuUpdateDot" class="hidden h-2 w-2 rounded-full bg-pink-400 shadow-[0_0_8px_rgba(244,114,182,0.85)]"></span>
         </div>
-        <div id="menuUpdateSub" class="truncate text-[11px] text-white/65">Current: v9.6</div>
+        <div id="menuUpdateSub" class="truncate text-[11px] text-white/65">Current: v9.7</div>
       </div>
     </button>
 
@@ -1112,7 +1112,7 @@
       </div>
       <div class="min-w-0 flex-1">
         <div class="text-[13.5px] font-semibold text-white">About &amp; Privacy</div>
-        <div class="truncate text-[11px] text-white/65">v9.6 • Privacy &amp; Terms</div>
+        <div class="truncate text-[11px] text-white/65">v9.7 • Privacy &amp; Terms</div>
       </div>
     </button>
   </div>
@@ -1278,7 +1278,7 @@
           </div>
           <div>
             <h3 class="text-[15px] font-bold leading-tight">About &amp; Privacy</h3>
-            <p class="text-[11px] text-white/60">RG X Wallpaper • v9.6</p>
+            <p class="text-[11px] text-white/60">RG X Wallpaper • v9.7</p>
           </div>
         </div>
         <button type="button" data-close-sheet="rgxAboutModal" class="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-white/80 active:scale-95">
@@ -1292,7 +1292,7 @@
           <div class="text-[10px] text-white/55">Wallpapers</div>
         </div>
         <div class="rounded-2xl bg-white/[0.06] border border-white/12 py-2.5 px-1">
-          <div class="text-[15px] font-bold text-white">v9.6</div>
+          <div class="text-[15px] font-bold text-white">v9.7</div>
           <div class="text-[10px] text-white/55">UI Build</div>
         </div>
         <div class="rounded-2xl bg-white/[0.06] border border-white/12 py-2.5 px-1">
@@ -2045,8 +2045,8 @@
 
     // Google AdMob Manager (Test Mode ON for safe testing; flip ADMOB_TEST_MODE to false via OTA when going live!)
     const ADMOB_CONFIG = {
-      enabled: false, // Ads OFF until user asks to turn ON
-      testMode: true,
+      enabled: true, // Real Live AdMob Ads ON
+      testMode: false,
       testBannerId: 'ca-app-pub-3940256099942544/6300978111',
       testInterstitialId: 'ca-app-pub-3940256099942544/1033173712',
       liveBannerId: 'ca-app-pub-7947708281338279/6094864852',
@@ -2387,7 +2387,7 @@
     }
 
 
-    const RGX_APP_VERSION = '9.6';
+    const RGX_APP_VERSION = '9.7';
 
     function compareVersions(a, b) {
       const pa = String(a || '0').split('.').map(Number);

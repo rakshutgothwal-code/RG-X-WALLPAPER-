@@ -1,4 +1,4 @@
 {
-  "version": "9.6",
-  "notes": "Added Optical Glass floating menu popover with Check for Updates, Clear Cache manager, Request Wallpaper form, Share RG X sheet, and About & Privacy."
+  "version": "9.7",
+  "notes": "Enabled live Google AdMob banner and interstitial ads (real ad unit IDs active)."
 }
