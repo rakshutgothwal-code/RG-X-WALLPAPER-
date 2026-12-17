@@ -15,7 +15,7 @@
           }
           return 0;
         }
-        var BUNDLED_VER = '6.3';
+        var BUNDLED_VER = '6.4';
         var savedVer = localStorage.getItem('rgx_ui_version');
         var savedHtml = localStorage.getItem('rgx_ota_html');
         if (savedHtml && savedVer && cmpVer(savedVer, BUNDLED_VER) > 0 && savedHtml.indexOf('<!DOCTYPE html>') !== -1) {
@@ -135,17 +135,17 @@
       -webkit-backdrop-filter: blur(24px) saturate(180%);
       border: 1px solid rgba(255,255,255,0.26);
       box-shadow: 0 10px 30px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.28);
-      transition: box-shadow 0.25s ease, border-color 0.25s ease;
+      transition: box-shadow 0.45s ease, border-color 0.45s ease;
     }
     .ptr-orb-ready {
       border-color: rgba(167,139,250,0.75);
       box-shadow: 0 0 24px rgba(139,92,246,0.55), 0 0 12px rgba(34,211,238,0.4), inset 0 1px 0 rgba(255,255,255,0.4);
     }
     .ptr-spinning {
-      animation: ptrSpin 0.85s linear infinite;
+      animation: ptrSpin 1.45s linear infinite;
     }
     .ptr-spinning #ptrRingArc {
-      animation: ptrDash 1.2s ease-in-out infinite;
+      animation: ptrDash 2.0s ease-in-out infinite;
     }
   </style>
 </head>
@@ -1144,7 +1144,7 @@
     }
 
 
-    const RGX_APP_VERSION = '6.3';
+    const RGX_APP_VERSION = '6.4';
 
     function compareVersions(a, b) {
       const pa = String(a || '0').split('.').map(Number);
@@ -1259,16 +1259,20 @@
         const opacity = pull <= 1 ? 0 : Math.min(progress * 1.3, 1);
 
         ptrEl.style.transition = animate
-          ? 'transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease'
-          : 'none';
+          ? 'transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.52s ease'
+          : 'transform 0.12s ease-out, opacity 0.12s ease-out';
         ptrEl.style.opacity = String(opacity);
         ptrEl.style.transform = `translate3d(-50%, ${y}px, 0) scale(${scale})`;
 
-        ptrArc.style.transition = animate ? 'stroke-dashoffset 0.3s cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
+        ptrArc.style.transition = animate
+          ? 'stroke-dashoffset 0.58s cubic-bezier(0.22, 1, 0.36, 1)'
+          : 'stroke-dashoffset 0.12s ease-out';
         ptrArc.style.strokeDashoffset = String(PTR_CIRC * (1 - progress));
 
-        ptrSvg.style.transition = animate ? 'transform 0.32s cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
-        ptrSvg.style.transform = `rotate(${-90 + progress * 270}deg)`;
+        ptrSvg.style.transition = animate
+          ? 'transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)'
+          : 'transform 0.12s ease-out';
+        ptrSvg.style.transform = `rotate(${-90 + progress * 180}deg)`;
       }
 
       window.addEventListener('touchstart', e => {
@@ -1308,7 +1312,7 @@
         if (shouldTrigger) {
           ptrBusy = true;
           if (ptrEl) {
-            ptrEl.style.transition = 'transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease';
+            ptrEl.style.transition = 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease';
             ptrEl.style.opacity = '1';
             ptrEl.style.transform = 'translate3d(-50%, 14px, 0) scale(1)';
           }
@@ -1325,8 +1329,8 @@
               ptrPull = 0;
               ptrWasReady = false;
               applyPtrVisual(0, true);
-              setTimeout(() => { ptrBusy = false; }, 320);
-            }, 680);
+              setTimeout(() => { ptrBusy = false; }, 640);
+            }, 1050);
           });
         } else {
           // Smooth spring animation unwinding the circle and gliding back up!
