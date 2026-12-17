@@ -1,50 +1,70 @@
-name: Build RG X APK
+name: Build RG X Android APK
 
 on:
-  workflow_dispatch:
   push:
     branches: [ main ]
+  workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repo
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: 20
 
-      - uses: actions/setup-java@v4
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
         with:
-          distribution: 'temurin'
-          java-version: '21'
+          distribution: temurin
+          java-version: 17
 
-      - name: Setup Capacitor Android
+      - name: Prepare web assets
         run: |
           mkdir -p www
-          cp index.html manifest.json sw.js icon-192.png icon-512.png *.jpg www/
-          npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init "RG X WALLPAPER" "com.rgx.wallpaper" --web-dir www
-          npx cap add android
+          cp index.html www/ || true
+          cp version.json www/ || true
+          cp manifest.json www/ || true
+          cp sw.js www/ || true
+          cp *.png *.jpg www/ 2>/dev/null || true
 
-      - name: Apply RG Anime Logo
+      - name: Init Capacitor & install Firebase Auth
         run: |
-          rm -rf android/app/src/main/res/mipmap-anydpi-v26
-          for dir in android/app/src/main/res/mipmap-*; do
-            cp icon-512.png "$dir/ic_launcher.png"
-            cp icon-512.png "$dir/ic_launcher_round.png"
-          done
+          npm init -y
+          npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor-firebase/authentication firebase
+          npx cap add android
+          npx cap sync android
 
-      - name: Build APK
+      - name: Add google-services.json & bump versionName
+        run: |
+          if [ -f google-services.json ]; then
+            cp google-services.json android/app/google-services.json
+          fi
+          if ! grep -q "com.google.gms:google-services" android/build.gradle; then
+            sed -i "/dependencies {/a \        classpath 'com.google.gms:google-services:4.4.2'" android/build.gradle
+          fi
+          if ! grep -q "com.google.gms.google-services" android/app/build.gradle; then
+            echo "apply plugin: 'com.google.gms.google-services'" >> android/app/build.gradle
+          fi
+          sed -i 's/versionName ".*"/versionName "5.0.0"/' android/app/build.gradle
+          sed -i 's/versionCode [0-9]*/versionCode 5/' android/app/build.gradle
+
+      - name: Build Debug APK
         run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
 
+      - name: Print Debug SHA-1 (Paste this in Firebase)
+        run: |
+          keytool -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey -storepass android -keypass android | grep -E "SHA1:|SHA256:" || true
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: RG-X-WALLPAPER-APK
+          name: RG-X-Wallpaper-v5.0-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
