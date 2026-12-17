@@ -15,7 +15,7 @@
           }
           return 0;
         }
-        var BUNDLED_VER = '6.4';
+        var BUNDLED_VER = '6.5';
         var savedVer = localStorage.getItem('rgx_ui_version');
         var savedHtml = localStorage.getItem('rgx_ota_html');
         if (savedHtml && savedVer && cmpVer(savedVer, BUNDLED_VER) > 0 && savedHtml.indexOf('<!DOCTYPE html>') !== -1) {
@@ -432,16 +432,60 @@
     </div>
   </div>
 
-  <!-- Floating Frosted Glass Pill Bottom Dock (Clean 3-Tab: Home, Studio, Saved — Categories Button Removed) -->
+  <!-- Dedicated In-App Downloads Folder Page (3rd Bottom Dock Tab) -->
+  <div id="downloadsPage" class="fixed inset-0 z-30 hidden flex-col bg-black/95 overflow-y-auto pb-28 page-enter">
+    <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+      <div class="absolute -left-20 -top-20 h-72 w-72 rounded-full bg-violet-600/25 blur-[110px]"></div>
+      <div class="absolute -right-16 top-16 h-72 w-72 rounded-full bg-cyan-500/20 blur-[115px]"></div>
+    </div>
+
+    <div style="padding-top: max(env(safe-area-inset-top, 0px), 36px);" class="sticky top-0 z-10 bg-black/65 backdrop-blur-2xl border-b border-white/[0.08]">
+      <div class="mx-auto flex max-w-2xl items-center justify-between gap-3 px-4 py-3">
+        <div class="flex items-center gap-2.5">
+          <div class="flex h-9 w-9 items-center justify-center rounded-2xl glass-pill-active">
+            <i data-lucide="folder-down" class="h-4 w-4 text-white"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-base font-extrabold tracking-wide text-white">Downloads</h2>
+              <span id="downloadsCountBadge" class="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-bold text-violet-300">0</span>
+            </div>
+            <p class="text-[10px] text-zinc-400">Saved in Phone Gallery • Pictures/RG X</p>
+          </div>
+        </div>
+
+        <button id="clearAllDownloadsBtn" type="button" class="hidden rounded-full glass-btn px-3 py-1.5 text-[11px] font-semibold text-rose-400 hover:text-rose-300 active:scale-95 transition">
+          Clear All
+        </button>
+      </div>
+    </div>
+
+    <div class="mx-auto w-full max-w-2xl px-4 pt-4">
+      <div id="downloadsGrid" class="grid grid-cols-2 gap-3.5 sm:grid-cols-3"></div>
+
+      <div id="downloadsEmptyState" class="hidden flex-col items-center justify-center rounded-3xl glass-surface py-14 px-6 text-center mt-4">
+        <div class="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl glass-pill-active text-white">
+          <i data-lucide="download" class="h-6 w-6"></i>
+        </div>
+        <h3 class="text-sm font-bold text-white">No downloads yet</h3>
+        <p class="mt-1 text-xs text-zinc-400 max-w-[240px]">Download any wallpaper and it will save straight to your Phone Gallery & appear here.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Frosted Glass Pill Bottom Dock (4-Tab: Home, Studio, Downloads, Saved) -->
   <div id="bottomDockWrap" style="bottom: max(env(safe-area-inset-bottom, 0px), 16px);" class="fixed inset-x-0 z-40 flex justify-center px-5 pointer-events-none">
-    <nav class="pointer-events-auto flex w-full max-w-[260px] items-center justify-around rounded-full glass-dock px-3 py-2.5">
-      <button type="button" data-nav="home" class="nav-btn flex h-10 w-14 items-center justify-center rounded-full text-white transition active:scale-90" aria-label="Home">
+    <nav class="pointer-events-auto flex w-full max-w-[310px] items-center justify-around rounded-full glass-dock px-3 py-2.5">
+      <button type="button" data-nav="home" class="nav-btn flex h-10 w-12 items-center justify-center rounded-full text-white transition active:scale-90" aria-label="Home">
         <i data-lucide="home" class="h-5 w-5"></i>
       </button>
-      <button type="button" data-nav="studio" class="nav-btn flex h-10 w-14 items-center justify-center rounded-full text-zinc-400 hover:text-white transition active:scale-90" aria-label="Studio">
+      <button type="button" data-nav="studio" class="nav-btn flex h-10 w-12 items-center justify-center rounded-full text-zinc-400 hover:text-white transition active:scale-90" aria-label="Studio">
         <i data-lucide="sparkles" class="h-5 w-5"></i>
       </button>
-      <button type="button" data-nav="saved" class="nav-btn flex h-10 w-14 items-center justify-center rounded-full text-zinc-400 hover:text-white transition active:scale-90" aria-label="Saved">
+      <button type="button" data-nav="downloads" class="nav-btn flex h-10 w-12 items-center justify-center rounded-full text-zinc-400 hover:text-white transition active:scale-90" aria-label="Downloads">
+        <i data-lucide="download" class="h-5 w-5"></i>
+      </button>
+      <button type="button" data-nav="saved" class="nav-btn flex h-10 w-12 items-center justify-center rounded-full text-zinc-400 hover:text-white transition active:scale-90" aria-label="Saved">
         <i data-lucide="heart" class="h-5 w-5"></i>
       </button>
     </nav>
@@ -582,7 +626,8 @@
       mockup: 'raw',
       filters: { brightness: 100, contrast: 100, saturate: 100, blur: 0 },
       slideIdx: 0,
-      activeNav: 'home'
+      activeNav: 'home',
+      downloads: []
     };
 
     function loadStorage(key, fallback) {
@@ -931,7 +976,7 @@
       state.activeNav = nav;
       document.querySelectorAll('.nav-btn').forEach(b => {
         const act = b.dataset.nav === nav;
-        b.className = `nav-btn flex h-10 w-14 items-center justify-center rounded-full transition active:scale-90 ${
+        b.className = `nav-btn flex h-10 w-12 items-center justify-center rounded-full transition active:scale-90 ${
           act ? 'text-violet-300 bg-white/10 shadow-inner' : 'text-zinc-400 hover:text-white'
         }`;
       });
@@ -956,7 +1001,7 @@
     }
 
     function openPreview(id) {
-      const w = state.wallpapers.find(x => x.id === id);
+      const w = state.wallpapers.find(x => x.id === id) || state.downloads.find(x => x.id === id);
       if (!w) return;
       state.activeId = id;
       state.mockup = 'raw';
@@ -1012,30 +1057,157 @@
       document.getElementById('previewImgPhone').style.filter = f;
     }
 
-    function downloadActive() {
-      const w = state.wallpapers.find(x => x.id === state.activeId);
+    window.__rgxGallerySaved = function(ok, msg) {
+      if (ok) {
+        showToast('Saved to Gallery & Downloads!');
+      } else {
+        showToast(msg || 'Saved in App Downloads');
+      }
+    };
+
+    function recordDownloadItem(item) {
+      const entry = {
+        id: item.id || ('dl_' + Date.now()),
+        title: item.title || 'RG X Wallpaper',
+        category: item.category || 'Downloaded',
+        src: item.src,
+        palette: item.palette || ['#7C3AED', '#06B6D4'],
+        tags: item.tags || ['downloaded'],
+        downloadedAt: Date.now()
+      };
+      state.downloads = [entry, ...state.downloads.filter(x => x.id !== entry.id && x.src !== entry.src)].slice(0, 60);
+      saveStorage('rgx_downloads', state.downloads);
+      renderDownloadsPage();
+    }
+
+    function removeDownloadItem(id) {
+      state.downloads = state.downloads.filter(x => x.id !== id);
+      saveStorage('rgx_downloads', state.downloads);
+      renderDownloadsPage();
+      showToast('Removed from Downloads');
+    }
+
+    function renderDownloadsPage() {
+      const grid = document.getElementById('downloadsGrid');
+      const empty = document.getElementById('downloadsEmptyState');
+      const badge = document.getElementById('downloadsCountBadge');
+      const clearBtn = document.getElementById('clearAllDownloadsBtn');
+      if (!grid || !empty || !badge) return;
+      badge.textContent = String(state.downloads.length);
+      if (clearBtn) clearBtn.classList.toggle('hidden', state.downloads.length === 0);
+      if (!state.downloads.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        empty.classList.add('flex');
+      } else {
+        empty.classList.add('hidden');
+        empty.classList.remove('flex');
+        grid.innerHTML = state.downloads.map(w => `
+          <article class="card-anim group relative aspect-[2/3] overflow-hidden rounded-3xl glass-card cursor-pointer active:scale-[0.97] transition duration-300" data-open-id="${w.id}">
+            <img src="${w.src}" alt="${w.title}" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+            <button type="button" data-del-dl="${w.id}" class="absolute right-2.5 top-2.5 flex h-8 w-8 items-center justify-center rounded-full glass-btn text-zinc-200 hover:text-rose-400 active:scale-90 transition" aria-label="Remove">
+              <i data-lucide="trash-2" class="h-3.5 w-3.5"></i>
+            </button>
+            <div class="absolute inset-x-3 bottom-2.5">
+              <p class="truncate text-xs font-semibold text-white drop-shadow">${w.title}</p>
+            </div>
+          </article>
+        `).join('');
+      }
+      lucide.createIcons();
+    }
+
+    function openDownloadsPage() {
+      const page = document.getElementById('downloadsPage');
+      if (!page) return;
+      closeSearchPage();
+      closeCategoryPage();
+      page.classList.remove('hidden');
+      page.classList.add('flex');
+      page.scrollTop = 0;
+      document.body.classList.add('overflow-hidden');
+      renderDownloadsPage();
+    }
+
+    function closeDownloadsPage() {
+      const page = document.getElementById('downloadsPage');
+      if (!page) return;
+      page.classList.add('hidden');
+      page.classList.remove('flex');
+      if (!state.activeCatPage && document.getElementById('searchPage')?.classList.contains('hidden')) {
+        document.body.classList.remove('overflow-hidden');
+      }
+    }
+
+    function saveDataUrlToDevice(dataUrl, filename, fallbackUrl) {
+      if (window.RGXNative && typeof window.RGXNative.saveToGallery === 'function') {
+        showToast('Saving to Gallery...');
+        try {
+          window.RGXNative.saveToGallery(dataUrl, filename);
+          return;
+        } catch (e) {}
+      }
+      const a = document.createElement('a');
+      a.download = filename;
+      a.href = dataUrl || fallbackUrl;
+      if (!dataUrl) a.target = '_blank';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast('Saved to Downloads!');
+    }
+
+    async function downloadActive() {
+      const w = state.wallpapers.find(x => x.id === state.activeId) || state.downloads.find(x => x.id === state.activeId);
       if (!w) return;
-      const img = new Image();
-      img.crossOrigin = 'anonymous';
-      img.onload = () => {
-        const c = document.createElement('canvas');
-        c.width = img.naturalWidth || 1080;
-        c.height = img.naturalHeight || 1920;
-        const ctx = c.getContext('2d');
-        const { brightness, contrast, saturate, blur } = state.filters;
-        ctx.filter = `brightness(${brightness}%) contrast(${contrast}%) saturate(${saturate}%) blur(${blur}px)`;
-        ctx.drawImage(img, 0, 0, c.width, c.height);
-        const a = document.createElement('a');
-        a.download = w.title.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.png';
-        try { a.href = c.toDataURL('image/png'); } catch (e) { a.href = w.src; a.target = '_blank'; }
-        a.click();
-        showToast('Downloading...');
-      };
-      img.onerror = () => {
-        const a = document.createElement('a');
-        a.href = w.src; a.target = '_blank'; a.download = 'wallpaper.png'; a.click();
-      };
-      img.src = w.src;
+      const safeFile = (w.title || 'rgx-wallpaper').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.jpg';
+      recordDownloadItem(w);
+      showToast('Preparing download...');
+
+      const hasFilters = state.filters.brightness !== 100 || state.filters.contrast !== 100 || state.filters.saturate !== 100 || state.filters.blur !== 0;
+
+      const tryCanvasSave = () => new Promise((resolve, reject) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+          try {
+            const c = document.createElement('canvas');
+            c.width = img.naturalWidth || 1080;
+            c.height = img.naturalHeight || 1920;
+            const ctx = c.getContext('2d');
+            if (hasFilters) {
+              const { brightness, contrast, saturate, blur } = state.filters;
+              ctx.filter = `brightness(${brightness}%) contrast(${contrast}%) saturate(${saturate}%) blur(${blur}px)`;
+            }
+            ctx.drawImage(img, 0, 0, c.width, c.height);
+            resolve(c.toDataURL('image/jpeg', 0.95));
+          } catch (err) {
+            reject(err);
+          }
+        };
+        img.onerror = reject;
+        img.src = w.src;
+      });
+
+      try {
+        const dataUrl = await tryCanvasSave();
+        saveDataUrlToDevice(dataUrl, safeFile, w.src);
+      } catch (e) {
+        try {
+          const resp = await fetch(w.src);
+          const blob = await resp.blob();
+          const dataUrl = await new Promise((res, rej) => {
+            const r = new FileReader();
+            r.onloadend = () => res(r.result);
+            r.onerror = rej;
+            r.readAsDataURL(blob);
+          });
+          saveDataUrlToDevice(dataUrl, safeFile, w.src);
+        } catch (err2) {
+          saveDataUrlToDevice('', safeFile, w.src);
+        }
+      }
     }
 
     function updateHeroDots(idx) {
@@ -1144,7 +1316,7 @@
     }
 
 
-    const RGX_APP_VERSION = '6.4';
+    const RGX_APP_VERSION = '6.5';
 
     function compareVersions(a, b) {
       const pa = String(a || '0').split('.').map(Number);
@@ -1210,6 +1382,7 @@
     function initApp() {
       state.favorites = loadStorage('rgx_favorites', []);
       state.searchHistory = loadStorage('rgx_search_history', []);
+      state.downloads = loadStorage('rgx_downloads', []);
       state.wallpapers = smartShuffleAll(state.wallpapers);
       updateDockHighlight('home');
       renderCategories();
@@ -1280,7 +1453,8 @@
         const modalOpen = state.activeCatPage ||
           !document.getElementById('searchPage')?.classList.contains('hidden') ||
           !document.getElementById('previewModal')?.classList.contains('hidden') ||
-          !document.getElementById('generatorModal')?.classList.contains('hidden');
+          !document.getElementById('generatorModal')?.classList.contains('hidden') ||
+          !document.getElementById('downloadsPage')?.classList.contains('hidden');
         if (!modalOpen && state.homeMode === 'All' && window.scrollY <= 2 && !e.target.closest('#heroViewport')) {
           ptrStartY = e.touches[0].clientY;
           ptrPull = 0;
@@ -1591,12 +1765,27 @@
         if (card) openPreview(card.dataset.openId);
       });
 
-      // Floating Glass Dock (Home, Studio, Saved)
+      // Downloads Page delegation & Clear All
+      document.getElementById('downloadsGrid')?.addEventListener('click', e => {
+        const del = e.target.closest('[data-del-dl]');
+        if (del) { e.stopPropagation(); removeDownloadItem(del.dataset.delDl); return; }
+        const card = e.target.closest('[data-open-id]');
+        if (card) openPreview(card.dataset.openId);
+      });
+      document.getElementById('clearAllDownloadsBtn')?.addEventListener('click', () => {
+        state.downloads = [];
+        saveStorage('rgx_downloads', []);
+        renderDownloadsPage();
+        showToast('Downloads cleared');
+      });
+
+      // Floating Glass Dock (Home, Studio, Downloads, Saved)
       document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const nav = btn.dataset.nav;
           updateDockHighlight(nav);
           if (nav === 'home') {
+            closeDownloadsPage();
             closeSearchPage();
             closeCategoryPage();
             state.homeMode = 'All';
@@ -1607,7 +1796,10 @@
             document.getElementById('generatorModal').classList.remove('hidden');
             document.getElementById('generatorModal').classList.add('flex');
             renderGeneratorCanvas();
+          } else if (nav === 'downloads') {
+            openDownloadsPage();
           } else if (nav === 'saved') {
+            closeDownloadsPage();
             closeSearchPage();
             closeCategoryPage();
             state.homeMode = 'Saved';
@@ -1648,7 +1840,10 @@
         showToast('Added to Gallery!');
       });
       document.getElementById('genDownloadBtn').addEventListener('click', () => {
-        const a = document.createElement('a'); a.download = 'rgx-mesh.png'; a.href = document.getElementById('genCanvas').toDataURL('image/png'); a.click();
+        const title = document.getElementById('genTitle').value.trim() || 'RG X Mesh';
+        const dataUrl = document.getElementById('genCanvas').toDataURL('image/png');
+        recordDownloadItem({ id: 'dl_mesh_' + Date.now(), title, category: 'Studio', src: dataUrl, palette: [document.getElementById('genColor1').value, document.getElementById('genColor2').value], tags: ['studio'] });
+        saveDataUrlToDevice(dataUrl, title.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.png', dataUrl);
       });
     }
 
