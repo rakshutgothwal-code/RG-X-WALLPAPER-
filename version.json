@@ -1,4 +1,4 @@
 {
-  "version": "9.7",
-  "notes": "Enabled live Google AdMob banner and interstitial ads (real ad unit IDs active)."
+  "version": "9.8",
+  "notes": "Removed web app link from Share RG X sheet and added direct WhatsApp, Telegram, Instagram, and Messages share buttons plus Android share intent."
 }

@@ -1056,7 +1056,7 @@
           <span class="text-[13.5px] font-semibold text-white">Check for Updates</span>
           <span id="menuUpdateDot" class="hidden h-2 w-2 rounded-full bg-pink-400 shadow-[0_0_8px_rgba(244,114,182,0.85)]"></span>
         </div>
-        <div id="menuUpdateSub" class="truncate text-[11px] text-white/65">Current: v9.7</div>
+        <div id="menuUpdateSub" class="truncate text-[11px] text-white/65">Current: v9.8</div>
       </div>
     </button>
 
@@ -1098,7 +1098,7 @@
       </div>
       <div class="min-w-0 flex-1">
         <div class="text-[13.5px] font-semibold text-white">Share RG X</div>
-        <div class="truncate text-[11px] text-white/65">Send APK or web link</div>
+        <div class="truncate text-[11px] text-white/65">Share APK with friends</div>
       </div>
     </button>
 
@@ -1112,7 +1112,7 @@
       </div>
       <div class="min-w-0 flex-1">
         <div class="text-[13.5px] font-semibold text-white">About &amp; Privacy</div>
-        <div class="truncate text-[11px] text-white/65">v9.7 • Privacy &amp; Terms</div>
+        <div class="truncate text-[11px] text-white/65">v9.8 • Privacy &amp; Terms</div>
       </div>
     </button>
   </div>
@@ -1251,17 +1251,45 @@
         <div id="shareLiveCount" class="mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-0.5 text-[10.5px] font-semibold text-white/85">Live Collection</div>
       </div>
 
-      <div class="mt-4 flex flex-col gap-2">
+      <div class="mt-4 flex flex-col gap-2.5">
         <button id="shareNativeBtn" type="button" class="flex w-full items-center justify-center gap-2 rounded-2xl bg-white py-2.5 text-[13px] font-bold text-black active:scale-98">
           <i data-lucide="share" class="h-4 w-4"></i>
           <span>Share App Now</span>
         </button>
+
+        <!-- Direct App Share Icons (Guaranteed in Android WebView) -->
+        <div class="grid grid-cols-4 gap-2 pt-0.5">
+          <button id="shareWhatsAppBtn" type="button" class="flex flex-col items-center gap-1 rounded-2xl bg-white/[0.08] border border-white/14 py-2.5 active:scale-95 transition">
+            <span class="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-500/20 border border-emerald-400/35">
+              <i data-lucide="message-circle" class="h-4 w-4 text-emerald-300"></i>
+            </span>
+            <span class="text-[10.5px] font-medium text-white/85">WhatsApp</span>
+          </button>
+
+          <button id="shareTelegramBtn" type="button" class="flex flex-col items-center gap-1 rounded-2xl bg-white/[0.08] border border-white/14 py-2.5 active:scale-95 transition">
+            <span class="flex h-8 w-8 items-center justify-center rounded-full bg-sky-500/20 border border-sky-400/35">
+              <i data-lucide="send" class="h-4 w-4 text-sky-300"></i>
+            </span>
+            <span class="text-[10.5px] font-medium text-white/85">Telegram</span>
+          </button>
+
+          <button id="shareInstagramBtn" type="button" class="flex flex-col items-center gap-1 rounded-2xl bg-white/[0.08] border border-white/14 py-2.5 active:scale-95 transition">
+            <span class="flex h-8 w-8 items-center justify-center rounded-full bg-pink-500/20 border border-pink-400/35">
+              <i data-lucide="instagram" class="h-4 w-4 text-pink-300"></i>
+            </span>
+            <span class="text-[10.5px] font-medium text-white/85">Instagram</span>
+          </button>
+
+          <button id="shareSmsBtn" type="button" class="flex flex-col items-center gap-1 rounded-2xl bg-white/[0.08] border border-white/14 py-2.5 active:scale-95 transition">
+            <span class="flex h-8 w-8 items-center justify-center rounded-full bg-violet-500/20 border border-violet-400/35">
+              <i data-lucide="mail" class="h-4 w-4 text-violet-300"></i>
+            </span>
+            <span class="text-[10.5px] font-medium text-white/85">Messages</span>
+          </button>
+        </div>
+
         <button id="copyApkLinkBtn" type="button" class="flex w-full items-center justify-between rounded-2xl bg-white/10 border border-white/14 px-3.5 py-2.5 text-[12.5px] font-semibold text-white active:scale-98">
           <span class="flex items-center gap-2"><i data-lucide="smartphone" class="h-4 w-4 text-pink-300"></i>Copy Latest APK Link</span>
-          <i data-lucide="copy" class="h-3.5 w-3.5 text-white/60"></i>
-        </button>
-        <button id="copyWebLinkBtn" type="button" class="flex w-full items-center justify-between rounded-2xl bg-white/10 border border-white/14 px-3.5 py-2.5 text-[12.5px] font-semibold text-white active:scale-98">
-          <span class="flex items-center gap-2"><i data-lucide="globe" class="h-4 w-4 text-sky-300"></i>Copy Web App Link</span>
           <i data-lucide="copy" class="h-3.5 w-3.5 text-white/60"></i>
         </button>
       </div>
@@ -1278,7 +1306,7 @@
           </div>
           <div>
             <h3 class="text-[15px] font-bold leading-tight">About &amp; Privacy</h3>
-            <p class="text-[11px] text-white/60">RG X Wallpaper • v9.7</p>
+            <p class="text-[11px] text-white/60">RG X Wallpaper • v9.8</p>
           </div>
         </div>
         <button type="button" data-close-sheet="rgxAboutModal" class="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-white/80 active:scale-95">
@@ -1292,7 +1320,7 @@
           <div class="text-[10px] text-white/55">Wallpapers</div>
         </div>
         <div class="rounded-2xl bg-white/[0.06] border border-white/12 py-2.5 px-1">
-          <div class="text-[15px] font-bold text-white">v9.7</div>
+          <div class="text-[15px] font-bold text-white">v9.8</div>
           <div class="text-[10px] text-white/55">UI Build</div>
         </div>
         <div class="rounded-2xl bg-white/[0.06] border border-white/12 py-2.5 px-1">
@@ -2387,7 +2415,7 @@
     }
 
 
-    const RGX_APP_VERSION = '9.7';
+    const RGX_APP_VERSION = '9.8';
 
     function compareVersions(a, b) {
       const pa = String(a || '0').split('.').map(Number);
@@ -2973,7 +3001,6 @@
         if (!menuBtn || !popover || !backdrop) return;
 
         const APK_URL = 'https://github.com/rakshutgothwal-code/RG-X-WALLPAPER-/releases/latest/download/rgx-latest.apk';
-        const WEB_URL = 'https://rakshutgothwal-code.github.io/RG-X-WALLPAPER-/';
         const REPO_URL = 'https://github.com/rakshutgothwal-code/RG-X-WALLPAPER-';
 
         function formatBytes(bytes) {
@@ -3167,21 +3194,59 @@
           copyText(`${title}\n\n${body.replace(/\*\*/g, '')}`, 'Request copied!');
         });
 
-        // 4. Share RG X
+        // 4. Share RG X (APK Only + Native / Direct App Share)
+        const SHARE_MSG = 'Check out RG X — 4K AMOLED wallpapers with smooth 90fps scrolling! Download APK:';
+        const FULL_SHARE_TEXT = `${SHARE_MSG} ${APK_URL}`;
+
+        function openExternalShare(url) {
+          try {
+            window.location.href = url;
+          } catch (e) {
+            window.open(url, '_blank', 'noopener');
+          }
+        }
+
         document.getElementById('menuShareBtn')?.addEventListener('click', () => openSheet('rgxShareModal'));
         document.getElementById('shareNativeBtn')?.addEventListener('click', async () => {
-          const shareData = {
-            title: 'RG X Wallpaper',
-            text: `Check out RG X — crisp 4K AMOLED wallpapers with smooth 90fps scrolling!`,
-            url: APK_URL
-          };
+          const shareData = { title: 'RG X Wallpaper', text: SHARE_MSG, url: APK_URL };
+          // 1. Capacitor Share plugin (if installed in APK)
+          const capShare = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Share;
+          if (capShare && typeof capShare.share === 'function') {
+            try {
+              await capShare.share({ title: shareData.title, text: shareData.text, url: shareData.url, dialogTitle: 'Share RG X Wallpaper' });
+              return;
+            } catch (e) {}
+          }
+          // 2. Web Share API (if supported by WebView)
           if (navigator.share) {
             try { await navigator.share(shareData); return; } catch (e) {}
           }
-          copyText(`${shareData.text} ${APK_URL}`, 'Share link copied!');
+          // 3. Android SEND Intent fallback (opens system share apps chooser)
+          const intentUrl = `intent:#Intent;action=android.intent.action.SEND;type=text/plain;S.android.intent.extra.SUBJECT=${encodeURIComponent(shareData.title)};S.android.intent.extra.TEXT=${encodeURIComponent(FULL_SHARE_TEXT)};end`;
+          try {
+            const a = document.createElement('a');
+            a.href = intentUrl;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+          } catch (e) {
+            copyText(FULL_SHARE_TEXT, 'APK link copied!');
+          }
+        });
+        document.getElementById('shareWhatsAppBtn')?.addEventListener('click', () => {
+          openExternalShare(`https://api.whatsapp.com/send?text=${encodeURIComponent(FULL_SHARE_TEXT)}`);
+        });
+        document.getElementById('shareTelegramBtn')?.addEventListener('click', () => {
+          openExternalShare(`https://t.me/share/url?url=${encodeURIComponent(APK_URL)}&text=${encodeURIComponent(SHARE_MSG)}`);
+        });
+        document.getElementById('shareInstagramBtn')?.addEventListener('click', async () => {
+          await copyText(FULL_SHARE_TEXT, 'Copied! Paste in Instagram DM');
+          setTimeout(() => openExternalShare('https://www.instagram.com/'), 350);
+        });
+        document.getElementById('shareSmsBtn')?.addEventListener('click', () => {
+          openExternalShare(`sms:?body=${encodeURIComponent(FULL_SHARE_TEXT)}`);
         });
         document.getElementById('copyApkLinkBtn')?.addEventListener('click', () => copyText(APK_URL, 'APK link copied!'));
-        document.getElementById('copyWebLinkBtn')?.addEventListener('click', () => copyText(WEB_URL, 'Web app link copied!'));
 
         // 5. About & Privacy
         document.getElementById('menuAboutBtn')?.addEventListener('click', () => openSheet('rgxAboutModal'));
