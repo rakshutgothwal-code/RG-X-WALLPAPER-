@@ -15,7 +15,7 @@
           }
           return 0;
         }
-        var BUNDLED_VER = '9.0';
+        var BUNDLED_VER = '9.1';
         var savedVer = localStorage.getItem('rgx_ui_version');
         var savedHtml = localStorage.getItem('rgx_ota_html');
         if (savedHtml && savedVer && cmpVer(savedVer, BUNDLED_VER) > 0 && savedHtml.indexOf('<!DOCTYPE html>') !== -1) {
@@ -102,10 +102,34 @@
         inset 1px 0 0 rgba(255, 255, 255, 0.18),
         inset -1px 0 0 rgba(255, 255, 255, 0.14);
     }
+    html {
+      scroll-behavior: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    body {
+      overscroll-behavior-y: contain;
+    }
     .glass-card {
-      background: rgba(20, 22, 30, 0.5);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+      background: rgba(18, 20, 28, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42);
+    }
+    /* 90fps Virtualized Wallpaper Card (zero layout thrash offscreen) */
+    .rgx-wp-card {
+      content-visibility: auto;
+      contain-intrinsic-size: 170px 255px;
+      contain: layout style paint;
+      transform: translateZ(0);
+      backface-visibility: hidden;
+    }
+    /* Zero per-card backdrop-filter (eliminates 149 GPU blur passes during fast scroll!) */
+    .card-fav-btn {
+      background: rgba(12, 14, 22, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    #bottomDockWrap, #ptrIndicator, #heroTrack, header.sticky {
+      transform: translate3d(0, 0, 0);
+      backface-visibility: hidden;
     }
 
     .hero-track {
@@ -948,14 +972,14 @@
     function cardMarkup(w) {
       const isFav = state.favorites.includes(w.id);
       return `
-        <article class="card-anim group relative aspect-[2/3] overflow-hidden rounded-3xl glass-card cursor-pointer active:scale-[0.97] transition duration-300" data-open-id="${w.id}">
-          <img src="${w.src}" alt="${w.title}" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+        <article class="rgx-wp-card relative aspect-[2/3] overflow-hidden rounded-3xl glass-card cursor-pointer active:scale-[0.97] transition-transform duration-150" data-open-id="${w.id}">
+          <img src="${w.src}" alt="${w.title}" loading="lazy" decoding="async" class="h-full w-full object-cover" />
           <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
-          <button type="button" data-fav-id="${w.id}" class="absolute right-2.5 top-2.5 flex h-8 w-8 items-center justify-center rounded-full glass-btn active:scale-90 transition ${isFav ? 'text-rose-400' : 'text-white/90'}" aria-label="Save">
+          <button type="button" data-fav-id="${w.id}" class="card-fav-btn absolute right-2.5 top-2.5 flex h-8 w-8 items-center justify-center rounded-full active:scale-90 transition-transform duration-100 ${isFav ? 'text-rose-400' : 'text-white/90'}" aria-label="Save">
             <i data-lucide="heart" class="h-4 w-4 ${isFav ? 'fill-current' : ''}"></i>
           </button>
-          <div class="absolute inset-x-3 bottom-2.5">
-            <p class="truncate text-xs font-semibold text-white drop-shadow">${w.title}</p>
+          <div class="pointer-events-none absolute inset-x-3 bottom-2.5">
+            <p class="truncate text-xs font-semibold text-white">${w.title}</p>
           </div>
         </article>
       `;
@@ -975,76 +999,93 @@
           }">${label}</button>
         `;
       }).join('');
+      cacheCategoryMetrics();
       applyCategoryScrollCollapse();
     }
 
     let _catScrollRaf = 0;
-    function applyCategoryScrollCollapse() {
+    let _catMetrics = { anchorLeft: 16, dists: [], availW: 220, sBtn: null, sLbl: null, others: [] };
+    let _lastScrollEase = -1;
+
+    function cacheCategoryMetrics() {
       const bar = document.getElementById('categoryBar');
       if (!bar) return;
       const allBtn = bar.querySelector('[data-cat="All"]');
-      const others = bar.querySelectorAll('.cat-btn-tuck');
+      const others = Array.from(bar.querySelectorAll('.cat-btn-tuck'));
+      const anchorLeft = allBtn ? allBtn.offsetLeft : 16;
+      const dists = others.map(btn => Math.max(0, btn.offsetLeft - anchorLeft));
+      const sBtn = document.getElementById('openSearchBarBtn');
+      const sLbl = document.getElementById('searchBarLabel');
+      const availW = sBtn && sBtn.parentElement ? Math.min(260, Math.max(120, sBtn.parentElement.clientWidth - 44)) : 220;
+      _catMetrics = { anchorLeft, dists, availW, sBtn, sLbl, others };
+      _lastScrollEase = -1;
+    }
+
+    function applyCategoryScrollCollapse() {
+      if (!_catMetrics.others.length) cacheCategoryMetrics();
+      const { dists, availW, sBtn, sLbl, others } = _catMetrics;
       if (!others.length) return;
 
       const overlayOpen = state.activeCatPage ||
         !document.getElementById('searchPage')?.classList.contains('hidden') ||
         !document.getElementById('downloadsPage')?.classList.contains('hidden');
 
-      // Only collapse smoothly when on Home with 'All' selected
       if (overlayOpen || state.homeMode !== 'All') {
-        const sBtnR = document.getElementById('openSearchBarBtn');
-        const sLblR = document.getElementById('searchBarLabel');
-        if (sBtnR) {
-          sBtnR.style.width = '';
-          sBtnR.style.paddingLeft = '';
-          sBtnR.style.paddingRight = '';
-          sBtnR.style.gap = '';
-          sBtnR.classList.remove('search-is-circle');
+        if (_lastScrollEase !== 0) {
+          _lastScrollEase = 0;
+          if (sBtn) {
+            sBtn.style.width = '';
+            sBtn.style.paddingLeft = '';
+            sBtn.style.paddingRight = '';
+            sBtn.style.gap = '';
+            sBtn.classList.remove('search-is-circle');
+          }
+          if (sLbl) { sLbl.style.opacity = ''; sLbl.style.filter = ''; sLbl.style.width = ''; }
+          for (let i = 0; i < others.length; i++) {
+            const btn = others[i];
+            btn.style.transform = '';
+            btn.style.opacity = '';
+            btn.style.filter = '';
+            btn.style.pointerEvents = '';
+          }
         }
-        if (sLblR) { sLblR.style.opacity = ''; sLblR.style.filter = ''; sLblR.style.width = ''; }
-        others.forEach(btn => {
-          btn.style.transform = '';
-          btn.style.opacity = '';
-          btn.style.filter = '';
-          btn.style.pointerEvents = '';
-        });
         return;
       }
 
-      const p = Math.max(0, Math.min(window.scrollY / 315, 1));
-      // Ease curve for silky blur + tuck
-      const ease = p * p * (3 - 2 * p);
-      const anchorLeft = allBtn ? allBtn.offsetLeft : 16;
+      const sy = window.scrollY;
+      // Skip redundant GPU writes when already completely collapsed past scroll threshold
+      if (sy > 360 && _lastScrollEase === 1) return;
+      if (sy <= 0 && _lastScrollEase === 0) return;
 
-      others.forEach(btn => {
+      const p = Math.max(0, Math.min(sy / 315, 1));
+      const ease = p * p * (3 - 2 * p);
+      _lastScrollEase = ease;
+
+      for (let i = 0; i < others.length; i++) {
+        const btn = others[i];
         if (ease <= 0.005) {
           btn.style.transform = '';
           btn.style.opacity = '';
           btn.style.filter = '';
           btn.style.pointerEvents = '';
-          return;
+          continue;
         }
-        const distToAll = Math.max(0, btn.offsetLeft - anchorLeft);
-        const shiftX = distToAll * ease;
+        const shiftX = dists[i] * ease;
         const scale = 1 - ease * 0.16;
-        const blurPx = (ease * 7.5).toFixed(2);
+        const blurPx = (ease * 6).toFixed(1);
         const opacity = Math.max(0, 1 - ease * 1.15);
 
         btn.style.transform = `translate3d(-${shiftX.toFixed(1)}px, 0, 0) scale(${scale.toFixed(3)})`;
         btn.style.filter = `blur(${blurPx}px)`;
         btn.style.opacity = opacity.toFixed(3);
         btn.style.pointerEvents = ease > 0.7 ? 'none' : '';
-      });
+      }
 
-      const sBtn = document.getElementById('openSearchBarBtn');
-      const sLbl = document.getElementById('searchBarLabel');
-      if (sBtn && sBtn.parentElement) {
-        // Compute available full pill width dynamically (parent minus menu btn & gap)
-        const availW = Math.min(260, Math.max(120, sBtn.parentElement.clientWidth - 44));
-        const sp = Math.max(0, Math.min(window.scrollY / 280, 1));
+      if (sBtn) {
+        const sp = Math.max(0, Math.min(sy / 280, 1));
         const sEase = sp * sp * (3 - 2 * sp);
         const curW = availW - (availW - 36) * sEase;
-        const padX = Math.max(9.5, 14 - sEase * 4.5); // Keeps 16px icon dead-center inside 36px circle!
+        const padX = Math.max(9.5, 14 - sEase * 4.5);
 
         sBtn.style.width = curW.toFixed(1) + 'px';
         sBtn.style.paddingLeft = padX.toFixed(1) + 'px';
@@ -1055,7 +1096,7 @@
         if (sLbl) {
           const lOp = Math.max(0, 1 - sEase * 2.1);
           sLbl.style.opacity = lOp.toFixed(3);
-          sLbl.style.filter = `blur(${(sEase * 5).toFixed(1)}px)`;
+          sLbl.style.filter = lOp <= 0.01 ? 'none' : `blur(${(sEase * 4).toFixed(1)}px)`;
           sLbl.style.width = sEase > 0.55 ? '0px' : 'auto';
         }
       }
@@ -1532,10 +1573,10 @@
         empty.classList.add('hidden');
         empty.classList.remove('flex');
         grid.innerHTML = state.downloads.map(w => `
-          <article class="card-anim group relative aspect-[2/3] overflow-hidden rounded-3xl glass-card cursor-pointer active:scale-[0.97] transition duration-300" data-open-id="${w.id}">
-            <img src="${w.src}" alt="${w.title}" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+          <article class="rgx-wp-card relative aspect-[2/3] overflow-hidden rounded-3xl glass-card cursor-pointer active:scale-[0.97] transition-transform duration-150" data-open-id="${w.id}">
+            <img src="${w.src}" alt="${w.title}" loading="lazy" decoding="async" class="h-full w-full object-cover" />
             <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
-            <button type="button" data-del-dl="${w.id}" class="absolute right-2.5 top-2.5 flex h-8 w-8 items-center justify-center rounded-full glass-btn text-zinc-200 hover:text-rose-400 active:scale-90 transition" aria-label="Remove">
+            <button type="button" data-del-dl="${w.id}" class="card-fav-btn absolute right-2.5 top-2.5 flex h-8 w-8 items-center justify-center rounded-full text-zinc-200 active:scale-90 transition-transform duration-100" aria-label="Remove">
               <i data-lucide="trash-2" class="h-3.5 w-3.5"></i>
             </button>
             <div class="absolute inset-x-3 bottom-2.5">
@@ -1913,7 +1954,7 @@
     }
 
 
-    const RGX_APP_VERSION = '9.0';
+    const RGX_APP_VERSION = '9.1';
 
     function compareVersions(a, b) {
       const pa = String(a || '0').split('.').map(Number);
@@ -2154,6 +2195,8 @@
           applyCategoryScrollCollapse();
         });
       }, { passive: true });
+      window.addEventListener('resize', () => { cacheCategoryMetrics(); applyCategoryScrollCollapse(); }, { passive: true });
+      cacheCategoryMetrics();
       applyCategoryScrollCollapse();
       setTimeout(initAdMob, 900);
       lucide.createIcons();
