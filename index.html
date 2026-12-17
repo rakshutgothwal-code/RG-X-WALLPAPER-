@@ -15,7 +15,7 @@
           }
           return 0;
         }
-        var BUNDLED_VER = '8.7';
+        var BUNDLED_VER = '8.8';
         var savedVer = localStorage.getItem('rgx_ui_version');
         var savedHtml = localStorage.getItem('rgx_ota_html');
         if (savedHtml && savedVer && cmpVer(savedVer, BUNDLED_VER) > 0 && savedHtml.indexOf('<!DOCTYPE html>') !== -1) {
@@ -245,11 +245,13 @@
       position: relative;
       z-index: 1;
     }
-    /* True Multi-Layer Progressive Top Blur (zero hard box line!) */
+    /* Soft Progressive Top Blur — starts right at Menu button level, ZERO blur below! */
     .rgx-prog-blur {
       position: absolute;
-      inset: 0;
-      bottom: -22px;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 46px;
       pointer-events: none;
       z-index: -1;
     }
@@ -259,23 +261,23 @@
       display: block;
     }
     .rgx-prog-blur .b1 {
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.85) 55%, rgba(0,0,0,0) 100%);
-      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.85) 55%, rgba(0,0,0,0) 100%);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.65) 58%, rgba(0,0,0,0) 100%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.65) 58%, rgba(0,0,0,0) 100%);
     }
     .rgx-prog-blur .b2 {
-      backdrop-filter: blur(12px) saturate(160%);
-      -webkit-backdrop-filter: blur(12px) saturate(160%);
-      mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.9) 38%, rgba(0,0,0,0) 78%);
-      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.9) 38%, rgba(0,0,0,0) 78%);
+      backdrop-filter: blur(6px) saturate(135%);
+      -webkit-backdrop-filter: blur(6px) saturate(135%);
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.75) 42%, rgba(0,0,0,0) 78%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.75) 42%, rgba(0,0,0,0) 78%);
     }
     .rgx-prog-blur .b3 {
-      backdrop-filter: blur(26px) saturate(190%);
-      -webkit-backdrop-filter: blur(26px) saturate(190%);
-      background: linear-gradient(to bottom, rgba(0,0,0,0.68) 0%, rgba(0,0,0,0.34) 48%, rgba(0,0,0,0) 100%);
-      mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.85) 32%, rgba(0,0,0,0) 68%);
-      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.85) 32%, rgba(0,0,0,0) 68%);
+      backdrop-filter: blur(12px) saturate(155%);
+      -webkit-backdrop-filter: blur(12px) saturate(155%);
+      background: linear-gradient(to bottom, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0.16) 46%, rgba(0,0,0,0) 100%);
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.75) 30%, rgba(0,0,0,0) 64%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.75) 30%, rgba(0,0,0,0) 64%);
     }
     /* Smooth Pixel-Accurate Search Pill -> Exact 36x36 Menu-Matching Circle */
     #openSearchBarBtn {
@@ -1910,7 +1912,7 @@
     }
 
 
-    const RGX_APP_VERSION = '8.7';
+    const RGX_APP_VERSION = '8.8';
 
     function compareVersions(a, b) {
       const pa = String(a || '0').split('.').map(Number);

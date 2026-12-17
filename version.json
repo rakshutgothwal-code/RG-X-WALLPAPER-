@@ -1,4 +1,4 @@
 {
-  "version": "8.7",
-  "notes": "Permanent zero rate-limit wallpaper loading via auto-index.yml CDN index + instant local cache."
+  "version": "8.8",
+  "notes": "Lighter progressive top blur starting cleanly right at the Menu button level with zero blur below."
 }
