@@ -15,7 +15,7 @@
           }
           return 0;
         }
-        var BUNDLED_VER = '7.3';
+        var BUNDLED_VER = '7.4';
         var savedVer = localStorage.getItem('rgx_ui_version');
         var savedHtml = localStorage.getItem('rgx_ota_html');
         if (savedHtml && savedVer && cmpVer(savedVer, BUNDLED_VER) > 0 && savedHtml.indexOf('<!DOCTYPE html>') !== -1) {
@@ -581,11 +581,8 @@
           <button id="modalEditBtn" type="button" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl glass-btn text-violet-200 hover:text-white active:scale-95 transition" aria-label="Edit Wallpaper">
             <i data-lucide="sliders-horizontal" class="h-4 w-4"></i>
           </button>
-          <button id="modalDownloadBtn" type="button" class="flex-1 flex items-center justify-center gap-1.5 rounded-2xl glass-btn py-3 text-xs font-semibold text-white active:scale-95 transition">
+          <button id="modalPrimaryActionBtn" type="button" class="flex-1 flex items-center justify-center gap-2 rounded-2xl glass-pill-active py-3 text-xs font-bold active:scale-95 transition">
             <i data-lucide="download" class="h-4 w-4"></i> Download
-          </button>
-          <button id="modalApplyBtn" type="button" class="flex-1 flex items-center justify-center gap-1.5 rounded-2xl glass-pill-active py-3 text-xs font-bold active:scale-95 transition">
-            <i data-lucide="wallpaper" class="h-4 w-4"></i> Apply
           </button>
         </div>
       </div>
@@ -1118,6 +1115,26 @@
       if (!document.getElementById('searchPage').classList.contains('hidden')) renderSearchState();
     }
 
+    function isWallpaperDownloaded(w) {
+      if (!w) return false;
+      return state.downloads.some(x => x.id === w.id || (w.src && x.src === w.src));
+    }
+
+    function updateModalPrimaryBtn() {
+      const btn = document.getElementById('modalPrimaryActionBtn');
+      if (!btn) return;
+      const w = state.wallpapers.find(x => x.id === state.activeId) || state.downloads.find(x => x.id === state.activeId);
+      btn.disabled = false;
+      if (isWallpaperDownloaded(w)) {
+        btn.className = 'flex-1 flex items-center justify-center gap-2 rounded-2xl glass-pill-active py-3 text-xs font-bold active:scale-95 transition';
+        btn.innerHTML = '<i data-lucide="wallpaper" class="h-4 w-4"></i> Apply';
+      } else {
+        btn.className = 'flex-1 flex items-center justify-center gap-2 rounded-2xl glass-btn py-3 text-xs font-bold text-white active:scale-95 transition';
+        btn.innerHTML = '<i data-lucide="download" class="h-4 w-4"></i> Download';
+      }
+      lucide.createIcons();
+    }
+
     function updateModalFavBtn() {
       const isFav = state.favorites.includes(state.activeId);
       document.getElementById('modalFavText').textContent = isFav ? 'Saved' : 'Save';
@@ -1142,6 +1159,7 @@
       ).join('');
       updateMockupView();
       updateModalFavBtn();
+      updateModalPrimaryBtn();
       document.getElementById('previewModal').classList.remove('hidden');
       document.getElementById('previewModal').classList.add('flex');
       lucide.createIcons();
@@ -1366,12 +1384,7 @@
     }
 
     window.__rgxWallpaperApplied = function(ok, msg) {
-      const btn = document.getElementById('modalApplyBtn');
-      if (btn) {
-        btn.disabled = false;
-        btn.innerHTML = '<i data-lucide="wallpaper" class="h-4 w-4"></i> Apply';
-        lucide.createIcons();
-      }
+      updateModalPrimaryBtn();
       showToast(msg || (ok ? 'Wallpaper applied!' : 'Apply failed'));
     };
 
@@ -1395,7 +1408,7 @@
       if (!w) return;
       closeApplyModal();
 
-      const btn = document.getElementById('modalApplyBtn');
+      const btn = document.getElementById('modalPrimaryActionBtn');
       if (btn) {
         btn.disabled = true;
         btn.innerHTML = '<i data-lucide="loader-2" class="h-4 w-4 animate-spin"></i> Applying...';
@@ -1473,7 +1486,7 @@
             const { brightness, contrast, saturate, blur } = state.filters;
             ctx.filter = `brightness(${brightness}%) contrast(${contrast}%) saturate(${saturate}%) blur(${blur}px)`;
             ctx.drawImage(img, 0, 0, c.width, c.height);
-            recordDownloadItem({ ...w, id: w.id + '_ed_' + Date.now(), src: c.toDataURL('image/jpeg', 0.85) });
+            recordDownloadItem({ ...w, id: w.id, src: c.toDataURL('image/jpeg', 0.85) });
           } catch (e) {
             recordDownloadItem(w);
           }
@@ -1481,12 +1494,14 @@
         };
         img.onerror = () => {
           recordDownloadItem(w);
-          showToast('Saved to App Downloads!');
+          updateModalPrimaryBtn();
+          showToast('Downloaded! Tap Apply to set wallpaper');
         };
         img.src = w.src;
       } else {
         recordDownloadItem(w);
-        showToast('Saved to App Downloads!');
+        updateModalPrimaryBtn();
+        showToast('Downloaded! Tap Apply to set wallpaper');
         showDownloadInterstitialAd();
       }
     }
@@ -1597,7 +1612,7 @@
     }
 
 
-    const RGX_APP_VERSION = '7.3';
+    const RGX_APP_VERSION = '7.4';
 
     function compareVersions(a, b) {
       const pa = String(a || '0').split('.').map(Number);
@@ -2102,10 +2117,18 @@
       });
       document.getElementById('resetAdjustBtn').addEventListener('click', resetFilters);
       document.getElementById('modalFavBtn').addEventListener('click', () => { if (state.activeId) toggleFavorite(state.activeId); });
-      document.getElementById('modalDownloadBtn').addEventListener('click', downloadActive);
       document.getElementById('modalEditBtn')?.addEventListener('click', toggleEditSheet);
       document.getElementById('closeEditSheetBtn')?.addEventListener('click', closeEditSheet);
-      document.getElementById('modalApplyBtn')?.addEventListener('click', () => { closeEditSheet(); openApplyModal(); });
+      document.getElementById('modalPrimaryActionBtn')?.addEventListener('click', () => {
+        const w = state.wallpapers.find(x => x.id === state.activeId) || state.downloads.find(x => x.id === state.activeId);
+        if (!w) return;
+        closeEditSheet();
+        if (isWallpaperDownloaded(w)) {
+          openApplyModal();
+        } else {
+          downloadActive();
+        }
+      });
       document.getElementById('closeApplyModalBtn')?.addEventListener('click', closeApplyModal);
       document.getElementById('applyModal')?.addEventListener('click', e => { if (e.target.id === 'applyModal') closeApplyModal(); });
       document.querySelectorAll('.apply-opt-btn').forEach(b => {
