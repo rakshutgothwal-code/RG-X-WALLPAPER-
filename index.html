@@ -15,7 +15,7 @@
           }
           return 0;
         }
-        var BUNDLED_VER = '6.6';
+        var BUNDLED_VER = '7.0';
         var savedVer = localStorage.getItem('rgx_ui_version');
         var savedHtml = localStorage.getItem('rgx_ota_html');
         if (savedHtml && savedVer && cmpVer(savedVer, BUNDLED_VER) > 0 && savedHtml.indexOf('<!DOCTYPE html>') !== -1) {
@@ -146,6 +146,13 @@
     }
     .ptr-spinning #ptrRingArc {
       animation: ptrDash 2.0s ease-in-out infinite;
+    }
+    body.has-admob-banner {
+      padding-bottom: 168px !important;
+    }
+    body.has-admob-banner #bottomDockWrap {
+      bottom: calc(max(env(safe-area-inset-bottom, 0px), 16px) + 60px) !important;
+      transition: bottom 0.3s ease;
     }
   </style>
 </head>
@@ -1140,6 +1147,74 @@
       }
     }
 
+    // Google AdMob Manager (Test Mode ON for safe testing; flip ADMOB_TEST_MODE to false via OTA when going live!)
+    const ADMOB_CONFIG = {
+      testMode: true,
+      testBannerId: 'ca-app-pub-3940256099942544/6300978111',
+      testInterstitialId: 'ca-app-pub-3940256099942544/1033173712',
+      liveBannerId: 'ca-app-pub-7947708281338279/6094864852',
+      liveInterstitialId: 'ca-app-pub-7947708281338279/4590211494'
+    };
+    let admobReady = false;
+    let interstitialLoaded = false;
+    let lastInterstitialAt = 0;
+
+    function getAdMobPlugin() {
+      return (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob) || null;
+    }
+
+    async function prepareInterstitialAd() {
+      const AdMob = getAdMobPlugin();
+      if (!AdMob || !admobReady) return;
+      try {
+        const adId = ADMOB_CONFIG.testMode ? ADMOB_CONFIG.testInterstitialId : ADMOB_CONFIG.liveInterstitialId;
+        await AdMob.prepareInterstitial({ adId, isTesting: ADMOB_CONFIG.testMode });
+        interstitialLoaded = true;
+      } catch (e) {
+        interstitialLoaded = false;
+      }
+    }
+
+    async function showDownloadInterstitialAd() {
+      const AdMob = getAdMobPlugin();
+      if (!AdMob || !admobReady) return;
+      const now = Date.now();
+      if (now - lastInterstitialAt < 20000) return; // 20s friendly cooldown
+      try {
+        if (!interstitialLoaded) {
+          await prepareInterstitialAd();
+        }
+        if (interstitialLoaded) {
+          lastInterstitialAt = Date.now();
+          interstitialLoaded = false;
+          await AdMob.showInterstitial();
+          setTimeout(prepareInterstitialAd, 1500);
+        }
+      } catch (e) {
+        interstitialLoaded = false;
+        setTimeout(prepareInterstitialAd, 4000);
+      }
+    }
+
+    async function initAdMob() {
+      const AdMob = getAdMobPlugin();
+      if (!AdMob) return;
+      try {
+        await AdMob.initialize({ initializeForTesting: ADMOB_CONFIG.testMode });
+        admobReady = true;
+        const bannerId = ADMOB_CONFIG.testMode ? ADMOB_CONFIG.testBannerId : ADMOB_CONFIG.liveBannerId;
+        await AdMob.showBanner({
+          adId: bannerId,
+          adSize: 'ADAPTIVE_BANNER',
+          position: 'BOTTOM_CENTER',
+          margin: 0,
+          isTesting: ADMOB_CONFIG.testMode
+        });
+        document.body.classList.add('has-admob-banner');
+        setTimeout(prepareInterstitialAd, 1200);
+      } catch (e) {}
+    }
+
     function downloadActive() {
       const w = state.wallpapers.find(x => x.id === state.activeId) || state.downloads.find(x => x.id === state.activeId);
       if (!w) return;
@@ -1171,6 +1246,7 @@
       } else {
         recordDownloadItem(w);
         showToast('Saved to App Downloads!');
+        showDownloadInterstitialAd();
       }
     }
 
@@ -1280,7 +1356,7 @@
     }
 
 
-    const RGX_APP_VERSION = '6.6';
+    const RGX_APP_VERSION = '7.0';
 
     function compareVersions(a, b) {
       const pa = String(a || '0').split('.').map(Number);
@@ -1481,6 +1557,7 @@
       renderGeneratorCanvas();
       loadRemoteWallpapers();
       checkForUiUpdate();
+      setTimeout(initAdMob, 900);
       lucide.createIcons();
 
       // Category Pills: 'All' & 'Saved' stay on Home; every category pill opens its own dedicated page
@@ -1808,6 +1885,7 @@
         const dataUrl = document.getElementById('genCanvas').toDataURL('image/jpeg', 0.9);
         recordDownloadItem({ id: 'dl_mesh_' + Date.now(), title, category: 'Studio', src: dataUrl, palette: [document.getElementById('genColor1').value, document.getElementById('genColor2').value], tags: ['studio'] });
         showToast('Saved to App Downloads!');
+        showDownloadInterstitialAd();
       });
     }
 
