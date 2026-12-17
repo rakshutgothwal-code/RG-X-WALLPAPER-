@@ -15,7 +15,7 @@
           }
           return 0;
         }
-        var BUNDLED_VER = '5.0';
+        var BUNDLED_VER = '5.2';
         var savedVer = localStorage.getItem('rgx_ui_version');
         var savedHtml = localStorage.getItem('rgx_ota_html');
         if (savedHtml && savedVer && cmpVer(savedVer, BUNDLED_VER) > 0 && savedHtml.indexOf('<!DOCTYPE html>') !== -1) {
@@ -557,7 +557,7 @@
           </div>
           <div class="rounded-2xl glass-btn py-2.5 px-3">
             <p class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400">App Version</p>
-            <p class="mt-0.5 text-base font-extrabold text-cyan-300">v5.0</p>
+            <p class="mt-0.5 text-base font-extrabold text-cyan-300">v5.2</p>
           </div>
         </div>
 
@@ -1313,7 +1313,7 @@
       document.getElementById('googleSignOutBtn')?.addEventListener('click', signOutGoogle);
     }
 
-    const RGX_APP_VERSION = '5.0';
+    const RGX_APP_VERSION = '5.2';
 
     function compareVersions(a, b) {
       const pa = String(a || '0').split('.').map(Number);
@@ -1409,9 +1409,10 @@
       const ptrIcon = document.getElementById('ptrIcon');
       window.addEventListener('touchstart', e => {
         const modalOpen = state.activeCatPage ||
-          !document.getElementById('searchPage').classList.contains('hidden') ||
-          !document.getElementById('viewerModal').classList.contains('hidden') ||
-          !document.getElementById('generatorModal').classList.contains('hidden');
+          !document.getElementById('searchPage')?.classList.contains('hidden') ||
+          !document.getElementById('previewModal')?.classList.contains('hidden') ||
+          !document.getElementById('accountModal')?.classList.contains('hidden') ||
+          !document.getElementById('generatorModal')?.classList.contains('hidden');
         if (!modalOpen && state.homeMode === 'All' && window.scrollY <= 2 && !e.target.closest('#heroViewport')) {
           ptrStartY = e.touches[0].clientY;
           ptrPull = 0;
@@ -1519,9 +1520,10 @@
         clearInterval(autoSlideTimer);
         autoSlideTimer = setInterval(() => {
           const paused = isDraggingHero || document.hidden || state.activeCatPage ||
-            !document.getElementById('searchPage').classList.contains('hidden') ||
-            !document.getElementById('viewerModal').classList.contains('hidden') ||
-            !document.getElementById('generatorModal').classList.contains('hidden');
+            !document.getElementById('searchPage')?.classList.contains('hidden') ||
+            !document.getElementById('previewModal')?.classList.contains('hidden') ||
+            !document.getElementById('accountModal')?.classList.contains('hidden') ||
+            !document.getElementById('generatorModal')?.classList.contains('hidden');
           if (paused) return;
           if (heroPos >= totalSlides + 1) { heroPos = 1; syncHeroPosition(false); }
           requestAnimationFrame(() => goToHeroPos(heroPos + 1, true));

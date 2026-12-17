@@ -1,4 +1,4 @@
 {
-  "version": "5.0",
-  "notes": "Google Account Sign-In + Profile modal added!"
+  "version": "5.2",
+  "notes": "Fixed launch crash, viewerModal bug, custom RG X icon, and Google Sign-In!"
 }
