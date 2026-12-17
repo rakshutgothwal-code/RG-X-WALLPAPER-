@@ -15,7 +15,7 @@
           }
           return 0;
         }
-        var BUNDLED_VER = '9.3';
+        var BUNDLED_VER = '9.4';
         var savedVer = localStorage.getItem('rgx_ui_version');
         var savedHtml = localStorage.getItem('rgx_ota_html');
         if (savedHtml && savedVer && cmpVer(savedVer, BUNDLED_VER) > 0 && savedHtml.indexOf('<!DOCTYPE html>') !== -1) {
@@ -358,7 +358,7 @@
       <div class="flex items-center gap-2 shrink-0">
         <img src="icon-512.png" alt="RG X" class="h-9 w-9 rounded-2xl object-cover ring-1 ring-violet-400/50 shadow-lg shadow-violet-600/20" />
         <h1 class="flex items-center shrink-0" aria-label="RG X">
-          <svg class="h-[26px] w-auto overflow-visible" viewBox="0 0 118 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg class="h-[28px] w-auto overflow-visible" viewBox="0 0 124 38" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <linearGradient id="rgxSlashGrad" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stop-color="#ff2e63" />
@@ -381,8 +381,8 @@
             <path d="M4 29V7h16.5c4.2 0 6.8 2.2 6.8 6.1 0 3.1-1.6 5.1-4.3 5.8l5.2 10.1h-6.6l-4.5-9.2H10.2V29H4zm6.2-14.3h9.1c1.3 0 2-.7 2-1.8 0-1.2-.7-1.8-2-1.8h-9.1v3.6z" fill="#FFFFFF"/>
             <!-- Bold Futuristic White G -->
             <path d="M32.5 18c0-6.8 4.4-11.2 11.4-11.2h12.2v5.4H44.3c-3.4 0-5.4 2.1-5.4 5.8 0 3.8 2 5.8 5.4 5.8h6.2v-3.7h-5.8v-4.7h11.8V29H43.9c-7 0-11.4-4.3-11.4-11z" fill="#FFFFFF"/>
-            <!-- Glowing Split-Blade Cyber X (Red/Pink to Purple Gradient) -->
-            <g filter="url(#rgxGlow)">
+            <!-- Glowing Split-Blade Cyber X (Scaled Bigger for Bold Impact) -->
+            <g filter="url(#rgxGlow)" transform="translate(86, 18) scale(1.28) translate(-85, -18)">
               <!-- Main X outer blades -->
               <polygon points="69,5 76.8,5 85.2,16.6 93.8,5 101.6,5 89.2,21.2 102.6,31 94.4,31 85.2,23.6 76,31 67.8,31 81.2,21.2" fill="url(#rgxSlashGrad)"/>
               <!-- Razor diagonal energy slash cutting cleanly across X -->
@@ -1988,7 +1988,7 @@
     }
 
 
-    const RGX_APP_VERSION = '9.3';
+    const RGX_APP_VERSION = '9.4';
 
     function compareVersions(a, b) {
       const pa = String(a || '0').split('.').map(Number);
