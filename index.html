@@ -15,7 +15,7 @@
           }
           return 0;
         }
-        var BUNDLED_VER = '4.1';
+        var BUNDLED_VER = '4.2';
         var savedVer = localStorage.getItem('rgx_ui_version');
         var savedHtml = localStorage.getItem('rgx_ota_html');
         if (savedHtml && savedVer && cmpVer(savedVer, BUNDLED_VER) > 0 && savedHtml.indexOf('<!DOCTYPE html>') !== -1) {
@@ -156,17 +156,26 @@
     </div>
   </header>
 
+  <!-- Pull-to-Refresh Indicator -->
+  <div id="ptrIndicator" class="pointer-events-none fixed left-1/2 top-20 z-50 -translate-x-1/2 -translate-y-16 opacity-0 transition-all duration-200">
+    <div class="inline-flex items-center gap-2 rounded-full glass-pill-active px-3.5 py-1.5 text-[11px] font-semibold text-white shadow-xl">
+      <i id="ptrIcon" data-lucide="refresh-cw" class="h-3.5 w-3.5"></i>
+      <span id="ptrText">Pull to refresh</span>
+    </div>
+  </div>
+
   <main class="mx-auto max-w-2xl px-4 pt-4">
     <!-- Swipeable 4-Slide Spotlight Hero Carousel -->
     <section class="relative mb-6">
-      <div id="heroTrack" class="hero-track flex overflow-x-auto no-scrollbar rounded-3xl gap-3">
+      <div id="heroViewport" class="overflow-hidden rounded-3xl select-none" style="touch-action: pan-y;">
+        <div id="heroTrack" class="flex will-change-transform">
         <!-- Slide 1: Cars -->
         <div data-hero-cat="Cars" class="hero-slide relative w-full shrink-0 aspect-[16/10] overflow-hidden rounded-3xl glass-card cursor-pointer group active:scale-[0.99] transition">
           <img src="hero-cars.jpg" alt="Cars" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
           <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent"></div>
           <div class="absolute left-3.5 top-3.5">
             <span class="inline-flex items-center gap-1 rounded-full glass-pill-active px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider">
-              <i data-lucide="car" class="h-3 w-3"></i> Cars • 01
+              <i data-lucide="car" class="h-3 w-3"></i> Cars
             </span>
           </div>
           <div class="absolute inset-x-4 bottom-4 flex items-end justify-between gap-2">
@@ -185,7 +194,7 @@
           <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent"></div>
           <div class="absolute left-3.5 top-3.5">
             <span class="inline-flex items-center gap-1 rounded-full glass-pill-active px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider">
-              <i data-lucide="sparkles" class="h-3 w-3"></i> Anime • 02
+              <i data-lucide="sparkles" class="h-3 w-3"></i> Anime
             </span>
           </div>
           <div class="absolute inset-x-4 bottom-4 flex items-end justify-between gap-2">
@@ -204,7 +213,7 @@
           <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent"></div>
           <div class="absolute left-3.5 top-3.5">
             <span class="inline-flex items-center gap-1 rounded-full glass-pill-active px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider">
-              <i data-lucide="orbit" class="h-3 w-3"></i> Space • 03
+              <i data-lucide="orbit" class="h-3 w-3"></i> Space
             </span>
           </div>
           <div class="absolute inset-x-4 bottom-4 flex items-end justify-between gap-2">
@@ -223,7 +232,7 @@
           <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent"></div>
           <div class="absolute left-3.5 top-3.5">
             <span class="inline-flex items-center gap-1 rounded-full glass-pill-active px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider">
-              <i data-lucide="trees" class="h-3 w-3"></i> Jungle • 04
+              <i data-lucide="trees" class="h-3 w-3"></i> Jungle
             </span>
           </div>
           <div class="absolute inset-x-4 bottom-4 flex items-end justify-between gap-2">
@@ -234,6 +243,7 @@
             </div>
             <span class="glass-btn rounded-full px-3.5 py-1.5 text-xs font-semibold text-white shrink-0">Open →</span>
           </div>
+        </div>
         </div>
       </div>
 
@@ -250,8 +260,8 @@
     <div class="mb-3 flex items-center justify-between">
       <h3 id="sectionTitle" class="text-sm font-bold tracking-wide text-white">All Wallpapers</h3>
       <div class="flex items-center gap-2">
-        <button id="shuffleAllBtn" type="button" class="inline-flex items-center gap-1 rounded-full glass-btn px-2.5 py-1 text-[11px] font-medium text-violet-200 active:scale-95 transition" aria-label="Shuffle wallpapers">
-          <i data-lucide="shuffle" class="h-3 w-3"></i> Shuffle
+        <button id="refreshAllBtn" type="button" class="inline-flex items-center gap-1.5 rounded-full glass-btn px-3 py-1 text-[11px] font-semibold text-violet-200 active:scale-95 transition" aria-label="Refresh and shuffle wallpapers">
+          <i id="refreshAllIcon" data-lucide="refresh-cw" class="h-3 w-3 transition-transform duration-500"></i> Refresh
         </button>
         <span id="resultsCount" class="text-[11px] text-zinc-400">0 wallpapers</span>
       </div>
@@ -655,8 +665,8 @@
 
       document.getElementById('sectionTitle').textContent = state.homeMode === 'Saved' ? 'Saved Wallpapers' : 'All Wallpapers';
       document.getElementById('resultsCount').textContent = `${items.length} wallpaper${items.length === 1 ? '' : 's'}`;
-      const shuffleBtn = document.getElementById('shuffleAllBtn');
-      if (shuffleBtn) shuffleBtn.classList.toggle('hidden', state.homeMode === 'Saved');
+      const refreshBtn = document.getElementById('refreshAllBtn');
+      if (refreshBtn) refreshBtn.classList.toggle('hidden', state.homeMode === 'Saved');
 
       if (!items.length) {
         grid.innerHTML = '';
@@ -1097,7 +1107,7 @@
         document.getElementById('genColor3').value);
     }
 
-    const RGX_APP_VERSION = '4.1';
+    const RGX_APP_VERSION = '4.2';
 
     function compareVersions(a, b) {
       const pa = String(a || '0').split('.').map(Number);
@@ -1168,11 +1178,66 @@
       renderCategories();
       renderGallery();
 
-      document.getElementById('shuffleAllBtn')?.addEventListener('click', () => {
+      let isRefreshing = false;
+      async function refreshAndShuffle() {
+        if (isRefreshing) return;
+        isRefreshing = true;
+        const icon = document.getElementById('refreshAllIcon');
+        if (icon) icon.classList.add('animate-spin');
         state.wallpapers = smartShuffleAll(state.wallpapers);
         renderGallery();
-        showToast('Shuffled!');
-      });
+        try { await loadRemoteWallpapers(); } catch (e) {}
+        setTimeout(() => {
+          if (icon) icon.classList.remove('animate-spin');
+          isRefreshing = false;
+        }, 550);
+        showToast('Refreshed & Shuffled!');
+      }
+
+      document.getElementById('refreshAllBtn')?.addEventListener('click', refreshAndShuffle);
+
+      // Smooth Pull-to-Refresh on Home Page
+      let ptrStartY = 0, ptrPull = 0, ptrActive = false;
+      const ptrEl = document.getElementById('ptrIndicator');
+      const ptrTxt = document.getElementById('ptrText');
+      const ptrIcon = document.getElementById('ptrIcon');
+      window.addEventListener('touchstart', e => {
+        const modalOpen = state.activeCatPage ||
+          !document.getElementById('searchPage').classList.contains('hidden') ||
+          !document.getElementById('viewerModal').classList.contains('hidden') ||
+          !document.getElementById('generatorModal').classList.contains('hidden');
+        if (!modalOpen && state.homeMode === 'All' && window.scrollY <= 2 && !e.target.closest('#heroViewport')) {
+          ptrStartY = e.touches[0].clientY;
+          ptrPull = 0;
+          ptrActive = true;
+        }
+      }, { passive: true });
+      window.addEventListener('touchmove', e => {
+        if (!ptrActive) return;
+        const dy = e.touches[0].clientY - ptrStartY;
+        if (dy > 14 && window.scrollY <= 2) {
+          ptrPull = Math.min(dy * 0.55, 78);
+          if (ptrEl) {
+            ptrEl.style.opacity = String(Math.min(ptrPull / 45, 1));
+            ptrEl.style.transform = `translate(-50%, ${ptrPull - 48}px)`;
+          }
+          if (ptrTxt) ptrTxt.textContent = ptrPull > 50 ? 'Release to refresh' : 'Pull to refresh';
+          if (ptrIcon) ptrIcon.style.transform = `rotate(${ptrPull * 4}deg)`;
+        } else if (dy < 0) {
+          ptrActive = false;
+        }
+      }, { passive: true });
+      window.addEventListener('touchend', () => {
+        if (!ptrActive) return;
+        ptrActive = false;
+        const shouldTrigger = ptrPull > 50;
+        if (ptrEl) {
+          ptrEl.style.opacity = '0';
+          ptrEl.style.transform = 'translate(-50%, -64px)';
+        }
+        ptrPull = 0;
+        if (shouldTrigger) refreshAndShuffle();
+      }, { passive: true });
       renderTrendingTags();
       renderGeneratorCanvas();
       loadRemoteWallpapers();
@@ -1194,14 +1259,123 @@
         }
       });
 
-      // Hero swipe & tap -> opens Dedicated Category Page
+      // Butter-Smooth Infinite-Loop Hero Carousel with 6.5s Auto-Slide
+      const viewport = document.getElementById('heroViewport');
       const track = document.getElementById('heroTrack');
-      track.addEventListener('scroll', () => {
-        const idx = Math.round(track.scrollLeft / track.clientWidth);
-        if (idx !== state.slideIdx && idx >= 0 && idx < 4) updateHeroDots(idx);
+      const origSlides = Array.from(track.children);
+      const totalSlides = origSlides.length;
+
+      // Clone last slide at start & first slide at end for seamless infinite loop
+      const firstClone = origSlides[0].cloneNode(true);
+      const lastClone = origSlides[totalSlides - 1].cloneNode(true);
+      track.insertBefore(lastClone, origSlides[0]);
+      track.appendChild(firstClone);
+      lucide.createIcons();
+
+      let heroPos = 1; // 1..totalSlides are real slides
+      let heroWidth = viewport.clientWidth || 340;
+      let isAnimatingHero = false;
+      let dragStartX = 0, dragStartY = 0, dragDeltaX = 0, dragStartTime = 0;
+      let isDraggingHero = false, isHorizLock = null, didDragHero = false;
+      let autoSlideTimer = null;
+
+      function setHeroTransform(px, animate) {
+        track.style.transition = animate ? 'transform 0.56s cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
+        track.style.transform = `translate3d(${px}px, 0, 0)`;
+      }
+
+      function syncHeroPosition(animate = true) {
+        heroWidth = viewport.clientWidth || heroWidth;
+        setHeroTransform(-heroPos * heroWidth, animate);
+        const realIdx = ((heroPos - 1) % totalSlides + totalSlides) % totalSlides;
+        updateHeroDots(realIdx);
+      }
+
+      function goToHeroPos(nextPos, animate = true) {
+        heroPos = nextPos;
+        isAnimatingHero = animate;
+        syncHeroPosition(animate);
+      }
+
+      track.addEventListener('transitionend', () => {
+        isAnimatingHero = false;
+        if (heroPos === totalSlides + 1) {
+          heroPos = 1;
+          syncHeroPosition(false);
+        } else if (heroPos === 0) {
+          heroPos = totalSlides;
+          syncHeroPosition(false);
+        }
+      });
+
+      function startAutoSlide() {
+        clearInterval(autoSlideTimer);
+        autoSlideTimer = setInterval(() => {
+          const paused = isDraggingHero || document.hidden || state.activeCatPage ||
+            !document.getElementById('searchPage').classList.contains('hidden') ||
+            !document.getElementById('viewerModal').classList.contains('hidden') ||
+            !document.getElementById('generatorModal').classList.contains('hidden');
+          if (paused) return;
+          if (heroPos >= totalSlides + 1) { heroPos = 1; syncHeroPosition(false); }
+          requestAnimationFrame(() => goToHeroPos(heroPos + 1, true));
+        }, 6500);
+      }
+
+      // Initialize at Slide 1 (Cars) without animation
+      syncHeroPosition(false);
+      startAutoSlide();
+      window.addEventListener('resize', () => syncHeroPosition(false));
+
+      // Touch swipe with silky 1:1 finger tracking + velocity snap
+      viewport.addEventListener('touchstart', e => {
+        if (e.touches.length !== 1) return;
+        clearInterval(autoSlideTimer);
+        if (heroPos === totalSlides + 1) { heroPos = 1; syncHeroPosition(false); }
+        else if (heroPos === 0) { heroPos = totalSlides; syncHeroPosition(false); }
+        heroWidth = viewport.clientWidth || heroWidth;
+        dragStartX = e.touches[0].clientX;
+        dragStartY = e.touches[0].clientY;
+        dragDeltaX = 0;
+        dragStartTime = Date.now();
+        isDraggingHero = true;
+        isHorizLock = null;
+        didDragHero = false;
+        track.style.transition = 'none';
+      }, { passive: true });
+
+      viewport.addEventListener('touchmove', e => {
+        if (!isDraggingHero) return;
+        const dx = e.touches[0].clientX - dragStartX;
+        const dy = e.touches[0].clientY - dragStartY;
+        if (isHorizLock === null && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) {
+          isHorizLock = Math.abs(dx) >= Math.abs(dy);
+        }
+        if (!isHorizLock) return;
+        dragDeltaX = dx;
+        if (Math.abs(dx) > 8) didDragHero = true;
+        setHeroTransform(-heroPos * heroWidth + dx, false);
+      }, { passive: true });
+
+      viewport.addEventListener('touchend', () => {
+        if (!isDraggingHero) return;
+        isDraggingHero = false;
+        if (isHorizLock) {
+          const dt = Date.now() - dragStartTime;
+          const threshold = heroWidth * 0.18;
+          const quickFlick = Math.abs(dragDeltaX) > 28 && dt < 280;
+          if (dragDeltaX < -threshold || (quickFlick && dragDeltaX < 0)) {
+            goToHeroPos(heroPos + 1, true);
+          } else if (dragDeltaX > threshold || (quickFlick && dragDeltaX > 0)) {
+            goToHeroPos(heroPos - 1, true);
+          } else {
+            goToHeroPos(heroPos, true);
+          }
+        }
+        startAutoSlide();
       }, { passive: true });
 
       track.addEventListener('click', e => {
+        if (didDragHero) { didDragHero = false; return; }
         const slide = e.target.closest('[data-hero-cat]');
         if (!slide) return;
         openCategoryPage(slide.dataset.heroCat);
@@ -1211,8 +1385,8 @@
         const d = e.target.closest('[data-slide]');
         if (!d) return;
         const idx = Number(d.dataset.slide);
-        track.scrollTo({ left: idx * track.clientWidth, behavior: 'smooth' });
-        updateHeroDots(idx);
+        goToHeroPos(idx + 1, true);
+        startAutoSlide();
       });
 
       // Category Page controls
