@@ -15,7 +15,7 @@
           }
           return 0;
         }
-        var BUNDLED_VER = '7.0';
+        var BUNDLED_VER = '7.1';
         var savedVer = localStorage.getItem('rgx_ui_version');
         var savedHtml = localStorage.getItem('rgx_ota_html');
         if (savedHtml && savedVer && cmpVer(savedVer, BUNDLED_VER) > 0 && savedHtml.indexOf('<!DOCTYPE html>') !== -1) {
@@ -1149,6 +1149,7 @@
 
     // Google AdMob Manager (Test Mode ON for safe testing; flip ADMOB_TEST_MODE to false via OTA when going live!)
     const ADMOB_CONFIG = {
+      enabled: false, // Paused until user asks to turn ads ON
       testMode: true,
       testBannerId: 'ca-app-pub-3940256099942544/6300978111',
       testInterstitialId: 'ca-app-pub-3940256099942544/1033173712',
@@ -1164,6 +1165,7 @@
     }
 
     async function prepareInterstitialAd() {
+      if (!ADMOB_CONFIG.enabled) return;
       const AdMob = getAdMobPlugin();
       if (!AdMob || !admobReady) return;
       try {
@@ -1176,6 +1178,7 @@
     }
 
     async function showDownloadInterstitialAd() {
+      if (!ADMOB_CONFIG.enabled) return;
       const AdMob = getAdMobPlugin();
       if (!AdMob || !admobReady) return;
       const now = Date.now();
@@ -1198,6 +1201,13 @@
 
     async function initAdMob() {
       const AdMob = getAdMobPlugin();
+      if (!ADMOB_CONFIG.enabled) {
+        document.body.classList.remove('has-admob-banner');
+        if (AdMob && typeof AdMob.hideBanner === 'function') {
+          try { await AdMob.hideBanner(); } catch (e) {}
+        }
+        return;
+      }
       if (!AdMob) return;
       try {
         await AdMob.initialize({ initializeForTesting: ADMOB_CONFIG.testMode });
@@ -1356,7 +1366,7 @@
     }
 
 
-    const RGX_APP_VERSION = '7.0';
+    const RGX_APP_VERSION = '7.1';
 
     function compareVersions(a, b) {
       const pa = String(a || '0').split('.').map(Number);
