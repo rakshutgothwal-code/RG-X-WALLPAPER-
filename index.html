@@ -31,7 +31,7 @@
 
     /* Makhan Frosted Glass Tokens */
     .glass-surface {
-      background: rgba(18, 20, 28, 0.56);
+      background: rgba(18, 20, 28, 0.58);
       backdrop-filter: blur(22px) saturate(180%);
       -webkit-backdrop-filter: blur(22px) saturate(180%);
       border: 1px solid rgba(255, 255, 255, 0.14);
@@ -41,8 +41,15 @@
       background: rgba(255, 255, 255, 0.08);
       backdrop-filter: blur(16px) saturate(160%);
       -webkit-backdrop-filter: blur(16px) saturate(160%);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.15);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+    .glass-search-bar {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.09), rgba(139, 92, 246, 0.08));
+      backdrop-filter: blur(20px) saturate(175%);
+      -webkit-backdrop-filter: blur(20px) saturate(175%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 8px 24px rgba(0, 0, 0, 0.35);
     }
     .glass-pill-active {
       background: linear-gradient(135deg, rgba(139, 92, 246, 0.45), rgba(6, 182, 212, 0.35));
@@ -65,7 +72,6 @@
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
     }
 
-    /* Smooth Carousel & Animations */
     .hero-track {
       scroll-snap-type: x mandatory;
       -webkit-overflow-scrolling: touch;
@@ -79,17 +85,17 @@
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
     @keyframes slideInRight {
-      from { opacity: 0; transform: translateX(24px); }
+      from { opacity: 0; transform: translateX(22px); }
       to { opacity: 1; transform: translateX(0); }
     }
     .card-anim { animation: fadeUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
-    .page-enter { animation: slideInRight 0.26s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .page-enter { animation: slideInRight 0.24s cubic-bezier(0.22, 1, 0.36, 1) both; }
     input[type="range"] { accent-color: #a78bfa; }
   </style>
 </head>
 <body class="relative min-h-screen bg-black text-zinc-100 antialiased pb-28 overflow-x-hidden selection:bg-violet-500/30">
 
-  <!-- Soft Violet-Cyan Ambient Glow (Home + Category Pages) -->
+  <!-- Soft Violet-Cyan Ambient Glow -->
   <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
     <div class="absolute -left-24 -top-20 h-80 w-80 rounded-full bg-violet-600/25 blur-[120px]"></div>
     <div class="absolute -right-20 top-12 h-80 w-80 rounded-full bg-cyan-500/20 blur-[125px]"></div>
@@ -98,33 +104,24 @@
 
   <!-- Home Top Glass Header -->
   <header style="padding-top: max(env(safe-area-inset-top, 0px), 36px);" class="sticky top-0 z-30 bg-black/55 backdrop-blur-2xl border-b border-white/[0.07]">
-    <div class="mx-auto flex max-w-2xl items-center justify-between px-4 py-3">
-      <div class="flex items-center gap-2.5">
-        <img src="icon-512.png" alt="RG X" class="h-10 w-10 rounded-2xl object-cover ring-1 ring-violet-400/50 shadow-lg shadow-violet-600/20" />
-        <h1 class="text-lg font-extrabold tracking-wide text-white">RG X</h1>
+    <div class="mx-auto flex max-w-2xl items-center justify-between gap-2.5 px-4 py-3">
+      <div class="flex items-center gap-2 shrink-0">
+        <img src="icon-512.png" alt="RG X" class="h-9 w-9 rounded-2xl object-cover ring-1 ring-violet-400/50 shadow-lg shadow-violet-600/20" />
+        <h1 class="text-base font-extrabold tracking-wide text-white">RG X</h1>
       </div>
-      <div class="flex items-center gap-2">
-        <button id="toggleSearchBtn" type="button" class="flex h-10 w-10 items-center justify-center rounded-full glass-btn text-zinc-200 active:scale-95 transition" aria-label="Search">
-          <i data-lucide="search" class="h-4 w-4"></i>
-        </button>
-        <button id="openGeneratorBtn" type="button" class="flex h-10 w-10 items-center justify-center rounded-full glass-pill-active active:scale-95 transition" aria-label="Create Wallpaper">
-          <i data-lucide="wand-2" class="h-4 w-4"></i>
-        </button>
-      </div>
+
+      <!-- Stylish Clickable Glass Search Bar (Opens Dedicated Search Page) -->
+      <button id="openSearchBarBtn" type="button" class="flex flex-1 items-center gap-2.5 rounded-full glass-search-bar px-3.5 py-2 text-left active:scale-[0.98] transition min-w-0">
+        <i data-lucide="search" class="h-4 w-4 shrink-0 text-violet-300"></i>
+        <span class="truncate text-xs font-medium text-zinc-400">Search anime, cars, space...</span>
+      </button>
+
+      <button id="openGeneratorBtn" type="button" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full glass-pill-active active:scale-95 transition" aria-label="Create Wallpaper">
+        <i data-lucide="wand-2" class="h-4 w-4"></i>
+      </button>
     </div>
 
-    <!-- Expandable Glass Search -->
-    <div id="searchBarWrap" class="hidden mx-auto max-w-2xl px-4 pb-3">
-      <div class="relative">
-        <i data-lucide="search" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400"></i>
-        <input id="searchInput" type="text" placeholder="Search cars, anime, space, jungle..." class="w-full rounded-full glass-btn py-2.5 pl-10 pr-9 text-xs text-white placeholder-zinc-400 outline-none focus:border-violet-400/70" />
-        <button id="clearSearchBtn" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white" aria-label="Clear search">
-          <i data-lucide="x" class="h-4 w-4"></i>
-        </button>
-      </div>
-    </div>
-
-    <!-- Glowing Frosted Glass Category Pills -->
+    <!-- Glowing Frosted Glass Category Pills (Tapping Any Category Opens Its Own Page) -->
     <div id="categoryBar" class="mx-auto flex max-w-2xl items-center gap-2 overflow-x-auto no-scrollbar px-4 pb-3 pt-0.5">
       <!-- Populated by JS -->
     </div>
@@ -226,10 +223,10 @@
       <span id="resultsCount" class="text-[11px] text-zinc-400">0 wallpapers</span>
     </div>
 
-    <!-- Uniform 2-Column Glass Portrait Grid -->
+    <!-- Uniform 2-Column 2:3 Glass Grid -->
     <div id="galleryGrid" class="grid grid-cols-2 gap-3.5 sm:grid-cols-3"></div>
 
-    <!-- Clean Empty State -->
+    <!-- Empty State -->
     <div id="emptyState" class="hidden flex-col items-center justify-center rounded-3xl glass-surface py-14 px-5 text-center">
       <div class="mb-3 flex h-12 w-12 items-center justify-center rounded-full glass-btn text-violet-300">
         <i data-lucide="sparkles" class="h-6 w-6"></i>
@@ -240,15 +237,13 @@
     </div>
   </main>
 
-  <!-- Dedicated Full-Screen Category Page (Uniform Makhan Glass UI) -->
+  <!-- Dedicated Full-Screen Category Page (Uniform 2:3 Makhan Glass UI) -->
   <div id="categoryPage" class="fixed inset-0 z-40 hidden flex-col bg-black/95 overflow-y-auto pb-28 page-enter">
-    <!-- Ambient Glow Inside Category Page -->
     <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
       <div class="absolute -left-20 -top-20 h-72 w-72 rounded-full bg-violet-600/25 blur-[110px]"></div>
       <div class="absolute -right-16 top-10 h-72 w-72 rounded-full bg-cyan-500/20 blur-[115px]"></div>
     </div>
 
-    <!-- Compact Frosted Glass Category Header (No Giant Oversized Banner) -->
     <div style="padding-top: max(env(safe-area-inset-top, 0px), 36px);" class="sticky top-0 z-10 bg-black/55 backdrop-blur-2xl border-b border-white/[0.07]">
       <div class="mx-auto flex max-w-2xl items-center justify-between gap-3 px-4 py-3">
         <div class="flex items-center gap-3 min-w-0">
@@ -260,17 +255,11 @@
             <p id="catPageCount" class="text-[11px] text-zinc-400">0 Wallpapers</p>
           </div>
         </div>
-        <button id="catToggleSearchBtn" type="button" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full glass-btn text-zinc-200 active:scale-95 transition" aria-label="Search category">
+        <button id="catOpenSearchBtn" type="button" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full glass-btn text-zinc-200 active:scale-95 transition" aria-label="Search">
           <i data-lucide="search" class="h-4 w-4"></i>
         </button>
       </div>
 
-      <!-- Category Search Input -->
-      <div id="catSearchWrap" class="hidden mx-auto max-w-2xl px-4 pb-3">
-        <input id="catSearchInput" type="text" placeholder="Search in this collection..." class="w-full rounded-full glass-btn px-4 py-2 text-xs text-white placeholder-zinc-400 outline-none focus:border-violet-400/70" />
-      </div>
-
-      <!-- Category Glass Filter Pills -->
       <div id="catSubPills" class="mx-auto flex max-w-2xl items-center gap-2 overflow-x-auto no-scrollbar px-4 pb-3">
         <button type="button" data-catsort="all" class="cat-sub-pill shrink-0 rounded-full px-4 py-1.5 text-xs font-semibold transition glass-pill-active">All</button>
         <button type="button" data-catsort="az" class="cat-sub-pill shrink-0 rounded-full px-4 py-1.5 text-xs font-semibold transition glass-btn text-zinc-300">A – Z</button>
@@ -278,7 +267,6 @@
       </div>
     </div>
 
-    <!-- Uniform 2-Column Portrait Grid -->
     <div class="mx-auto w-full max-w-2xl px-4 pt-4">
       <div id="catPageGrid" class="grid grid-cols-2 gap-3.5 sm:grid-cols-3"></div>
 
@@ -292,19 +280,88 @@
     </div>
   </div>
 
-  <!-- Floating Frosted Glass Pill Bottom Navigation Dock -->
-  <div style="bottom: max(env(safe-area-inset-bottom, 0px), 16px);" class="fixed inset-x-0 z-50 flex justify-center px-5 pointer-events-none">
-    <nav class="pointer-events-auto flex w-full max-w-xs items-center justify-around rounded-full glass-dock px-3 py-2.5">
-      <button type="button" data-nav="home" class="nav-btn flex h-10 w-12 items-center justify-center rounded-full text-white transition active:scale-90" aria-label="Home">
+  <!-- Dedicated Full-Screen Search Page (Live Suggestions + Search History + Delete) -->
+  <div id="searchPage" class="fixed inset-0 z-50 hidden flex-col bg-black/95 overflow-y-auto pb-28 page-enter">
+    <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+      <div class="absolute -left-20 -top-20 h-72 w-72 rounded-full bg-violet-600/25 blur-[110px]"></div>
+      <div class="absolute -right-16 top-16 h-72 w-72 rounded-full bg-cyan-500/20 blur-[115px]"></div>
+    </div>
+
+    <!-- Search Page Top Bar -->
+    <div style="padding-top: max(env(safe-area-inset-top, 0px), 36px);" class="sticky top-0 z-10 bg-black/65 backdrop-blur-2xl border-b border-white/[0.08]">
+      <div class="mx-auto flex max-w-2xl items-center gap-2.5 px-4 py-3">
+        <button id="closeSearchPageBtn" type="button" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full glass-btn text-white active:scale-95 transition" aria-label="Back">
+          <i data-lucide="chevron-left" class="h-5 w-5"></i>
+        </button>
+
+        <div class="relative flex-1">
+          <i data-lucide="search" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-violet-300"></i>
+          <input
+            id="searchPageInput"
+            type="text"
+            autocomplete="off"
+            placeholder="Search wallpapers, anime, cars..."
+            class="w-full rounded-full glass-search-bar py-2.5 pl-10 pr-10 text-sm text-white placeholder-zinc-400 outline-none focus:border-violet-400/80"
+          />
+          <button id="clearSearchPageBtn" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 flex h-6 w-6 items-center justify-center rounded-full bg-white/10 text-zinc-300 hover:text-white" aria-label="Clear">
+            <i data-lucide="x" class="h-3.5 w-3.5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mx-auto w-full max-w-2xl px-4 pt-4 space-y-5">
+      <!-- Live Autocomplete Suggestions (Appears Instantly When Typing) -->
+      <div id="searchSuggestionsWrap" class="hidden space-y-2">
+        <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Suggestions</p>
+        <div id="searchSuggestionsList" class="flex flex-col gap-1.5"></div>
+      </div>
+
+      <!-- Recent Search History (With Individual Delete & Clear All) -->
+      <div id="searchHistoryWrap" class="hidden space-y-2.5">
+        <div class="flex items-center justify-between">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
+            <i data-lucide="history" class="h-3.5 w-3.5 text-violet-300"></i> Recent Searches
+          </p>
+          <button id="clearAllHistoryBtn" type="button" class="text-[11px] font-semibold text-rose-400 hover:text-rose-300 transition">Clear All</button>
+        </div>
+        <div id="searchHistoryList" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- Trending Quick Picks (When Input Empty) -->
+      <div id="searchTrendingWrap" class="space-y-2.5">
+        <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
+          <i data-lucide="flame" class="h-3.5 w-3.5 text-cyan-300"></i> Trending Searches
+        </p>
+        <div id="searchTrendingList" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- Live Matching Wallpaper Results -->
+      <div id="searchResultsWrap" class="hidden space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-white">Results</h3>
+          <span id="searchResultsCount" class="text-[11px] text-zinc-400">0 found</span>
+        </div>
+        <div id="searchResultsGrid" class="grid grid-cols-2 gap-3.5 sm:grid-cols-3"></div>
+        <div id="searchNoResults" class="hidden flex-col items-center justify-center rounded-3xl glass-surface py-12 px-5 text-center">
+          <i data-lucide="search-x" class="h-8 w-8 text-zinc-500 mb-2"></i>
+          <p class="text-sm font-semibold text-white">No matching wallpapers</p>
+          <p class="text-xs text-zinc-400 mt-1">Try searching Anime, Cars, Space, or Jungle.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Frosted Glass Pill Bottom Dock (Clean 3-Tab: Home, Studio, Saved — Categories Button Removed) -->
+  <div id="bottomDockWrap" style="bottom: max(env(safe-area-inset-bottom, 0px), 16px);" class="fixed inset-x-0 z-40 flex justify-center px-5 pointer-events-none">
+    <nav class="pointer-events-auto flex w-full max-w-[260px] items-center justify-around rounded-full glass-dock px-3 py-2.5">
+      <button type="button" data-nav="home" class="nav-btn flex h-10 w-14 items-center justify-center rounded-full text-white transition active:scale-90" aria-label="Home">
         <i data-lucide="home" class="h-5 w-5"></i>
       </button>
-      <button type="button" data-nav="categories" class="nav-btn flex h-10 w-12 items-center justify-center rounded-full text-zinc-400 hover:text-white transition active:scale-90" aria-label="Categories">
-        <i data-lucide="layout-grid" class="h-5 w-5"></i>
-      </button>
-      <button type="button" data-nav="studio" class="nav-btn flex h-10 w-12 items-center justify-center rounded-full text-zinc-400 hover:text-white transition active:scale-90" aria-label="Studio">
+      <button type="button" data-nav="studio" class="nav-btn flex h-10 w-14 items-center justify-center rounded-full text-zinc-400 hover:text-white transition active:scale-90" aria-label="Studio">
         <i data-lucide="sparkles" class="h-5 w-5"></i>
       </button>
-      <button type="button" data-nav="saved" class="nav-btn flex h-10 w-12 items-center justify-center rounded-full text-zinc-400 hover:text-white transition active:scale-90" aria-label="Saved">
+      <button type="button" data-nav="saved" class="nav-btn flex h-10 w-14 items-center justify-center rounded-full text-zinc-400 hover:text-white transition active:scale-90" aria-label="Saved">
         <i data-lucide="heart" class="h-5 w-5"></i>
       </button>
     </nav>
@@ -317,7 +374,6 @@
         <i data-lucide="x" class="h-4 w-4"></i>
       </button>
 
-      <!-- Preview Stage -->
       <div class="flex flex-col items-center justify-center bg-black/50 p-4">
         <div class="mb-3 flex items-center gap-1 rounded-full glass-btn p-1 text-xs">
           <button type="button" data-mockup="raw" class="mockup-btn rounded-full px-3.5 py-1 font-medium glass-pill-active transition">Original</button>
@@ -333,14 +389,13 @@
           <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-between py-4 px-3 bg-gradient-to-b from-black/35 via-transparent to-black/40">
             <div class="text-center mt-1">
               <p id="mockupDate" class="text-[9px] font-medium text-white/90">Thursday, Dec 17</p>
-              <p id="mockupTime" class="text-3xl font-bold text-white">08:25</p>
+              <p id="mockupTime" class="text-3xl font-bold text-white">08:40</p>
             </div>
             <div class="h-1 w-12 rounded-full bg-white/70"></div>
           </div>
         </div>
       </div>
 
-      <!-- Studio Adjust & Download -->
       <div class="overflow-y-auto p-4 space-y-4">
         <div class="flex items-center justify-between gap-2">
           <div class="min-w-0">
@@ -410,27 +465,28 @@
 
   <script>
     const CATEGORIES = ['All', 'Cars', 'Anime', 'Space', 'Jungle', 'Cyberpunk', 'Abstract', 'Saved'];
+    const TRENDING_TAGS = ['Anime', 'Cars', 'Space', 'Jungle', 'Dark', 'Samurai', 'Neon', 'AMOLED', 'Cyberpunk', 'Supercar', 'Galaxy', 'Forest'];
 
     const state = {
       wallpapers: [],
       favorites: [],
-      category: 'All',
-      search: '',
+      searchHistory: [],
+      homeMode: 'All', // 'All' or 'Saved'
       activeId: null,
       activeCatPage: null,
       catSort: 'all',
-      catSearch: '',
+      searchQuery: '',
       mockup: 'raw',
       filters: { brightness: 100, contrast: 100, saturate: 100, blur: 0 },
       slideIdx: 0,
       activeNav: 'home'
     };
 
-    function loadFavorites() {
-      try { return JSON.parse(localStorage.getItem('rgx_favorites') || '[]'); } catch (e) { return []; }
+    function loadStorage(key, fallback) {
+      try { return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback)); } catch (e) { return fallback; }
     }
-    function saveFavorites(f) {
-      try { localStorage.setItem('rgx_favorites', JSON.stringify(f)); } catch (e) {}
+    function saveStorage(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
     }
 
     function showToast(msg) {
@@ -491,7 +547,7 @@
     function renderCategories() {
       const bar = document.getElementById('categoryBar');
       bar.innerHTML = CATEGORIES.map(cat => {
-        const active = state.category === cat;
+        const active = !state.activeCatPage && state.homeMode === cat;
         const label = cat === 'Saved' && state.favorites.length ? `${cat} (${state.favorites.length})` : cat;
         return `
           <button type="button" data-cat="${cat}" class="cat-btn shrink-0 rounded-full px-4 py-1.5 text-xs font-semibold transition active:scale-95 ${
@@ -501,21 +557,14 @@
       }).join('');
     }
 
-    function getFiltered() {
-      const q = state.search.trim().toLowerCase();
-      return state.wallpapers.filter(w => {
-        if (state.category === 'Saved' && !state.favorites.includes(w.id)) return false;
-        if (state.category !== 'All' && state.category !== 'Saved' && (w.category || '').toLowerCase() !== state.category.toLowerCase()) return false;
-        if (q && !(w.title + ' ' + w.category + ' ' + (w.tags || []).join(' ')).toLowerCase().includes(q)) return false;
-        return true;
-      });
-    }
-
     function renderGallery() {
       const grid = document.getElementById('galleryGrid');
       const empty = document.getElementById('emptyState');
-      const items = getFiltered();
-      document.getElementById('sectionTitle').textContent = state.category === 'All' ? 'All Wallpapers' : `${state.category} Wallpapers`;
+      const items = state.homeMode === 'Saved'
+        ? state.wallpapers.filter(w => state.favorites.includes(w.id))
+        : state.wallpapers;
+
+      document.getElementById('sectionTitle').textContent = state.homeMode === 'Saved' ? 'Saved Wallpapers' : 'All Wallpapers';
       document.getElementById('resultsCount').textContent = `${items.length} wallpaper${items.length === 1 ? '' : 's'}`;
 
       if (!items.length) {
@@ -532,6 +581,7 @@
       lucide.createIcons();
     }
 
+    // Dedicated Category Page
     function renderCategoryPage(cat) {
       document.getElementById('catPageTitle').textContent = cat.toUpperCase();
       let items = state.wallpapers.filter(w => (w.category || '').toLowerCase() === cat.toLowerCase());
@@ -540,11 +590,6 @@
         items = items.filter(w => state.favorites.includes(w.id));
       } else if (state.catSort === 'az') {
         items = [...items].sort((a, b) => a.title.localeCompare(b.title));
-      }
-
-      const q = state.catSearch.trim().toLowerCase();
-      if (q) {
-        items = items.filter(w => w.title.toLowerCase().includes(q));
       }
 
       document.getElementById('catPageCount').textContent = `${items.length} Wallpaper${items.length === 1 ? '' : 's'}`;
@@ -564,13 +609,10 @@
     }
 
     function openCategoryPage(cat) {
+      closeSearchPage();
       state.activeCatPage = cat;
       state.catSort = 'all';
-      state.catSearch = '';
-      document.getElementById('catSearchInput').value = '';
-      document.getElementById('catSearchWrap').classList.add('hidden');
       updateCatSubPills();
-      updateDockHighlight('categories');
       renderCategoryPage(cat);
       const page = document.getElementById('categoryPage');
       page.classList.remove('hidden');
@@ -585,6 +627,7 @@
       page.classList.add('hidden');
       page.classList.remove('flex');
       document.body.classList.remove('overflow-hidden');
+      renderCategories();
     }
 
     function updateCatSubPills() {
@@ -596,11 +639,162 @@
       });
     }
 
+    // Dedicated Search Page + History + Live Suggestions
+    function addSearchHistory(term) {
+      const clean = term.trim();
+      if (!clean) return;
+      state.searchHistory = [clean, ...state.searchHistory.filter(h => h.toLowerCase() !== clean.toLowerCase())].slice(0, 12);
+      saveStorage('rgx_search_history', state.searchHistory);
+      renderSearchHistory();
+    }
+
+    function deleteSearchHistoryItem(term) {
+      state.searchHistory = state.searchHistory.filter(h => h !== term);
+      saveStorage('rgx_search_history', state.searchHistory);
+      renderSearchHistory();
+    }
+
+    function clearAllSearchHistory() {
+      state.searchHistory = [];
+      saveStorage('rgx_search_history', []);
+      renderSearchHistory();
+      showToast('Search history cleared');
+    }
+
+    function renderSearchHistory() {
+      const wrap = document.getElementById('searchHistoryWrap');
+      const list = document.getElementById('searchHistoryList');
+      if (!state.searchHistory.length || state.searchQuery.trim()) {
+        wrap.classList.add('hidden');
+        return;
+      }
+      wrap.classList.remove('hidden');
+      list.innerHTML = state.searchHistory.map(term => `
+        <div class="inline-flex items-center gap-1.5 rounded-full glass-btn pl-3.5 pr-1.5 py-1.5 text-xs text-zinc-200">
+          <button type="button" data-hist-run="${term.replace(/"/g, '&quot;')}" class="font-medium hover:text-white">${term}</button>
+          <button type="button" data-hist-del="${term.replace(/"/g, '&quot;')}" class="flex h-5 w-5 items-center justify-center rounded-full bg-white/10 text-zinc-400 hover:text-rose-400 transition" aria-label="Delete">
+            <i data-lucide="x" class="h-3 w-3"></i>
+          </button>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function renderTrendingTags() {
+      const list = document.getElementById('searchTrendingList');
+      list.innerHTML = TRENDING_TAGS.map(tag => `
+        <button type="button" data-trend-tag="${tag}" class="rounded-full glass-btn px-3.5 py-1.5 text-xs font-medium text-zinc-200 hover:text-white active:scale-95 transition">
+          ${tag}
+        </button>
+      `).join('');
+    }
+
+    function buildSuggestions(q) {
+      const lower = q.toLowerCase();
+      const pool = new Set();
+
+      // 1. Matching categories
+      CATEGORIES.filter(c => c !== 'All' && c !== 'Saved').forEach(c => {
+        if (c.toLowerCase().includes(lower)) pool.add(c);
+      });
+      // 2. Matching wallpaper titles
+      state.wallpapers.forEach(w => {
+        if (w.title.toLowerCase().includes(lower)) pool.add(w.title);
+      });
+      // 3. Matching trending keywords
+      TRENDING_TAGS.forEach(t => {
+        if (t.toLowerCase().includes(lower)) pool.add(t);
+      });
+
+      return Array.from(pool).slice(0, 6);
+    }
+
+    function renderSearchState() {
+      const q = state.searchQuery.trim();
+      const clearBtn = document.getElementById('clearSearchPageBtn');
+      const suggWrap = document.getElementById('searchSuggestionsWrap');
+      const suggList = document.getElementById('searchSuggestionsList');
+      const trendWrap = document.getElementById('searchTrendingWrap');
+      const resWrap = document.getElementById('searchResultsWrap');
+      const resGrid = document.getElementById('searchResultsGrid');
+      const noRes = document.getElementById('searchNoResults');
+
+      clearBtn.classList.toggle('hidden', !q);
+
+      if (!q) {
+        suggWrap.classList.add('hidden');
+        resWrap.classList.add('hidden');
+        trendWrap.classList.remove('hidden');
+        renderSearchHistory();
+        return;
+      }
+
+      // Hide history & trending while typing
+      document.getElementById('searchHistoryWrap').classList.add('hidden');
+      trendWrap.classList.add('hidden');
+
+      // Show instant smart suggestions
+      const suggestions = buildSuggestions(q);
+      if (suggestions.length) {
+        suggWrap.classList.remove('hidden');
+        suggList.innerHTML = suggestions.map(s => `
+          <button type="button" data-sugg-pick="${s.replace(/"/g, '&quot;')}" class="flex items-center justify-between rounded-2xl glass-btn px-3.5 py-2.5 text-left text-xs font-medium text-zinc-100 hover:bg-white/15 active:scale-[0.99] transition">
+            <span class="flex items-center gap-2.5 truncate">
+              <i data-lucide="sparkles" class="h-3.5 w-3.5 shrink-0 text-violet-300"></i>
+              <span class="truncate">${s}</span>
+            </span>
+            <i data-lucide="arrow-up-left" class="h-3.5 w-3.5 shrink-0 text-zinc-400"></i>
+          </button>
+        `).join('');
+      } else {
+        suggWrap.classList.add('hidden');
+      }
+
+      // Live matching wallpapers
+      const lower = q.toLowerCase();
+      const matches = state.wallpapers.filter(w =>
+        (w.title + ' ' + w.category + ' ' + (w.tags || []).join(' ')).toLowerCase().includes(lower)
+      );
+      resWrap.classList.remove('hidden');
+      document.getElementById('searchResultsCount').textContent = `${matches.length} found`;
+
+      if (!matches.length) {
+        resGrid.innerHTML = '';
+        noRes.classList.remove('hidden');
+        noRes.classList.add('flex');
+      } else {
+        noRes.classList.add('hidden');
+        noRes.classList.remove('flex');
+        resGrid.innerHTML = matches.map(cardMarkup).join('');
+      }
+      lucide.createIcons();
+    }
+
+    function openSearchPage(prefill = '') {
+      const page = document.getElementById('searchPage');
+      const input = document.getElementById('searchPageInput');
+      state.searchQuery = prefill;
+      input.value = prefill;
+      page.classList.remove('hidden');
+      page.classList.add('flex');
+      page.scrollTop = 0;
+      document.body.classList.add('overflow-hidden');
+      renderSearchState();
+      setTimeout(() => input.focus(), 60);
+    }
+
+    function closeSearchPage() {
+      const page = document.getElementById('searchPage');
+      page.classList.add('hidden');
+      page.classList.remove('flex');
+      if (!state.activeCatPage) document.body.classList.remove('overflow-hidden');
+    }
+
     function updateDockHighlight(nav) {
       state.activeNav = nav;
       document.querySelectorAll('.nav-btn').forEach(b => {
         const act = b.dataset.nav === nav;
-        b.className = `nav-btn flex h-10 w-12 items-center justify-center rounded-full transition active:scale-90 ${
+        b.className = `nav-btn flex h-10 w-14 items-center justify-center rounded-full transition active:scale-90 ${
           act ? 'text-violet-300 bg-white/10 shadow-inner' : 'text-zinc-400 hover:text-white'
         }`;
       });
@@ -610,11 +804,12 @@
       const i = state.favorites.indexOf(id);
       if (i === -1) { state.favorites.push(id); showToast('Saved!'); }
       else { state.favorites.splice(i, 1); showToast('Removed'); }
-      saveFavorites(state.favorites);
+      saveStorage('rgx_favorites', state.favorites);
       renderCategories();
       renderGallery();
       if (state.activeId === id) updateModalFavBtn();
       if (state.activeCatPage) renderCategoryPage(state.activeCatPage);
+      if (!document.getElementById('searchPage').classList.contains('hidden')) renderSearchState();
     }
 
     function updateModalFavBtn() {
@@ -799,6 +994,7 @@
         renderCategories();
         renderGallery();
         if (state.activeCatPage) renderCategoryPage(state.activeCatPage);
+        if (!document.getElementById('searchPage').classList.contains('hidden')) renderSearchState();
       }
     }
 
@@ -811,21 +1007,29 @@
     }
 
     function initApp() {
-      state.favorites = loadFavorites();
+      state.favorites = loadStorage('rgx_favorites', []);
+      state.searchHistory = loadStorage('rgx_search_history', []);
       updateDockHighlight('home');
       renderCategories();
       renderGallery();
+      renderTrendingTags();
       renderGeneratorCanvas();
       loadRemoteWallpapers();
       lucide.createIcons();
 
-      // Home Category Pills
+      // Category Pills: 'All' & 'Saved' stay on Home; every category pill opens its own dedicated page
       document.getElementById('categoryBar').addEventListener('click', e => {
         const b = e.target.closest('.cat-btn');
         if (!b) return;
-        state.category = b.dataset.cat;
-        renderCategories();
-        renderGallery();
+        const cat = b.dataset.cat;
+        if (cat === 'All' || cat === 'Saved') {
+          state.homeMode = cat;
+          updateDockHighlight(cat === 'Saved' ? 'saved' : 'home');
+          renderCategories();
+          renderGallery();
+        } else {
+          openCategoryPage(cat);
+        }
       });
 
       // Hero swipe & tap -> opens Dedicated Category Page
@@ -850,22 +1054,10 @@
       });
 
       // Category Page controls
-      document.getElementById('closeCategoryPageBtn').addEventListener('click', () => {
-        closeCategoryPage();
-        updateDockHighlight('home');
+      document.getElementById('closeCategoryPageBtn').addEventListener('click', closeCategoryPage);
+      document.getElementById('catOpenSearchBtn').addEventListener('click', () => {
+        openSearchPage(state.activeCatPage || '');
       });
-
-      document.getElementById('catToggleSearchBtn').addEventListener('click', () => {
-        const w = document.getElementById('catSearchWrap');
-        w.classList.toggle('hidden');
-        if (!w.classList.contains('hidden')) document.getElementById('catSearchInput').focus();
-      });
-
-      document.getElementById('catSearchInput').addEventListener('input', e => {
-        state.catSearch = e.target.value;
-        if (state.activeCatPage) renderCategoryPage(state.activeCatPage);
-      });
-
       document.getElementById('catSubPills').addEventListener('click', e => {
         const b = e.target.closest('.cat-sub-pill');
         if (!b) return;
@@ -873,7 +1065,6 @@
         updateCatSubPills();
         if (state.activeCatPage) renderCategoryPage(state.activeCatPage);
       });
-
       document.getElementById('catPageGrid').addEventListener('click', e => {
         const f = e.target.closest('[data-fav-id]');
         if (f) { e.stopPropagation(); toggleFavorite(f.dataset.favId); return; }
@@ -881,28 +1072,78 @@
         if (card) openPreview(card.dataset.openId);
       });
 
-      // Home Search
-      const searchWrap = document.getElementById('searchBarWrap');
-      const searchInput = document.getElementById('searchInput');
-      const clearBtn = document.getElementById('clearSearchBtn');
-      document.getElementById('toggleSearchBtn').addEventListener('click', () => {
-        searchWrap.classList.toggle('hidden');
-        if (!searchWrap.classList.contains('hidden')) searchInput.focus();
+      // Search Page controls
+      document.getElementById('openSearchBarBtn').addEventListener('click', () => openSearchPage(''));
+      document.getElementById('closeSearchPageBtn').addEventListener('click', closeSearchPage);
+
+      const spInput = document.getElementById('searchPageInput');
+      spInput.addEventListener('input', e => {
+        state.searchQuery = e.target.value;
+        renderSearchState();
       });
-      searchInput.addEventListener('input', e => {
-        state.search = e.target.value;
-        clearBtn.classList.toggle('hidden', !state.search);
-        renderGallery();
+      spInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter' && state.searchQuery.trim()) {
+          addSearchHistory(state.searchQuery);
+          spInput.blur();
+        }
       });
-      clearBtn.addEventListener('click', () => {
-        searchInput.value = ''; state.search = '';
-        clearBtn.classList.add('hidden');
-        renderGallery();
+
+      document.getElementById('clearSearchPageBtn').addEventListener('click', () => {
+        state.searchQuery = '';
+        spInput.value = '';
+        renderSearchState();
+        spInput.focus();
+      });
+
+      document.getElementById('clearAllHistoryBtn').addEventListener('click', clearAllSearchHistory);
+
+      document.getElementById('searchHistoryList').addEventListener('click', e => {
+        const del = e.target.closest('[data-hist-del]');
+        if (del) {
+          deleteSearchHistoryItem(del.dataset.histDel);
+          return;
+        }
+        const run = e.target.closest('[data-hist-run]');
+        if (run) {
+          state.searchQuery = run.dataset.histRun;
+          spInput.value = state.searchQuery;
+          renderSearchState();
+        }
+      });
+
+      document.getElementById('searchTrendingList').addEventListener('click', e => {
+        const btn = e.target.closest('[data-trend-tag]');
+        if (!btn) return;
+        state.searchQuery = btn.dataset.trendTag;
+        spInput.value = state.searchQuery;
+        addSearchHistory(state.searchQuery);
+        renderSearchState();
+      });
+
+      document.getElementById('searchSuggestionsList').addEventListener('click', e => {
+        const btn = e.target.closest('[data-sugg-pick]');
+        if (!btn) return;
+        state.searchQuery = btn.dataset.suggPick;
+        spInput.value = state.searchQuery;
+        addSearchHistory(state.searchQuery);
+        renderSearchState();
+      });
+
+      document.getElementById('searchResultsGrid').addEventListener('click', e => {
+        const f = e.target.closest('[data-fav-id]');
+        if (f) { e.stopPropagation(); toggleFavorite(f.dataset.favId); return; }
+        const card = e.target.closest('[data-open-id]');
+        if (card) {
+          if (state.searchQuery.trim()) addSearchHistory(state.searchQuery);
+          openPreview(card.dataset.openId);
+        }
       });
 
       document.getElementById('resetFiltersBtn').addEventListener('click', () => {
-        state.category = 'All'; state.search = ''; searchInput.value = '';
-        renderCategories(); renderGallery();
+        state.homeMode = 'All';
+        updateDockHighlight('home');
+        renderCategories();
+        renderGallery();
       });
 
       // Home Gallery delegation
@@ -913,24 +1154,28 @@
         if (card) openPreview(card.dataset.openId);
       });
 
-      // Floating Glass Dock
+      // Floating Glass Dock (Home, Studio, Saved)
       document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const nav = btn.dataset.nav;
           updateDockHighlight(nav);
           if (nav === 'home') {
+            closeSearchPage();
             closeCategoryPage();
-            state.category = 'All'; renderCategories(); renderGallery();
+            state.homeMode = 'All';
+            renderCategories();
+            renderGallery();
             window.scrollTo({ top: 0, behavior: 'smooth' });
-          } else if (nav === 'categories') {
-            openCategoryPage(['Cars', 'Anime', 'Space', 'Jungle'][state.slideIdx] || 'Anime');
           } else if (nav === 'studio') {
             document.getElementById('generatorModal').classList.remove('hidden');
             document.getElementById('generatorModal').classList.add('flex');
             renderGeneratorCanvas();
           } else if (nav === 'saved') {
+            closeSearchPage();
             closeCategoryPage();
-            state.category = 'Saved'; renderCategories(); renderGallery();
+            state.homeMode = 'Saved';
+            renderCategories();
+            renderGallery();
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }
         });
