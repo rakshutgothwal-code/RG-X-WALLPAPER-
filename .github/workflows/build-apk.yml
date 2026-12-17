@@ -28,7 +28,6 @@ jobs:
           mkdir -p ~/.android
           if [ -f rgx-debug.keystore ]; then
             cp rgx-debug.keystore ~/.android/debug.keystore
-            echo "Installed fixed rgx-debug.keystore"
           fi
 
       - name: Prepare web assets
@@ -40,11 +39,11 @@ jobs:
           cp sw.js www/ 2>/dev/null || true
           cp *.png *.jpg *.jpeg *.webp www/ 2>/dev/null || true
 
-      - name: Init Capacitor 6 & install Firebase Auth
+      - name: Init Capacitor 6 (Clean, No Firebase)
         run: |
           rm -rf node_modules package.json package-lock.json android
           npm init -y
-          npm install --no-audit --no-fund @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor-firebase/authentication@6 firebase@10
+          npm install --no-audit --no-fund @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
           npx cap add android
           npx cap sync android
 
@@ -56,40 +55,10 @@ jobs:
             echo "Custom RG X icon applied!"
           fi
 
-      - name: Configure Firebase Plugin, google-services.json & Version
+      - name: Set App Version 6.0.0
         run: |
-          GS_FILE=""
-          if [ -f google-services.json ]; then
-            GS_FILE="google-services.json"
-          else
-            GS_FILE=$(ls google-services*.json 2>/dev/null | head -n 1 || true)
-          fi
-
-          if [ -n "$GS_FILE" ] && [ -f "$GS_FILE" ]; then
-            cp "$GS_FILE" android/app/google-services.json
-            echo "Copied $GS_FILE -> android/app/google-services.json"
-          else
-            echo "ERROR: google-services.json not found in repo root!"
-            exit 1
-          fi
-
-          # REQUIRED: Apply Google Services Gradle plugin so FirebaseApp initializes on launch!
-          if ! grep -q "com.google.gms:google-services" android/build.gradle; then
-            sed -i "/dependencies {/a \        classpath 'com.google.gms:google-services:4.4.2'" android/build.gradle
-          fi
-          if ! grep -q "com.google.gms.google-services" android/app/build.gradle; then
-            printf "\napply plugin: 'com.google.gms.google-services'\n" >> android/app/build.gradle
-          fi
-
-          # Lock stable Android SDK versions
-          if [ -f android/variables.gradle ]; then
-            sed -i 's/minSdkVersion = [0-9]*/minSdkVersion = 23/' android/variables.gradle
-            sed -i 's/compileSdkVersion = [0-9]*/compileSdkVersion = 34/' android/variables.gradle
-            sed -i 's/targetSdkVersion = [0-9]*/targetSdkVersion = 34/' android/variables.gradle
-          fi
-
-          sed -i 's/versionName ".*"/versionName "5.2.0"/' android/app/build.gradle
-          sed -i 's/versionCode [0-9]*/versionCode 7/' android/app/build.gradle
+          sed -i 's/versionName ".*"/versionName "6.0.0"/' android/app/build.gradle
+          sed -i 's/versionCode [0-9]*/versionCode 8/' android/app/build.gradle
 
       - name: Build Debug APK
         run: |
@@ -97,17 +66,9 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
 
-      - name: Verify Firebase Resources & APK SHA-1
-        if: success()
-        run: |
-          echo "--- Checking Firebase generated strings ---"
-          grep -E "default_web_client_id|google_app_id|project_id" android/app/build/generated/res/processDebugGoogleServices/values/values.xml 2>/dev/null || echo "WARNING: google-services values.xml missing!"
-          echo "--- Checking APK SHA-1 ---"
-          keytool -printcert -jarfile android/app/build/outputs/apk/debug/app-debug.apk | grep -E "SHA1:|SHA256:"
-
       - name: Upload APK
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: RG-X-Wallpaper-v5.2-APK
+          name: RG-X-Wallpaper-v6.0-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
