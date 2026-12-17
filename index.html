@@ -15,7 +15,7 @@
           }
           return 0;
         }
-        var BUNDLED_VER = '7.7';
+        var BUNDLED_VER = '7.8';
         var savedVer = localStorage.getItem('rgx_ui_version');
         var savedHtml = localStorage.getItem('rgx_ota_html');
         if (savedHtml && savedVer && cmpVer(savedVer, BUNDLED_VER) > 0 && savedHtml.indexOf('<!DOCTYPE html>') !== -1) {
@@ -1356,7 +1356,7 @@
 
     // Google AdMob Manager (Test Mode ON for safe testing; flip ADMOB_TEST_MODE to false via OTA when going live!)
     const ADMOB_CONFIG = {
-      enabled: false, // Paused until user asks to turn ads ON
+      enabled: true, // Ads ON (Test Mode safe)
       testMode: true,
       testBannerId: 'ca-app-pub-3940256099942544/6300978111',
       testInterstitialId: 'ca-app-pub-3940256099942544/1033173712',
@@ -1661,7 +1661,7 @@
     }
 
 
-    const RGX_APP_VERSION = '7.7';
+    const RGX_APP_VERSION = '7.8';
 
     function compareVersions(a, b) {
       const pa = String(a || '0').split('.').map(Number);
