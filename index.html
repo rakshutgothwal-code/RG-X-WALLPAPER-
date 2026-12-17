@@ -220,7 +220,12 @@
     <!-- Section Header -->
     <div class="mb-3 flex items-center justify-between">
       <h3 id="sectionTitle" class="text-sm font-bold tracking-wide text-white">All Wallpapers</h3>
-      <span id="resultsCount" class="text-[11px] text-zinc-400">0 wallpapers</span>
+      <div class="flex items-center gap-2">
+        <button id="shuffleAllBtn" type="button" class="inline-flex items-center gap-1 rounded-full glass-btn px-2.5 py-1 text-[11px] font-medium text-violet-200 active:scale-95 transition" aria-label="Shuffle wallpapers">
+          <i data-lucide="shuffle" class="h-3 w-3"></i> Shuffle
+        </button>
+        <span id="resultsCount" class="text-[11px] text-zinc-400">0 wallpapers</span>
+      </div>
     </div>
 
     <!-- Uniform 2-Column 2:3 Glass Grid -->
@@ -557,6 +562,38 @@
       }).join('');
     }
 
+    function smartShuffleAll(list) {
+      const fisherYates = arr => {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      };
+      const groups = {};
+      list.forEach(item => {
+        const k = String(item.category || 'other').toLowerCase();
+        if (!groups[k]) groups[k] = [];
+        groups[k].push(item);
+      });
+      const keys = fisherYates(Object.keys(groups));
+      keys.forEach(k => { groups[k] = fisherYates(groups[k]); });
+      const mixed = [];
+      let remaining = true;
+      while (remaining) {
+        remaining = false;
+        const roundKeys = fisherYates(keys);
+        for (const k of roundKeys) {
+          if (groups[k].length) {
+            mixed.push(groups[k].pop());
+            remaining = true;
+          }
+        }
+      }
+      return mixed;
+    }
+
     function renderGallery() {
       const grid = document.getElementById('galleryGrid');
       const empty = document.getElementById('emptyState');
@@ -566,6 +603,8 @@
 
       document.getElementById('sectionTitle').textContent = state.homeMode === 'Saved' ? 'Saved Wallpapers' : 'All Wallpapers';
       document.getElementById('resultsCount').textContent = `${items.length} wallpaper${items.length === 1 ? '' : 's'}`;
+      const shuffleBtn = document.getElementById('shuffleAllBtn');
+      if (shuffleBtn) shuffleBtn.classList.toggle('hidden', state.homeMode === 'Saved');
 
       if (!items.length) {
         grid.innerHTML = '';
@@ -990,7 +1029,7 @@
       } catch (e) {}
 
       if (added.length > 0) {
-        state.wallpapers = [...added, ...state.wallpapers];
+        state.wallpapers = smartShuffleAll([...added, ...state.wallpapers]);
         renderCategories();
         renderGallery();
         if (state.activeCatPage) renderCategoryPage(state.activeCatPage);
@@ -1009,9 +1048,16 @@
     function initApp() {
       state.favorites = loadStorage('rgx_favorites', []);
       state.searchHistory = loadStorage('rgx_search_history', []);
+      state.wallpapers = smartShuffleAll(state.wallpapers);
       updateDockHighlight('home');
       renderCategories();
       renderGallery();
+
+      document.getElementById('shuffleAllBtn')?.addEventListener('click', () => {
+        state.wallpapers = smartShuffleAll(state.wallpapers);
+        renderGallery();
+        showToast('Shuffled!');
+      });
       renderTrendingTags();
       renderGeneratorCanvas();
       loadRemoteWallpapers();
