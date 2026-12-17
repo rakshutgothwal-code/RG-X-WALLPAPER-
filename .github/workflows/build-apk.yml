@@ -39,13 +39,42 @@ jobs:
           cp sw.js www/ 2>/dev/null || true
           cp *.png *.jpg *.jpeg *.webp www/ 2>/dev/null || true
 
-      - name: Init Capacitor 6 (Clean, No Firebase)
+      - name: Init Capacitor 6 & Install AdMob Plugin
         run: |
           rm -rf node_modules package.json package-lock.json android
           npm init -y
-          npm install --no-audit --no-fund @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npm install --no-audit --no-fund @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor-community/admob@6
           npx cap add android
           npx cap sync android
+
+      - name: Configure Google AdMob App ID in AndroidManifest & strings.xml
+        run: |
+          python3 - << 'PYEOF'
+          # 1. Inject admob_app_id into strings.xml
+          s_path = "android/app/src/main/res/values/strings.xml"
+          with open(s_path, "r", encoding="utf-8") as f:
+              s_xml = f.read()
+          if "admob_app_id" not in s_xml:
+              s_xml = s_xml.replace(
+                  "</resources>",
+                  '    <string name="admob_app_id">ca-app-pub-7947708281338279~5866111633</string>\n</resources>'
+              )
+              with open(s_path, "w", encoding="utf-8") as f:
+                  f.write(s_xml)
+
+          # 2. Inject APPLICATION_ID meta-data inside <application> in AndroidManifest.xml
+          m_path = "android/app/src/main/AndroidManifest.xml"
+          with open(m_path, "r", encoding="utf-8") as f:
+              m_xml = f.read()
+          if "com.google.android.gms.ads.APPLICATION_ID" not in m_xml:
+              m_xml = m_xml.replace(
+                  "</application>",
+                  '        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="@string/admob_app_id" />\n    </application>'
+              )
+              with open(m_path, "w", encoding="utf-8") as f:
+                  f.write(m_xml)
+          print("AdMob App ID configured cleanly in strings.xml & AndroidManifest.xml!")
+          PYEOF
 
       - name: Restore Custom RG X App Icon
         run: |
@@ -55,10 +84,10 @@ jobs:
             echo "Custom RG X icon applied!"
           fi
 
-      - name: Set App Version 6.0.0
+      - name: Set App Version 7.0.0
         run: |
-          sed -i 's/versionName ".*"/versionName "6.0.0"/' android/app/build.gradle
-          sed -i 's/versionCode [0-9]*/versionCode 8/' android/app/build.gradle
+          sed -i 's/versionName ".*"/versionName "7.0.0"/' android/app/build.gradle
+          sed -i 's/versionCode [0-9]*/versionCode 10/' android/app/build.gradle
 
       - name: Build Debug APK
         run: |
@@ -70,5 +99,5 @@ jobs:
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: RG-X-Wallpaper-v6.0-APK
+          name: RG-X-Wallpaper-v7.0-AdMob-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
