@@ -1,1 +1,1991 @@
-[]
+[
+  {
+    "id": "wp_anime_3_side_tanjiro_jpg",
+    "title": "3 Side Tanjiro",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/3 side tanjiro.jpg"
+  },
+  {
+    "id": "wp_anime_demon_muzaannn_jpg",
+    "title": "Demon Muzaannn",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Demon muzaannn .jpg"
+  },
+  {
+    "id": "wp_anime_doma_upper_rank_2_jpg",
+    "title": "Doma Upper Rank 2",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Doma upper rank 2 .jpg"
+  },
+  {
+    "id": "wp_anime_kokushibo_jpg",
+    "title": "Kokushibo",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Kokushibo.jpg"
+  },
+  {
+    "id": "wp_anime_kyojuro_rengoku_jpg",
+    "title": "Kyojuro Rengoku",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Kyojuro Rengoku.jpg"
+  },
+  {
+    "id": "wp_anime_little_nazuko_jpg",
+    "title": "Little Nazuko",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Little nazuko.jpg"
+  },
+  {
+    "id": "wp_anime_shinobu_kocho_jpg",
+    "title": "Shinobu Kocho",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Shinobu Kocho.jpg"
+  },
+  {
+    "id": "wp_anime_wind_x_sarpant_hasirama_jpg",
+    "title": "Wind X Sarpant Hasirama",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Wind x Sarpant hasirama .jpg"
+  },
+  {
+    "id": "wp_anime_yoriichi_tsugikuni_jpg",
+    "title": "Yoriichi Tsugikuni",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Yoriichi Tsugikuni.jpg"
+  },
+  {
+    "id": "wp_anime_akazaa_love_jpg",
+    "title": "Akazaa Love",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/akazaa love .jpg"
+  },
+  {
+    "id": "wp_anime_baby_nazuko_jpg",
+    "title": "Baby Nazuko",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/baby nazuko.jpg"
+  },
+  {
+    "id": "wp_anime_cute_zanuko_jpg",
+    "title": "Cute Zanuko",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/cute zanuko.jpg"
+  },
+  {
+    "id": "wp_anime_davil_nazuko_jpg",
+    "title": "Davil Nazuko",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/davil nazuko.jpg"
+  },
+  {
+    "id": "wp_anime_fire_tanjiro_jpg",
+    "title": "Fire Tanjiro",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/fire tanjiro.jpg"
+  },
+  {
+    "id": "wp_anime_flashh_zanitsu_jpg",
+    "title": "Flashh Zanitsu",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/flashh zanitsu.jpg"
+  },
+  {
+    "id": "wp_anime_lighting_zanitsu_jpg",
+    "title": "Lighting Zanitsu",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/lighting zanitsu.jpg"
+  },
+  {
+    "id": "wp_anime_low_zanitsu_jpg",
+    "title": "Low Zanitsu",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/low zanitsu.jpg"
+  },
+  {
+    "id": "wp_anime_maskless_inosuke_jpg",
+    "title": "Maskless Inosuke",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/maskless inosuke.jpg"
+  },
+  {
+    "id": "wp_anime_nazuko_2k_jpg",
+    "title": "Nazuko 2K",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/nazuko 2k.jpg"
+  },
+  {
+    "id": "wp_anime_nazuko_4k_jpg",
+    "title": "Nazuko 4K",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/nazuko 4k.jpg"
+  },
+  {
+    "id": "wp_anime_pink_davil_jpg",
+    "title": "Pink Davil",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/pink davil.jpg"
+  },
+  {
+    "id": "wp_anime_pink_nazuko_jpg",
+    "title": "Pink Nazuko",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/pink nazuko.jpg"
+  },
+  {
+    "id": "wp_anime_purple_sky_tanjiro_jpg",
+    "title": "Purple Sky Tanjiro",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/purple sky tanjiro.jpg"
+  },
+  {
+    "id": "wp_anime_purple_sky_zanitau_jpg",
+    "title": "Purple Sky Zanitau",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/purple sky zanitau.jpg"
+  },
+  {
+    "id": "wp_anime_purple_x_muichiro_tokito_jpg",
+    "title": "Purple X Muichiro Tokito",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/purple x Muichiro Tokito.jpg"
+  },
+  {
+    "id": "wp_anime_rain_tanjiro_jpg",
+    "title": "Rain Tanjiro",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/rain tanjiro.jpg"
+  },
+  {
+    "id": "wp_anime_red_davil_nazuko_jpg",
+    "title": "Red Davil Nazuko",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/red davil nazuko.jpg"
+  },
+  {
+    "id": "wp_anime_rui_demon_jpg",
+    "title": "Rui Demon",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/rui demon.jpg"
+  },
+  {
+    "id": "wp_anime_sabitoo_jpg",
+    "title": "Sabitoo",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/sabitoo .jpg"
+  },
+  {
+    "id": "wp_anime_tanjiro_female_v_jpg",
+    "title": "Tanjiro Female V.",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/tanjiro female v. .jpg"
+  },
+  {
+    "id": "wp_anime_tanjiro_x_zanitsu_jpg",
+    "title": "Tanjiro X Zanitsu",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/tanjiro x zanitsu.jpg"
+  },
+  {
+    "id": "wp_anime_water_dragon_x_tanjiro_jpg",
+    "title": "Water Dragon X Tanjiro",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/water dragon x tanjiro.jpg"
+  },
+  {
+    "id": "wp_anime_white_inosuke_jpg",
+    "title": "White Inosuke",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/white inosuke.jpg"
+  },
+  {
+    "id": "wp_space_alien_crystal_canyon_jpg",
+    "title": "Alien Crystal Canyon",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Alien-Crystal-Canyon.jpg"
+  },
+  {
+    "id": "wp_space_alien_moon_horizon_jpg",
+    "title": "Alien Moon Horizon",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Alien-Moon-Horizon.jpg"
+  },
+  {
+    "id": "wp_space_ancient_stargate_portal_jpg",
+    "title": "Ancient Stargate Portal",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Ancient-Stargate-Portal.jpg"
+  },
+  {
+    "id": "wp_space_andromeda_spiral_jpg",
+    "title": "Andromeda Spiral",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Andromeda-Spiral.jpg"
+  },
+  {
+    "id": "wp_space_astronaut_black_hole_edge_jpg",
+    "title": "Astronaut Black Hole Edge",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Astronaut-Black-Hole-Edge.jpg"
+  },
+  {
+    "id": "wp_space_astronaut_cyber_visor_jpg",
+    "title": "Astronaut Cyber Visor",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Astronaut-Cyber-Visor.jpg"
+  },
+  {
+    "id": "wp_space_astronaut_floating_lantern_jpg",
+    "title": "Astronaut Floating Lantern",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Astronaut-Floating-Lantern.jpg"
+  },
+  {
+    "id": "wp_space_astronaut_moon_swing_jpg",
+    "title": "Astronaut Moon Swing",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Astronaut-Moon-Swing.jpg"
+  },
+  {
+    "id": "wp_space_astronaut_nebula_jpg",
+    "title": "Astronaut Nebula",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Astronaut-Nebula.jpg"
+  },
+  {
+    "id": "wp_space_astronaut_neon_portal_jpg",
+    "title": "Astronaut Neon Portal",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Astronaut-Neon-Portal.jpg"
+  },
+  {
+    "id": "wp_space_astronaut_star_fall_jpg",
+    "title": "Astronaut Star Fall",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Astronaut-Star-Fall.jpg"
+  },
+  {
+    "id": "wp_space_astronaut_surfing_rings_jpg",
+    "title": "Astronaut Surfing Rings",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Astronaut-Surfing-Rings.jpg"
+  },
+  {
+    "id": "wp_space_aurora_from_orbit_jpg",
+    "title": "Aurora From Orbit",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Aurora-From-Orbit.jpg"
+  },
+  {
+    "id": "wp_space_binary_black_holes_jpg",
+    "title": "Binary Black Holes",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Binary-Black-Holes.jpg"
+  },
+  {
+    "id": "wp_space_binary_suns_ocean_jpg",
+    "title": "Binary Suns Ocean",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Binary-Suns-Ocean.jpg"
+  },
+  {
+    "id": "wp_space_blood_moon_eclipse_jpg",
+    "title": "Blood Moon Eclipse",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Blood-Moon-Eclipse.jpg"
+  },
+  {
+    "id": "wp_space_butterfly_nebula_jpg",
+    "title": "Butterfly Nebula",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Butterfly-Nebula.jpg"
+  },
+  {
+    "id": "wp_space_carina_cosmic_cliffs_jpg",
+    "title": "Carina Cosmic Cliffs",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Carina-Cosmic-Cliffs.jpg"
+  },
+  {
+    "id": "wp_space_colliding_galaxies_dance_jpg",
+    "title": "Colliding Galaxies Dance",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Colliding-Galaxies-Dance.jpg"
+  },
+  {
+    "id": "wp_space_comet_over_desert_jpg",
+    "title": "Comet Over Desert",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Comet-Over-Desert.jpg"
+  },
+  {
+    "id": "wp_space_cosmic_compass_astrolabe_jpg",
+    "title": "Cosmic Compass Astrolabe",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Cosmic-Compass-Astrolabe.jpg"
+  },
+  {
+    "id": "wp_space_cosmic_dragon_nebula_jpg",
+    "title": "Cosmic Dragon Nebula",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Cosmic-Dragon-Nebula.jpg"
+  },
+  {
+    "id": "wp_space_cosmic_hourglass_galaxy_jpg",
+    "title": "Cosmic Hourglass Galaxy",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Cosmic-Hourglass-Galaxy.jpg"
+  },
+  {
+    "id": "wp_space_cosmic_jellyfish_void_jpg",
+    "title": "Cosmic Jellyfish Void",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Cosmic-Jellyfish-Void.jpg"
+  },
+  {
+    "id": "wp_space_cosmic_lotus_galaxy_jpg",
+    "title": "Cosmic Lotus Galaxy",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Cosmic-Lotus-Galaxy.jpg"
+  },
+  {
+    "id": "wp_space_cosmic_phoenix_nebula_jpg",
+    "title": "Cosmic Phoenix Nebula",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Cosmic-Phoenix-Nebula.jpg"
+  },
+  {
+    "id": "wp_space_cosmic_supernova_jpg",
+    "title": "Cosmic Supernova",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Cosmic-Supernova.jpg"
+  },
+  {
+    "id": "wp_space_cosmic_tree_of_life_jpg",
+    "title": "Cosmic Tree Of Life",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Cosmic-Tree-Of-Life.jpg"
+  },
+  {
+    "id": "wp_space_cosmic_whale_nebula_jpg",
+    "title": "Cosmic Whale Nebula",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Cosmic-Whale-Nebula.jpg"
+  },
+  {
+    "id": "wp_space_cosmic_wolf_constellation_jpg",
+    "title": "Cosmic Wolf Constellation",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Cosmic-Wolf-Constellation.jpg"
+  },
+  {
+    "id": "wp_space_crab_nebula_pulse_jpg",
+    "title": "Crab Nebula Pulse",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Crab-Nebula-Pulse.jpg"
+  },
+  {
+    "id": "wp_space_crescent_moon_reflection_jpg",
+    "title": "Crescent Moon Reflection",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Crescent-Moon-Reflection.jpg"
+  },
+  {
+    "id": "wp_space_crystal_asteroid_field_jpg",
+    "title": "Crystal Asteroid Field",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Crystal-Asteroid-Field.jpg"
+  },
+  {
+    "id": "wp_space_cyber_moon_orbit_jpg",
+    "title": "Cyber Moon Orbit",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Cyber-Moon-Orbit.jpg"
+  },
+  {
+    "id": "wp_space_deep_space_monolith_jpg",
+    "title": "Deep Space Monolith",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Deep-Space-Monolith.jpg"
+  },
+  {
+    "id": "wp_space_dyson_sphere_sun_jpg",
+    "title": "Dyson Sphere Sun",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Dyson-Sphere-Sun.jpg"
+  },
+  {
+    "id": "wp_space_eclipse_diamond_ring_jpg",
+    "title": "Eclipse Diamond Ring",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Eclipse-Diamond-Ring.jpg"
+  },
+  {
+    "id": "wp_space_emerald_nebula_storm_jpg",
+    "title": "Emerald Nebula Storm",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Emerald-Nebula-Storm.jpg"
+  },
+  {
+    "id": "wp_space_europa_ice_geysers_jpg",
+    "title": "Europa Ice Geysers",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Europa-Ice-Geysers.jpg"
+  },
+  {
+    "id": "wp_space_gargantua_black_hole_jpg",
+    "title": "Gargantua Black Hole",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Gargantua-Black-Hole.jpg"
+  },
+  {
+    "id": "wp_space_gravity_well_grid_jpg",
+    "title": "Gravity Well Grid",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Gravity-Well-Grid.jpg"
+  },
+  {
+    "id": "wp_space_horsehead_nebula_glow_jpg",
+    "title": "Horsehead Nebula Glow",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Horsehead-Nebula-Glow.jpg"
+  },
+  {
+    "id": "wp_space_hyperdrive_warp_tunnel_jpg",
+    "title": "Hyperdrive Warp Tunnel",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Hyperdrive-Warp-Tunnel.jpg"
+  },
+  {
+    "id": "wp_space_ice_comet_nucleus_jpg",
+    "title": "Ice Comet Nucleus",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Ice-Comet-Nucleus.jpg"
+  },
+  {
+    "id": "wp_space_interstellar_stairway_stars_jpg",
+    "title": "Interstellar Stairway Stars",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Interstellar-Stairway-Stars.jpg"
+  },
+  {
+    "id": "wp_space_io_volcanic_plume_jpg",
+    "title": "Io Volcanic Plume",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Io-Volcanic-Plume.jpg"
+  },
+  {
+    "id": "wp_space_james_webb_mirror_orbit_jpg",
+    "title": "James Webb Mirror Orbit",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/James-Webb-Mirror-Orbit.jpg"
+  },
+  {
+    "id": "wp_space_jupiter_red_spot_jpg",
+    "title": "Jupiter Red Spot",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Jupiter-Red-Spot.jpg"
+  },
+  {
+    "id": "wp_space_lunar_base_dome_jpg",
+    "title": "Lunar Base Dome",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Lunar-Base-Dome.jpg"
+  },
+  {
+    "id": "wp_space_lunar_earthrise_jpg",
+    "title": "Lunar Earthrise",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Lunar-Earthrise.jpg"
+  },
+  {
+    "id": "wp_space_magnetar_magnetic_lines_jpg",
+    "title": "Magnetar Magnetic Lines",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Magnetar-Magnetic-Lines.jpg"
+  },
+  {
+    "id": "wp_space_mars_blue_sunset_jpg",
+    "title": "Mars Blue Sunset",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Mars-Blue-Sunset.jpg"
+  },
+  {
+    "id": "wp_space_mercury_scorched_crescent_jpg",
+    "title": "Mercury Scorched Crescent",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Mercury-Scorched-Crescent.jpg"
+  },
+  {
+    "id": "wp_space_meteor_shower_canyon_jpg",
+    "title": "Meteor Shower Canyon",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Meteor-Shower-Canyon.jpg"
+  },
+  {
+    "id": "wp_space_milky_way_peaks_jpg",
+    "title": "Milky Way Peaks",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Milky-Way-Peaks.jpg"
+  },
+  {
+    "id": "wp_space_neptune_diamond_storm_jpg",
+    "title": "Neptune Diamond Storm",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Neptune-Diamond-Storm.jpg"
+  },
+  {
+    "id": "wp_space_orbital_ring_station_jpg",
+    "title": "Orbital Ring Station",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Orbital-Ring-Station.jpg"
+  },
+  {
+    "id": "wp_space_orion_nebula_heart_jpg",
+    "title": "Orion Nebula Heart",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Orion-Nebula-Heart.jpg"
+  },
+  {
+    "id": "wp_space_pillars_of_creation_jpg",
+    "title": "Pillars Of Creation",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Pillars-Of-Creation.jpg"
+  },
+  {
+    "id": "wp_space_pluto_frozen_heart_jpg",
+    "title": "Pluto Frozen Heart",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Pluto-Frozen-Heart.jpg"
+  },
+  {
+    "id": "wp_space_pulsar_plasma_beam_jpg",
+    "title": "Pulsar Plasma Beam",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Pulsar-Plasma-Beam.jpg"
+  },
+  {
+    "id": "wp_space_quasar_galactic_jet_jpg",
+    "title": "Quasar Galactic Jet",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Quasar-Galactic-Jet.jpg"
+  },
+  {
+    "id": "wp_space_red_giant_star_death_jpg",
+    "title": "Red Giant Star Death",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Red-Giant-Star-Death.jpg"
+  },
+  {
+    "id": "wp_space_ring_nebula_eye_jpg",
+    "title": "Ring Nebula Eye",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Ring-Nebula-Eye.jpg"
+  },
+  {
+    "id": "wp_space_ringed_black_hole_gold_jpg",
+    "title": "Ringed Black Hole Gold",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Ringed-Black-Hole-Gold.jpg"
+  },
+  {
+    "id": "wp_space_saturn_cassini_shadow_jpg",
+    "title": "Saturn Cassini Shadow",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Saturn-Cassini-Shadow.jpg"
+  },
+  {
+    "id": "wp_space_saturn_ring_eclipse_jpg",
+    "title": "Saturn Ring Eclipse",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Saturn-Ring-Eclipse.jpg"
+  },
+  {
+    "id": "wp_space_shattered_planet_core_jpg",
+    "title": "Shattered Planet Core",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Shattered-Planet-Core.jpg"
+  },
+  {
+    "id": "wp_space_solar_flare_corona_jpg",
+    "title": "Solar Flare Corona",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Solar-Flare-Corona.jpg"
+  },
+  {
+    "id": "wp_space_solar_sail_starship_jpg",
+    "title": "Solar Sail Starship",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Solar-Sail-Starship.jpg"
+  },
+  {
+    "id": "wp_space_sombrero_galaxy_edge_jpg",
+    "title": "Sombrero Galaxy Edge",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Sombrero-Galaxy-Edge.jpg"
+  },
+  {
+    "id": "wp_space_space_elevator_orbit_jpg",
+    "title": "Space Elevator Orbit",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Space-Elevator-Orbit.jpg"
+  },
+  {
+    "id": "wp_space_starship_ice_orbit_jpg",
+    "title": "Starship Ice Orbit",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Starship-Ice-Orbit.jpg"
+  },
+  {
+    "id": "wp_space_starship_warp_dock_jpg",
+    "title": "Starship Warp Dock",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Starship-Warp-Dock.jpg"
+  },
+  {
+    "id": "wp_space_supernova_remnant_veil_jpg",
+    "title": "Supernova Remnant Veil",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Supernova-Remnant-Veil.jpg"
+  },
+  {
+    "id": "wp_space_titan_methane_lakes_jpg",
+    "title": "Titan Methane Lakes",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Titan-Methane-Lakes.jpg"
+  },
+  {
+    "id": "wp_space_uranus_tilted_ice_rings_jpg",
+    "title": "Uranus Tilted Ice Rings",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Uranus-Tilted-Ice-Rings.jpg"
+  },
+  {
+    "id": "wp_space_venus_golden_clouds_jpg",
+    "title": "Venus Golden Clouds",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Venus-Golden-Clouds.jpg"
+  },
+  {
+    "id": "wp_space_volcanic_exoplanet_lava_jpg",
+    "title": "Volcanic Exoplanet Lava",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Volcanic-Exoplanet-Lava.jpg"
+  },
+  {
+    "id": "wp_space_voyager_deep_space_jpg",
+    "title": "Voyager Deep Space",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Voyager-Deep-Space.jpg"
+  },
+  {
+    "id": "wp_space_white_hole_singularity_jpg",
+    "title": "White Hole Singularity",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/White-Hole-Singularity.jpg"
+  },
+  {
+    "id": "wp_space_wormhole_portal_jpg",
+    "title": "Wormhole Portal",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Wormhole-Portal.jpg"
+  },
+  {
+    "id": "wp_space_zero_g_prism_starlight_jpg",
+    "title": "Zero G Prism Starlight",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Zero-G-Prism-Starlight.jpg"
+  },
+  {
+    "id": "wp_space_zero_gravity_planet_rings_jpg",
+    "title": "Zero Gravity Planet Rings",
+    "category": "Space",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "space",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Space/Zero-Gravity-Planet-Rings.jpg"
+  }
+]
