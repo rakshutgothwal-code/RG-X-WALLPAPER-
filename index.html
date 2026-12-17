@@ -15,7 +15,7 @@
           }
           return 0;
         }
-        var BUNDLED_VER = '8.4';
+        var BUNDLED_VER = '8.5';
         var savedVer = localStorage.getItem('rgx_ui_version');
         var savedHtml = localStorage.getItem('rgx_ota_html');
         if (savedHtml && savedVer && cmpVer(savedVer, BUNDLED_VER) > 0 && savedHtml.indexOf('<!DOCTYPE html>') !== -1) {
@@ -231,7 +231,7 @@
     }
     .cat-btn {
       will-change: transform, opacity, filter;
-      transition: transform 0.22s ease-out, opacity 0.24s ease-out, filter 0.24s ease-out;
+      transition: transform 0.28s ease-out, opacity 0.30s ease-out, filter 0.30s ease-out;
     }
     .cat-btn-all-pinned {
       position: sticky;
@@ -277,39 +277,31 @@
       mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.85) 32%, rgba(0,0,0,0) 68%);
       -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.85) 32%, rgba(0,0,0,0) 68%);
     }
-    /* Smooth Search Pill -> Compact Circle Icon Morph */
+    /* Smooth Pixel-Accurate Search Pill -> Exact 36x36 Menu-Matching Circle */
     #openSearchBarBtn {
+      flex: 0 0 auto;
+      height: 36px;
+      min-width: 36px;
+      border-radius: 9999px;
       transition:
-        flex-grow 0.58s cubic-bezier(0.22, 1, 0.36, 1),
-        max-width 0.58s cubic-bezier(0.22, 1, 0.36, 1),
-        width 0.58s cubic-bezier(0.22, 1, 0.36, 1),
-        padding 0.58s cubic-bezier(0.22, 1, 0.36, 1),
-        gap 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-        background-color 0.4s ease,
-        border-color 0.4s ease;
+        width 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+        padding 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+        background 0.38s ease,
+        border-color 0.38s ease,
+        box-shadow 0.38s ease;
     }
-    #openSearchBarBtn.search-compact {
-      flex-grow: 0 !important;
-      width: 36px !important;
-      max-width: 36px !important;
-      padding-left: 0 !important;
-      padding-right: 0 !important;
-      gap: 0 !important;
-      justify-content: center !important;
+    #openSearchBarBtn.search-is-circle {
+      background: rgba(255, 255, 255, 0.08) !important;
+      border: 1px solid rgba(255, 255, 255, 0.16) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 8px 20px rgba(0, 0, 0, 0.35) !important;
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
     }
     #searchBarLabel {
-      transition:
-        opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-        max-width 0.52s cubic-bezier(0.22, 1, 0.36, 1),
-        filter 0.38s ease;
-      max-width: 240px;
+      display: inline-block;
       overflow: hidden;
       white-space: nowrap;
-    }
-    #openSearchBarBtn.search-compact #searchBarLabel {
-      opacity: 0;
-      max-width: 0;
-      filter: blur(4px);
+      transition: opacity 0.25s ease, filter 0.25s ease;
     }
     .rgx-update-banner {
       background: radial-gradient(circle at 22% 50%, rgba(139,92,246,0.38), transparent 55%),
@@ -343,7 +335,7 @@
 
       <div class="flex flex-1 items-center justify-end gap-2 min-w-0">
         <!-- Morphing Glass Search Pill -> Compact Search Icon on Scroll -->
-        <button id="openSearchBarBtn" type="button" class="flex flex-1 max-w-[260px] h-9 items-center gap-2 rounded-full glass-search-bar px-3.5 text-left active:scale-[0.96] min-w-0 overflow-hidden" aria-label="Search">
+        <button id="openSearchBarBtn" type="button" class="flex h-9 w-full max-w-[260px] items-center gap-2 rounded-full glass-search-bar px-3.5 text-left active:scale-[0.95] overflow-hidden" aria-label="Search">
           <i data-lucide="search" class="h-4 w-4 shrink-0 text-violet-300"></i>
           <span id="searchBarLabel" class="truncate text-xs font-medium text-zinc-400">Search anime, cars, space...</span>
         </button>
@@ -998,7 +990,15 @@
       // Only collapse smoothly when on Home with 'All' selected
       if (overlayOpen || state.homeMode !== 'All') {
         const sBtnR = document.getElementById('openSearchBarBtn');
-        if (sBtnR) sBtnR.classList.remove('search-compact');
+        const sLblR = document.getElementById('searchBarLabel');
+        if (sBtnR) {
+          sBtnR.style.width = '';
+          sBtnR.style.paddingLeft = '';
+          sBtnR.style.paddingRight = '';
+          sBtnR.style.gap = '';
+          sBtnR.classList.remove('search-is-circle');
+        }
+        if (sLblR) { sLblR.style.opacity = ''; sLblR.style.filter = ''; sLblR.style.width = ''; }
         others.forEach(btn => {
           btn.style.transform = '';
           btn.style.opacity = '';
@@ -1008,7 +1008,7 @@
         return;
       }
 
-      const p = Math.max(0, Math.min(window.scrollY / 260, 1));
+      const p = Math.max(0, Math.min(window.scrollY / 315, 1));
       // Ease curve for silky blur + tuck
       const ease = p * p * (3 - 2 * p);
       const anchorLeft = allBtn ? allBtn.offsetLeft : 16;
@@ -1034,8 +1034,27 @@
       });
 
       const sBtn = document.getElementById('openSearchBarBtn');
-      if (sBtn) {
-        sBtn.classList.toggle('search-compact', window.scrollY > 95);
+      const sLbl = document.getElementById('searchBarLabel');
+      if (sBtn && sBtn.parentElement) {
+        // Compute available full pill width dynamically (parent minus menu btn & gap)
+        const availW = Math.min(260, Math.max(120, sBtn.parentElement.clientWidth - 44));
+        const sp = Math.max(0, Math.min(window.scrollY / 280, 1));
+        const sEase = sp * sp * (3 - 2 * sp);
+        const curW = availW - (availW - 36) * sEase;
+        const padX = Math.max(9.5, 14 - sEase * 4.5); // Keeps 16px icon dead-center inside 36px circle!
+
+        sBtn.style.width = curW.toFixed(1) + 'px';
+        sBtn.style.paddingLeft = padX.toFixed(1) + 'px';
+        sBtn.style.paddingRight = padX.toFixed(1) + 'px';
+        sBtn.style.gap = (Math.max(0, 8 * (1 - sEase * 1.4))).toFixed(1) + 'px';
+        sBtn.classList.toggle('search-is-circle', sEase > 0.72);
+
+        if (sLbl) {
+          const lOp = Math.max(0, 1 - sEase * 2.1);
+          sLbl.style.opacity = lOp.toFixed(3);
+          sLbl.style.filter = `blur(${(sEase * 5).toFixed(1)}px)`;
+          sLbl.style.width = sEase > 0.55 ? '0px' : 'auto';
+        }
       }
     }
 
@@ -1854,7 +1873,7 @@
     }
 
 
-    const RGX_APP_VERSION = '8.4';
+    const RGX_APP_VERSION = '8.5';
 
     function compareVersions(a, b) {
       const pa = String(a || '0').split('.').map(Number);

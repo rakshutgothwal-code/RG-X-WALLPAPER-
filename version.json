@@ -1,4 +1,4 @@
 {
-  "version": "8.4",
-  "notes": "Seamless progressive top header blur (no boxy line) and slow scroll morph for Search bar into compact icon."
+  "version": "8.5",
+  "notes": "Smoother category tuck timing and pixel-accurate search bar morph into an exact round circle matching the Menu button."
 }
