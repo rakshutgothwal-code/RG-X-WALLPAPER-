@@ -336,6 +336,87 @@
                   linear-gradient(135deg, #0b0912, #110e1c 50%, #090d14);
       border: 1px solid rgba(255, 255, 255, 0.14);
     }
+  
+    /* === v9.6 Optical Glass Floating Menu Popover & Sub-Sheets === */
+    .rgx-menu-glass {
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.11) 0%,
+        rgba(14, 14, 20, 0.28) 55%,
+        rgba(255, 255, 255, 0.06) 100%
+      );
+      backdrop-filter: blur(11px) saturate(116%) brightness(0.90);
+      -webkit-backdrop-filter: blur(11px) saturate(116%) brightness(0.90);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow:
+        0 18px 46px rgba(0, 0, 0, 0.56),
+        inset 0 1.2px 0.5px rgba(255, 255, 255, 0.40),
+        inset 0 -1px 0.5px rgba(255, 255, 255, 0.10);
+      transform-origin: top right;
+      will-change: transform, opacity;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+    }
+    .rgx-menu-glass.is-closed {
+      opacity: 0;
+      transform: translate3d(0, -10px, 0) scale(0.92);
+      pointer-events: none;
+    }
+    .rgx-menu-glass.is-open {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+      pointer-events: auto;
+    }
+    .rgx-menu-row {
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+    .rgx-menu-row:active {
+      background: rgba(255, 255, 255, 0.12);
+      transform: scale(0.985);
+    }
+    .rgx-menu-divider {
+      height: 1px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.14), rgba(255,255,255,0.02));
+      margin: 2px 10px;
+    }
+    .rgx-sheet-glass {
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.10) 0%,
+        rgba(12, 12, 18, 0.44) 48%,
+        rgba(10, 10, 16, 0.58) 100%
+      );
+      backdrop-filter: blur(14px) saturate(118%) brightness(0.86);
+      -webkit-backdrop-filter: blur(14px) saturate(118%) brightness(0.86);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.65),
+        inset 0 1.2px 0.6px rgba(255, 255, 255, 0.36),
+        inset 0 -1px 0.5px rgba(255, 255, 255, 0.08);
+    }
+    .rgx-chip {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: rgba(255, 255, 255, 0.85);
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+    .rgx-chip.is-active {
+      background: rgba(244, 114, 182, 0.24);
+      border-color: rgba(244, 114, 182, 0.65);
+      color: #fff;
+    }
+    #openMenuBtn.is-menu-open {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.40);
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.06);
+    }
+    @keyframes rgxSpinOnce {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .rgx-spin-anim {
+      animation: rgxSpinOnce 0.75s linear infinite;
+    }
+
   </style>
 </head>
 <body class="relative min-h-screen bg-black text-zinc-100 antialiased pb-28 overflow-x-hidden selection:bg-violet-500/30">
@@ -952,6 +1033,303 @@
         <button id="otaLaterBtn" type="button" class="relative z-10 w-full border-t border-white/20 py-3.5 text-[15px] font-medium text-white/85 hover:bg-white/12 active:bg-white/20 transition">
           Later
         </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- v9.6 Floating Optical Glass Menu Popover -->
+  <div id="rgxMenuBackdrop" class="fixed inset-0 z-[74] hidden bg-black/15" aria-hidden="true"></div>
+  <div id="rgxMenuPopover"
+       class="rgx-menu-glass is-closed fixed z-[75] w-[262px] rounded-[22px] p-1.5"
+       style="top: calc(env(safe-area-inset-top, 0px) + 56px); right: 16px;"
+       role="menu" aria-label="RG X Menu">
+
+    <!-- 1. Check for Updates -->
+    <button id="menuCheckUpdateBtn" type="button" role="menuitem"
+            class="rgx-menu-row flex w-full items-center gap-3 rounded-[16px] px-3 py-2.5 text-left">
+      <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/10 border border-white/15">
+        <i id="menuUpdateIcon" data-lucide="refresh-cw" class="h-4 w-4 text-white"></i>
+      </div>
+      <div class="min-w-0 flex-1">
+        <div class="flex items-center gap-1.5">
+          <span class="text-[13.5px] font-semibold text-white">Check for Updates</span>
+          <span id="menuUpdateDot" class="hidden h-2 w-2 rounded-full bg-pink-400 shadow-[0_0_8px_rgba(244,114,182,0.85)]"></span>
+        </div>
+        <div id="menuUpdateSub" class="truncate text-[11px] text-white/65">Current: v9.6</div>
+      </div>
+    </button>
+
+    <div class="rgx-menu-divider"></div>
+
+    <!-- 2. Clear Cache -->
+    <button id="menuClearCacheBtn" type="button" role="menuitem"
+            class="rgx-menu-row flex w-full items-center gap-3 rounded-[16px] px-3 py-2.5 text-left">
+      <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/10 border border-white/15">
+        <i data-lucide="trash-2" class="h-4 w-4 text-white"></i>
+      </div>
+      <div class="min-w-0 flex-1">
+        <div class="text-[13.5px] font-semibold text-white">Clear Cache</div>
+        <div id="menuCacheSub" class="truncate text-[11px] text-white/65">Manage cached wallpapers</div>
+      </div>
+    </button>
+
+    <div class="rgx-menu-divider"></div>
+
+    <!-- 3. Request Wallpaper -->
+    <button id="menuRequestWpBtn" type="button" role="menuitem"
+            class="rgx-menu-row flex w-full items-center gap-3 rounded-[16px] px-3 py-2.5 text-left">
+      <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/10 border border-white/15">
+        <i data-lucide="sparkles" class="h-4 w-4 text-white"></i>
+      </div>
+      <div class="min-w-0 flex-1">
+        <div class="text-[13.5px] font-semibold text-white">Request Wallpaper</div>
+        <div class="truncate text-[11px] text-white/65">Suggest Anime, Space, Cars</div>
+      </div>
+    </button>
+
+    <div class="rgx-menu-divider"></div>
+
+    <!-- 4. Share RG X -->
+    <button id="menuShareBtn" type="button" role="menuitem"
+            class="rgx-menu-row flex w-full items-center gap-3 rounded-[16px] px-3 py-2.5 text-left">
+      <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/10 border border-white/15">
+        <i data-lucide="share-2" class="h-4 w-4 text-white"></i>
+      </div>
+      <div class="min-w-0 flex-1">
+        <div class="text-[13.5px] font-semibold text-white">Share RG X</div>
+        <div class="truncate text-[11px] text-white/65">Send APK or web link</div>
+      </div>
+    </button>
+
+    <div class="rgx-menu-divider"></div>
+
+    <!-- 5. About & Privacy -->
+    <button id="menuAboutBtn" type="button" role="menuitem"
+            class="rgx-menu-row flex w-full items-center gap-3 rounded-[16px] px-3 py-2.5 text-left">
+      <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/10 border border-white/15">
+        <i data-lucide="shield-check" class="h-4 w-4 text-white"></i>
+      </div>
+      <div class="min-w-0 flex-1">
+        <div class="text-[13.5px] font-semibold text-white">About &amp; Privacy</div>
+        <div class="truncate text-[11px] text-white/65">v9.6 • Privacy &amp; Terms</div>
+      </div>
+    </button>
+  </div>
+
+  <!-- Sub-Sheet 1: Cache Manager -->
+  <div id="rgxCacheModal" class="fixed inset-0 z-[88] hidden items-center justify-center bg-black/38 p-5" role="dialog" aria-modal="true">
+    <div class="rgx-sheet-glass w-full max-w-[340px] rounded-[26px] p-5 text-white">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="flex h-9 w-9 items-center justify-center rounded-full bg-white/12 border border-white/20">
+            <i data-lucide="database" class="h-4 w-4 text-white"></i>
+          </div>
+          <div>
+            <h3 class="text-[15px] font-bold leading-tight">Cache Manager</h3>
+            <p class="text-[11px] text-white/60">Refresh catalog &amp; free space</p>
+          </div>
+        </div>
+        <button type="button" data-close-sheet="rgxCacheModal" class="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-white/80 active:scale-95">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+
+      <div class="mt-4 grid grid-cols-2 gap-2.5">
+        <div class="rounded-2xl bg-white/[0.06] border border-white/12 p-3">
+          <div class="text-[10.5px] font-medium uppercase tracking-wider text-white/55">Catalog Cache</div>
+          <div id="cacheStatSize" class="mt-1 text-base font-bold text-white">0 KB</div>
+          <div id="cacheStatItems" class="text-[11px] text-white/60">0 items</div>
+        </div>
+        <div class="rounded-2xl bg-white/[0.06] border border-white/12 p-3">
+          <div class="text-[10.5px] font-medium uppercase tracking-wider text-white/55">Browser Cache</div>
+          <div id="cacheStatEntries" class="mt-1 text-base font-bold text-white">0</div>
+          <div class="text-[11px] text-white/60">Cached stores</div>
+        </div>
+      </div>
+
+      <div class="mt-3 flex items-start gap-2 rounded-2xl bg-emerald-500/10 border border-emerald-400/20 px-3 py-2.5">
+        <i data-lucide="shield" class="h-4 w-4 shrink-0 text-emerald-300 mt-0.5"></i>
+        <p class="text-[11.5px] leading-snug text-emerald-100/90">Your <b>Favorites</b> and <b>App Downloads</b> are completely safe and will not be deleted.</p>
+      </div>
+
+      <div class="mt-4 flex gap-2.5">
+        <button type="button" data-close-sheet="rgxCacheModal" class="flex-1 rounded-2xl bg-white/10 border border-white/15 py-2.5 text-[13px] font-semibold text-white/90 active:scale-98">Cancel</button>
+        <button id="confirmClearCacheBtn" type="button" class="flex-1 rounded-2xl bg-white py-2.5 text-[13px] font-bold text-black active:scale-98">Clear &amp; Refresh</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sub-Sheet 2: Request Wallpaper -->
+  <div id="rgxRequestModal" class="fixed inset-0 z-[88] hidden items-center justify-center bg-black/38 p-5" role="dialog" aria-modal="true">
+    <div class="rgx-sheet-glass w-full max-w-[356px] max-h-[86vh] overflow-y-auto rounded-[26px] p-5 text-white">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="flex h-9 w-9 items-center justify-center rounded-full bg-white/12 border border-white/20">
+            <i data-lucide="sparkles" class="h-4 w-4 text-pink-300"></i>
+          </div>
+          <div>
+            <h3 class="text-[15px] font-bold leading-tight">Request Wallpaper</h3>
+            <p class="text-[11px] text-white/60">Tell us what to drop next</p>
+          </div>
+        </div>
+        <button type="button" data-close-sheet="rgxRequestModal" class="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-white/80 active:scale-95">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+
+      <div class="mt-4 space-y-3">
+        <div>
+          <label class="text-[11px] font-semibold uppercase tracking-wider text-white/60">Wallpaper / Character Name</label>
+          <input id="reqWpName" type="text" placeholder="e.g. Gojo Satoru, Porsche GT3 RS..."
+                 class="mt-1.5 w-full rounded-xl bg-white/[0.08] border border-white/16 px-3 py-2.5 text-[13px] text-white placeholder-white/40 outline-none focus:border-pink-400/60" />
+        </div>
+
+        <div>
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-white/60">Category</div>
+          <div id="reqCategoryChips" class="mt-1.5 flex flex-wrap gap-1.5">
+            <button type="button" class="rgx-chip is-active rounded-full px-3 py-1 text-[11.5px] font-semibold" data-val="Anime">Anime</button>
+            <button type="button" class="rgx-chip rounded-full px-3 py-1 text-[11.5px] font-semibold" data-val="Space">Space</button>
+            <button type="button" class="rgx-chip rounded-full px-3 py-1 text-[11.5px] font-semibold" data-val="Cars">Cars</button>
+            <button type="button" class="rgx-chip rounded-full px-3 py-1 text-[11.5px] font-semibold" data-val="Gaming">Gaming</button>
+            <button type="button" class="rgx-chip rounded-full px-3 py-1 text-[11.5px] font-semibold" data-val="AMOLED">AMOLED</button>
+            <button type="button" class="rgx-chip rounded-full px-3 py-1 text-[11.5px] font-semibold" data-val="Minimal">Minimal</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-white/60">Vibe / Style</div>
+          <div id="reqStyleChips" class="mt-1.5 flex flex-wrap gap-1.5">
+            <button type="button" class="rgx-chip is-active rounded-full px-3 py-1 text-[11.5px] font-semibold" data-val="4K Dark AMOLED">4K Dark</button>
+            <button type="button" class="rgx-chip rounded-full px-3 py-1 text-[11.5px] font-semibold" data-val="Neon Pink">Neon Pink</button>
+            <button type="button" class="rgx-chip rounded-full px-3 py-1 text-[11.5px] font-semibold" data-val="Pure Black">Pure Black</button>
+            <button type="button" class="rgx-chip rounded-full px-3 py-1 text-[11.5px] font-semibold" data-val="Cyberpunk">Cyberpunk</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="text-[11px] font-semibold uppercase tracking-wider text-white/60">Extra Notes (Optional)</label>
+          <textarea id="reqWpNotes" rows="2" placeholder="Color tone, pose, vertical angle..."
+                    class="mt-1.5 w-full rounded-xl bg-white/[0.08] border border-white/16 px-3 py-2 text-[13px] text-white placeholder-white/40 outline-none focus:border-pink-400/60 resize-none"></textarea>
+        </div>
+      </div>
+
+      <div class="mt-4 flex flex-col gap-2">
+        <button id="sendReqGithubBtn" type="button" class="flex w-full items-center justify-center gap-2 rounded-2xl bg-white py-2.5 text-[13px] font-bold text-black active:scale-98">
+          <i data-lucide="send" class="h-4 w-4"></i>
+          <span>Submit Request on GitHub</span>
+        </button>
+        <button id="copyReqTextBtn" type="button" class="flex w-full items-center justify-center gap-2 rounded-2xl bg-white/10 border border-white/15 py-2.5 text-[13px] font-semibold text-white active:scale-98">
+          <i data-lucide="copy" class="h-4 w-4"></i>
+          <span>Copy Request Text</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sub-Sheet 3: Share RG X -->
+  <div id="rgxShareModal" class="fixed inset-0 z-[88] hidden items-center justify-center bg-black/38 p-5" role="dialog" aria-modal="true">
+    <div class="rgx-sheet-glass w-full max-w-[344px] rounded-[26px] p-5 text-white">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="flex h-9 w-9 items-center justify-center rounded-full bg-white/12 border border-white/20">
+            <i data-lucide="share-2" class="h-4 w-4 text-white"></i>
+          </div>
+          <div>
+            <h3 class="text-[15px] font-bold leading-tight">Share RG X</h3>
+            <p class="text-[11px] text-white/60">Share with friends for free</p>
+          </div>
+        </div>
+        <button type="button" data-close-sheet="rgxShareModal" class="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-white/80 active:scale-95">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+
+      <div class="mt-4 rounded-2xl bg-white/[0.06] border border-white/14 p-3.5 text-center">
+        <div class="text-xl font-black tracking-wider text-white">RG <span class="text-pink-400">X</span></div>
+        <div class="mt-0.5 text-[11.5px] text-white/70">4K AMOLED Wallpapers • Smooth 90fps • Free</div>
+        <div id="shareLiveCount" class="mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-0.5 text-[10.5px] font-semibold text-white/85">Live Collection</div>
+      </div>
+
+      <div class="mt-4 flex flex-col gap-2">
+        <button id="shareNativeBtn" type="button" class="flex w-full items-center justify-center gap-2 rounded-2xl bg-white py-2.5 text-[13px] font-bold text-black active:scale-98">
+          <i data-lucide="share" class="h-4 w-4"></i>
+          <span>Share App Now</span>
+        </button>
+        <button id="copyApkLinkBtn" type="button" class="flex w-full items-center justify-between rounded-2xl bg-white/10 border border-white/14 px-3.5 py-2.5 text-[12.5px] font-semibold text-white active:scale-98">
+          <span class="flex items-center gap-2"><i data-lucide="smartphone" class="h-4 w-4 text-pink-300"></i>Copy Latest APK Link</span>
+          <i data-lucide="copy" class="h-3.5 w-3.5 text-white/60"></i>
+        </button>
+        <button id="copyWebLinkBtn" type="button" class="flex w-full items-center justify-between rounded-2xl bg-white/10 border border-white/14 px-3.5 py-2.5 text-[12.5px] font-semibold text-white active:scale-98">
+          <span class="flex items-center gap-2"><i data-lucide="globe" class="h-4 w-4 text-sky-300"></i>Copy Web App Link</span>
+          <i data-lucide="copy" class="h-3.5 w-3.5 text-white/60"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sub-Sheet 4: About & Privacy -->
+  <div id="rgxAboutModal" class="fixed inset-0 z-[88] hidden items-center justify-center bg-black/38 p-5" role="dialog" aria-modal="true">
+    <div class="rgx-sheet-glass w-full max-w-[358px] max-h-[85vh] overflow-y-auto rounded-[26px] p-5 text-white">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="flex h-9 w-9 items-center justify-center rounded-full bg-white/12 border border-white/20">
+            <i data-lucide="shield-check" class="h-4 w-4 text-emerald-300"></i>
+          </div>
+          <div>
+            <h3 class="text-[15px] font-bold leading-tight">About &amp; Privacy</h3>
+            <p class="text-[11px] text-white/60">RG X Wallpaper • v9.6</p>
+          </div>
+        </div>
+        <button type="button" data-close-sheet="rgxAboutModal" class="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-white/80 active:scale-95">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+
+      <div class="mt-4 grid grid-cols-3 gap-2 text-center">
+        <div class="rounded-2xl bg-white/[0.06] border border-white/12 py-2.5 px-1">
+          <div id="aboutWpCount" class="text-[15px] font-bold text-white">--</div>
+          <div class="text-[10px] text-white/55">Wallpapers</div>
+        </div>
+        <div class="rounded-2xl bg-white/[0.06] border border-white/12 py-2.5 px-1">
+          <div class="text-[15px] font-bold text-white">v9.6</div>
+          <div class="text-[10px] text-white/55">UI Build</div>
+        </div>
+        <div class="rounded-2xl bg-white/[0.06] border border-white/12 py-2.5 px-1">
+          <div class="text-[15px] font-bold text-white">90fps</div>
+          <div class="text-[10px] text-white/55">Smooth Cap</div>
+        </div>
+      </div>
+
+      <div class="mt-3.5 space-y-2.5 text-[12px] leading-relaxed text-white/80">
+        <div class="rounded-2xl bg-white/[0.05] border border-white/10 p-3">
+          <div class="font-semibold text-white mb-1">Privacy First</div>
+          <ul class="space-y-1 text-white/75 list-disc pl-4">
+            <li>No login, email, or account required.</li>
+            <li>Zero personal data selling or hidden tracking.</li>
+            <li><b>App-Only Downloads:</b> saved wallpapers stay strictly inside the app without cluttering your gallery.</li>
+          </ul>
+        </div>
+        <div class="rounded-2xl bg-white/[0.05] border border-white/10 p-3">
+          <div class="font-semibold text-white mb-1">Permissions &amp; Ads</div>
+          <ul class="space-y-1 text-white/75 list-disc pl-4">
+            <li><b>Set Wallpaper:</b> used only when you tap Apply.</li>
+            <li><b>Install Updates:</b> used only when you tap Install Now.</li>
+            <li>Optional Google AdMob support helps keep RG X free.</li>
+          </ul>
+        </div>
+        <div class="rounded-2xl bg-white/[0.05] border border-white/10 p-3">
+          <div class="font-semibold text-white mb-1">Credits &amp; Terms</div>
+          <p class="text-white/75">Built for personal home/lock screen use. All wallpapers remain property of their respective creators. Developed for the RG X community.</p>
+        </div>
+      </div>
+
+      <div class="mt-4 flex gap-2.5">
+        <button id="aboutCheckUpdateBtn" type="button" class="flex-1 rounded-2xl bg-white/10 border border-white/15 py-2.5 text-[12.5px] font-semibold text-white active:scale-98">Check Update</button>
+        <a href="https://github.com/rakshutgothwal-code/RG-X-WALLPAPER-" target="_blank" rel="noopener"
+           class="flex-1 flex items-center justify-center gap-1.5 rounded-2xl bg-white py-2.5 text-[12.5px] font-bold text-black active:scale-98">
+          <i data-lucide="external-link" class="h-3.5 w-3.5"></i>GitHub
+        </a>
       </div>
     </div>
   </div>
@@ -2009,7 +2387,7 @@
     }
 
 
-    const RGX_APP_VERSION = '9.5';
+    const RGX_APP_VERSION = '9.6';
 
     function compareVersions(a, b) {
       const pa = String(a || '0').split('.').map(Number);
@@ -2021,7 +2399,7 @@
       return 0;
     }
 
-    async function checkForUiUpdate() {
+    async function checkForUiUpdate(manual = false) {
       const repo = 'rakshutgothwal-code/RG-X-WALLPAPER-';
       const rawBase = `https://raw.githubusercontent.com/${repo}/main/`;
       try {
@@ -2031,6 +2409,16 @@
         if (!info || !info.version) return;
         const currentVer = localStorage.getItem('rgx_ui_version') || RGX_APP_VERSION;
         const effectiveVer = compareVersions(RGX_APP_VERSION, currentVer) > 0 ? RGX_APP_VERSION : currentVer;
+        const menuDot = document.getElementById('menuUpdateDot');
+        const menuSub = document.getElementById('menuUpdateSub');
+        if (compareVersions(info.version, effectiveVer) <= 0) {
+          if (menuDot) menuDot.classList.add('hidden');
+          if (menuSub) menuSub.textContent = `Up to date • v${effectiveVer}`;
+          if (manual) showToast(`You're up to date (v${effectiveVer})`);
+          return;
+        }
+        if (menuDot) menuDot.classList.remove('hidden');
+        if (menuSub) menuSub.textContent = `Update ready: v${info.version}`;
         if (compareVersions(info.version, effectiveVer) > 0) {
           const modal = document.getElementById('otaUpdateModal');
           const readySub = document.getElementById('otaReadySub');
@@ -2577,7 +2965,230 @@
 
       // Generator Modal
       const gm = document.getElementById('generatorModal');
-      document.getElementById('openMenuBtn')?.addEventListener('click', () => showToast('Menu ready for customization!'));
+      // === v9.6 Floating Optical Glass Menu Logic ===
+      (function setupRgxFloatingMenu() {
+        const menuBtn = document.getElementById('openMenuBtn');
+        const popover = document.getElementById('rgxMenuPopover');
+        const backdrop = document.getElementById('rgxMenuBackdrop');
+        if (!menuBtn || !popover || !backdrop) return;
+
+        const APK_URL = 'https://github.com/rakshutgothwal-code/RG-X-WALLPAPER-/releases/latest/download/rgx-latest.apk';
+        const WEB_URL = 'https://rakshutgothwal-code.github.io/RG-X-WALLPAPER-/';
+        const REPO_URL = 'https://github.com/rakshutgothwal-code/RG-X-WALLPAPER-';
+
+        function formatBytes(bytes) {
+          if (!bytes || bytes <= 0) return '0 KB';
+          if (bytes < 1024) return bytes + ' B';
+          if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+          return (bytes / 1048576).toFixed(2) + ' MB';
+        }
+
+        function updateCacheSummary() {
+          const raw = localStorage.getItem('rgx_wallpapers_cache') || '';
+          const bytes = raw.length * 2;
+          let count = 0;
+          try { count = JSON.parse(raw || '[]').length || 0; } catch (e) {}
+          const sub = document.getElementById('menuCacheSub');
+          const statSize = document.getElementById('cacheStatSize');
+          const statItems = document.getElementById('cacheStatItems');
+          if (sub) sub.textContent = count > 0 ? `${count} items • ${formatBytes(bytes)}` : 'Empty cache';
+          if (statSize) statSize.textContent = formatBytes(bytes);
+          if (statItems) statItems.textContent = `${count} wallpapers`;
+          if (window.caches && caches.keys) {
+            caches.keys().then(keys => {
+              const el = document.getElementById('cacheStatEntries');
+              if (el) el.textContent = String(keys.length);
+            }).catch(() => {});
+          }
+        }
+
+        function isMenuOpen() {
+          return popover.classList.contains('is-open');
+        }
+
+        function openMenu() {
+          updateCacheSummary();
+          backdrop.classList.remove('hidden');
+          popover.classList.remove('is-closed');
+          popover.classList.add('is-open');
+          menuBtn.classList.add('is-menu-open');
+          if (window.lucide) lucide.createIcons();
+        }
+
+        function closeMenu() {
+          popover.classList.remove('is-open');
+          popover.classList.add('is-closed');
+          backdrop.classList.add('hidden');
+          menuBtn.classList.remove('is-menu-open');
+        }
+
+        function openSheet(id) {
+          closeMenu();
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.classList.remove('hidden');
+          el.classList.add('flex');
+          document.body.classList.add('overflow-hidden');
+          if (id === 'rgxCacheModal') updateCacheSummary();
+          if (id === 'rgxAboutModal') {
+            const c = document.getElementById('aboutWpCount');
+            if (c) c.textContent = String((state && state.wallpapers && state.wallpapers.length) || 0);
+          }
+          if (id === 'rgxShareModal') {
+            const sc = document.getElementById('shareLiveCount');
+            const total = (state && state.wallpapers && state.wallpapers.length) || 0;
+            if (sc) sc.textContent = total > 0 ? `${total}+ Live 4K Wallpapers` : 'Live 4K Collection';
+          }
+          if (window.lucide) lucide.createIcons();
+        }
+
+        function closeSheet(id) {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.classList.add('hidden');
+          el.classList.remove('flex');
+          document.body.classList.remove('overflow-hidden');
+        }
+
+        async function copyText(text, label) {
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(text);
+            } else {
+              const ta = document.createElement('textarea');
+              ta.value = text;
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              ta.remove();
+            }
+            showToast(label || 'Copied!');
+          } catch (e) {
+            showToast('Could not copy link');
+          }
+        }
+
+        menuBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (isMenuOpen()) closeMenu(); else openMenu();
+        });
+        backdrop.addEventListener('click', closeMenu);
+        window.addEventListener('scroll', () => { if (isMenuOpen()) closeMenu(); }, { passive: true });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            closeMenu();
+            ['rgxCacheModal','rgxRequestModal','rgxShareModal','rgxAboutModal'].forEach(closeSheet);
+          }
+        });
+
+        document.querySelectorAll('[data-close-sheet]').forEach(btn => {
+          btn.addEventListener('click', () => closeSheet(btn.getAttribute('data-close-sheet')));
+        });
+        ['rgxCacheModal','rgxRequestModal','rgxShareModal','rgxAboutModal'].forEach(id => {
+          const modal = document.getElementById(id);
+          if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) closeSheet(id); });
+        });
+
+        // 1. Check for Updates
+        document.getElementById('menuCheckUpdateBtn')?.addEventListener('click', async () => {
+          const icon = document.getElementById('menuUpdateIcon');
+          const sub = document.getElementById('menuUpdateSub');
+          if (icon) icon.classList.add('rgx-spin-anim');
+          if (sub) sub.textContent = 'Checking GitHub...';
+          try {
+            await checkForUiUpdate(true);
+          } finally {
+            setTimeout(() => { if (icon) icon.classList.remove('rgx-spin-anim'); }, 600);
+          }
+        });
+        document.getElementById('aboutCheckUpdateBtn')?.addEventListener('click', () => {
+          closeSheet('rgxAboutModal');
+          checkForUiUpdate(true);
+        });
+
+        // 2. Clear Cache
+        document.getElementById('menuClearCacheBtn')?.addEventListener('click', () => openSheet('rgxCacheModal'));
+        document.getElementById('confirmClearCacheBtn')?.addEventListener('click', async () => {
+          const raw = localStorage.getItem('rgx_wallpapers_cache') || '';
+          const freed = formatBytes(raw.length * 2);
+          localStorage.removeItem('rgx_wallpapers_cache');
+          if (window.caches && caches.keys) {
+            try {
+              const keys = await caches.keys();
+              await Promise.all(keys.map(k => caches.delete(k)));
+            } catch (e) {}
+          }
+          closeSheet('rgxCacheModal');
+          showToast(`Cache cleared (${freed}) — refreshing...`);
+          updateCacheSummary();
+          try { await loadRemoteWallpapers(); } catch (e) {}
+          updateCacheSummary();
+        });
+
+        // 3. Request Wallpaper
+        document.getElementById('menuRequestWpBtn')?.addEventListener('click', () => openSheet('rgxRequestModal'));
+        ['reqCategoryChips', 'reqStyleChips'].forEach(groupId => {
+          const grp = document.getElementById(groupId);
+          if (!grp) return;
+          grp.addEventListener('click', (e) => {
+            const chip = e.target.closest('.rgx-chip');
+            if (!chip) return;
+            grp.querySelectorAll('.rgx-chip').forEach(c => c.classList.remove('is-active'));
+            chip.classList.add('is-active');
+          });
+        });
+
+        function buildRequestPayload() {
+          const name = (document.getElementById('reqWpName')?.value || '').trim();
+          const cat = document.querySelector('#reqCategoryChips .is-active')?.getAttribute('data-val') || 'Anime';
+          const style = document.querySelector('#reqStyleChips .is-active')?.getAttribute('data-val') || '4K Dark AMOLED';
+          const notes = (document.getElementById('reqWpNotes')?.value || '').trim();
+          const title = `[Wallpaper Request] ${name || cat + ' Pack'} (${cat})`;
+          const body = `**Wallpaper / Subject:** ${name || 'Surprise me!'}\n**Category:** ${cat}\n**Style:** ${style}\n**Notes:** ${notes || 'None'}\n\n*Sent from RG X App v${RGX_APP_VERSION}*`;
+          return { name, title, body };
+        }
+
+        document.getElementById('sendReqGithubBtn')?.addEventListener('click', () => {
+          const { name, title, body } = buildRequestPayload();
+          if (!name) {
+            showToast('Enter a wallpaper name first!');
+            document.getElementById('reqWpName')?.focus();
+            return;
+          }
+          const issueUrl = `${REPO_URL}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+          window.open(issueUrl, '_blank', 'noopener');
+          closeSheet('rgxRequestModal');
+          showToast('Opening request form...');
+        });
+        document.getElementById('copyReqTextBtn')?.addEventListener('click', () => {
+          const { title, body } = buildRequestPayload();
+          copyText(`${title}\n\n${body.replace(/\*\*/g, '')}`, 'Request copied!');
+        });
+
+        // 4. Share RG X
+        document.getElementById('menuShareBtn')?.addEventListener('click', () => openSheet('rgxShareModal'));
+        document.getElementById('shareNativeBtn')?.addEventListener('click', async () => {
+          const shareData = {
+            title: 'RG X Wallpaper',
+            text: `Check out RG X — crisp 4K AMOLED wallpapers with smooth 90fps scrolling!`,
+            url: APK_URL
+          };
+          if (navigator.share) {
+            try { await navigator.share(shareData); return; } catch (e) {}
+          }
+          copyText(`${shareData.text} ${APK_URL}`, 'Share link copied!');
+        });
+        document.getElementById('copyApkLinkBtn')?.addEventListener('click', () => copyText(APK_URL, 'APK link copied!'));
+        document.getElementById('copyWebLinkBtn')?.addEventListener('click', () => copyText(WEB_URL, 'Web app link copied!'));
+
+        // 5. About & Privacy
+        document.getElementById('menuAboutBtn')?.addEventListener('click', () => openSheet('rgxAboutModal'));
+
+        // Initial subtitle sync
+        updateCacheSummary();
+      })();
       document.getElementById('closeGeneratorBtn').addEventListener('click', () => { gm.classList.add('hidden'); gm.classList.remove('flex'); });
       ['genColor1', 'genColor2', 'genColor3'].forEach(id => document.getElementById(id).addEventListener('input', renderGeneratorCanvas));
       document.getElementById('genRandomBtn').addEventListener('click', () => {
