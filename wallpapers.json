@@ -170,6 +170,23 @@
     "src": "Anime/akazaa love .jpg"
   },
   {
+    "id": "wp_anime_azure_flame_exorcist_2k_webp",
+    "title": "Azure Flame Exorcist 2K",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/azure flame exorcist 2k.webp"
+  },
+  {
     "id": "wp_anime_baby_nazuko_jpg",
     "title": "Baby Nazuko",
     "category": "Anime",
@@ -202,6 +219,23 @@
       "hd"
     ],
     "src": "Anime/blazing shinobi 2k.webp"
+  },
+  {
+    "id": "wp_anime_cosmic_bald_hero_2k_webp",
+    "title": "Cosmic Bald Hero 2K",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/cosmic bald hero 2k.webp"
   },
   {
     "id": "wp_anime_crimson_alchemist_2k_webp",
@@ -238,6 +272,40 @@
     "src": "Anime/crimson demon king 2k.webp"
   },
   {
+    "id": "wp_anime_crimson_dragon_slayer_2k_webp",
+    "title": "Crimson Dragon Slayer 2K",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/crimson dragon slayer 2k.webp"
+  },
+  {
+    "id": "wp_anime_crimson_eyes_mastermind_2k_webp",
+    "title": "Crimson Eyes Mastermind 2K",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/crimson eyes mastermind 2k.webp"
+  },
+  {
     "id": "wp_anime_crimson_katana_hunter_2k_webp",
     "title": "Crimson Katana Hunter 2K",
     "category": "Anime",
@@ -255,6 +323,23 @@
     "src": "Anime/crimson katana hunter 2k.webp"
   },
   {
+    "id": "wp_anime_crimson_mecha_pilot_2k_webp",
+    "title": "Crimson Mecha Pilot 2K",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/crimson mecha pilot 2k.webp"
+  },
+  {
     "id": "wp_anime_crimson_moon_ninja_2k_webp",
     "title": "Crimson Moon Ninja 2K",
     "category": "Anime",
@@ -270,6 +355,57 @@
       "hd"
     ],
     "src": "Anime/crimson moon ninja 2k.webp"
+  },
+  {
+    "id": "wp_anime_crimson_moon_samurai_2k_webp",
+    "title": "Crimson Moon Samurai 2K",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/crimson moon samurai 2k.webp"
+  },
+  {
+    "id": "wp_anime_crimson_saiyan_prince_2k_webp",
+    "title": "Crimson Saiyan Prince 2K",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/crimson saiyan prince 2k.webp"
+  },
+  {
+    "id": "wp_anime_crimson_vampire_lord_2k_webp",
+    "title": "Crimson Vampire Lord 2K",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/crimson vampire lord 2k.webp"
   },
   {
     "id": "wp_anime_crystal_ice_mage_2k_webp",
@@ -306,6 +442,40 @@
     "src": "Anime/cute zanuko.jpg"
   },
   {
+    "id": "wp_anime_dark_notebook_strategist_2k_webp",
+    "title": "Dark Notebook Strategist 2K",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/dark notebook strategist 2k.webp"
+  },
+  {
+    "id": "wp_anime_dark_reaper_magician_2k_webp",
+    "title": "Dark Reaper Magician 2K",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/dark reaper magician 2k.webp"
+  },
+  {
     "id": "wp_anime_davil_nazuko_jpg",
     "title": "Davil Nazuko",
     "category": "Anime",
@@ -338,6 +508,23 @@
       "hd"
     ],
     "src": "Anime/dual blade swordsman 2k.webp"
+  },
+  {
+    "id": "wp_anime_emerald_hunter_2k_webp",
+    "title": "Emerald Hunter 2K",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/emerald hunter 2k.webp"
   },
   {
     "id": "wp_anime_emerald_samurai_2k_webp",
@@ -374,6 +561,23 @@
     "src": "Anime/emerald spark hero 2k.webp"
   },
   {
+    "id": "wp_anime_emerald_wind_hashira_2k_webp",
+    "title": "Emerald Wind Hashira 2K",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/emerald wind hashira 2k.webp"
+  },
+  {
     "id": "wp_anime_explosion_rival_2k_webp",
     "title": "Explosion Rival 2K",
     "category": "Anime",
@@ -406,6 +610,23 @@
       "hd"
     ],
     "src": "Anime/fire tanjiro.jpg"
+  },
+  {
+    "id": "wp_anime_flame_fist_brother_2k_webp",
+    "title": "Flame Fist Brother 2K",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/flame fist brother 2k.webp"
   },
   {
     "id": "wp_anime_flame_pillar_captain_2k_webp",
@@ -476,6 +697,57 @@
     "src": "Anime/frost fire prince 2k.webp"
   },
   {
+    "id": "wp_anime_ghost_ninja_2k_webp",
+    "title": "Ghost Ninja 2K",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/ghost ninja 2k.webp"
+  },
+  {
+    "id": "wp_anime_golden_chef_kicker_2k_webp",
+    "title": "Golden Chef Kicker 2K",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/golden chef kicker 2k.webp"
+  },
+  {
+    "id": "wp_anime_golden_cyborg_fighter_2k_webp",
+    "title": "Golden Cyborg Fighter 2K",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/golden cyborg fighter 2k.webp"
+  },
+  {
     "id": "wp_anime_hollow_reaper_2k_webp",
     "title": "Hollow Reaper 2K",
     "category": "Anime",
@@ -508,6 +780,23 @@
       "hd"
     ],
     "src": "Anime/lighting zanitsu.jpg"
+  },
+  {
+    "id": "wp_anime_lightning_assassin_2k_webp",
+    "title": "Lightning Assassin 2K",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/lightning assassin 2k.webp"
   },
   {
     "id": "wp_anime_lightning_ronin_2k_webp",
@@ -561,6 +850,23 @@
     "src": "Anime/maskless inosuke.jpg"
   },
   {
+    "id": "wp_anime_moonlit_butterfly_swordswoman_2k_webp",
+    "title": "Moonlit Butterfly Swordswoman 2K",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/moonlit butterfly swordswoman 2k.webp"
+  },
+  {
     "id": "wp_anime_nazuko_2k_jpg",
     "title": "Nazuko 2K",
     "category": "Anime",
@@ -595,6 +901,74 @@
     "src": "Anime/nazuko 4k.jpg"
   },
   {
+    "id": "wp_anime_neon_cyber_runner_2k_webp",
+    "title": "Neon Cyber Runner 2K",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/neon cyber runner 2k.webp"
+  },
+  {
+    "id": "wp_anime_obsidian_assassin_2k_webp",
+    "title": "Obsidian Assassin 2K",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/obsidian assassin 2k.webp"
+  },
+  {
+    "id": "wp_anime_obsidian_crow_captain_2k_webp",
+    "title": "Obsidian Crow Captain 2K",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/obsidian crow captain 2k.webp"
+  },
+  {
+    "id": "wp_anime_obsidian_knight_2k_webp",
+    "title": "Obsidian Knight 2K",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/obsidian knight 2k.webp"
+  },
+  {
     "id": "wp_anime_obsidian_mage_2k_webp",
     "title": "Obsidian Mage 2K",
     "category": "Anime",
@@ -627,6 +1001,23 @@
       "hd"
     ],
     "src": "Anime/ocean pirate 2k.webp"
+  },
+  {
+    "id": "wp_anime_orange_chain_assassin_2k_webp",
+    "title": "Orange Chain Assassin 2K",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/orange chain assassin 2k.webp"
   },
   {
     "id": "wp_anime_pink_brawler_2k_webp",
@@ -833,6 +1224,23 @@
     "src": "Anime/sand lord 2k.webp"
   },
   {
+    "id": "wp_anime_shadow_army_emperor_2k_webp",
+    "title": "Shadow Army Emperor 2K",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/shadow army emperor 2k.webp"
+  },
+  {
     "id": "wp_anime_shadow_monarch_2k_webp",
     "title": "Shadow Monarch 2K",
     "category": "Anime",
@@ -884,6 +1292,40 @@
     "src": "Anime/silver copy ninja 2k.webp"
   },
   {
+    "id": "wp_anime_silver_exorcist_2k_webp",
+    "title": "Silver Exorcist 2K",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/silver exorcist 2k.webp"
+  },
+  {
+    "id": "wp_anime_silver_ronin_drifter_2k_webp",
+    "title": "Silver Ronin Drifter 2K",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/silver ronin drifter 2k.webp"
+  },
+  {
     "id": "wp_anime_silver_sorcerer_2k_webp",
     "title": "Silver Sorcerer 2K",
     "category": "Anime",
@@ -899,6 +1341,57 @@
       "hd"
     ],
     "src": "Anime/silver sorcerer 2k.webp"
+  },
+  {
+    "id": "wp_anime_six_eyes_awakened_2k_webp",
+    "title": "Six Eyes Awakened 2K",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/six eyes awakened 2k.webp"
+  },
+  {
+    "id": "wp_anime_starlight_sorceress_2k_webp",
+    "title": "Starlight Sorceress 2K",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/starlight sorceress 2k.webp"
+  },
+  {
+    "id": "wp_anime_surgeon_of_fate_2k_webp",
+    "title": "Surgeon Of Fate 2K",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/surgeon of fate 2k.webp"
   },
   {
     "id": "wp_anime_tanjiro_female_v_jpg",
@@ -1069,6 +1562,23 @@
       "hd"
     ],
     "src": "Anime/white mask reaper 2k.webp"
+  },
+  {
+    "id": "wp_anime_yellow_flash_2k_webp",
+    "title": "Yellow Flash 2K",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/yellow flash 2k.webp"
   },
   {
     "id": "wp_space_alien_crystal_canyon_jpg",
