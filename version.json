@@ -1,4 +1,4 @@
 {
-  "version": "9.9",
-  "notes": "Added smart Android back button handling: closes open wallpaper preview, sheets, menu, search, and category pages instead of exiting, plus double-back-to-exit on Home."
+  "version": "9.9.1",
+  "notes": "Fixed Android WebView back button exiting immediately by using user-activation hash history guards (#rgx-home / #rgx-view), overlay MutationObserver, and popstate+hashchange debounce."
 }

@@ -2415,7 +2415,7 @@
     }
 
 
-    const RGX_APP_VERSION = '9.9';
+    const RGX_APP_VERSION = '9.9.1';
 
     function compareVersions(a, b) {
       const pa = String(a || '0').split('.').map(Number);
@@ -3285,20 +3285,75 @@
     if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {})); }
   })();
   
-    // === v9.9 Smart Android Back Button & Double-Back-to-Exit ===
+    // === v9.9.1 Smart Android Back Button (User-Activation Hash Guard + Double-Back Exit) ===
     (function setupSmartBackButton() {
       let lastBackTime = 0;
+      let lastEventAt = 0;
       let allowExit = false;
+      let hasUserGesture = false;
+      let guardArmed = false;
+
+      const BASE_URL = window.location.href.split('#')[0];
+      const GUARD_HASH = '#rgx-home';
+      const VIEW_HASH = '#rgx-view';
+
+      const OVERLAY_IDS = [
+        'rgxMenuPopover',
+        'rgxCacheModal',
+        'rgxRequestModal',
+        'rgxShareModal',
+        'rgxAboutModal',
+        'applyModal',
+        'studioEditSheet',
+        'previewModal',
+        'searchPage',
+        'generatorModal',
+        'categoryPage',
+        'downloadsPage'
+      ];
 
       function isVisible(id) {
         const el = document.getElementById(id);
         return !!(el && !el.classList.contains('hidden'));
       }
 
+      function hasAnyOverlayOpen() {
+        const menuPop = document.getElementById('rgxMenuPopover');
+        if (menuPop && menuPop.classList.contains('is-open')) return true;
+        for (const id of OVERLAY_IDS) {
+          if (id !== 'rgxMenuPopover' && isVisible(id)) return true;
+        }
+        return (typeof state !== 'undefined' && state.tab && state.tab !== 'home');
+      }
+
       function clickIfExists(id) {
         const el = document.getElementById(id);
         if (el) { el.click(); return true; }
         return false;
+      }
+
+      function pushSafe(hash, tag) {
+        if (allowExit) return;
+        try {
+          window.history.pushState({ rgxGuard: tag }, '', BASE_URL + hash);
+          guardArmed = true;
+        } catch (e) {}
+      }
+
+      function armGuardFromGesture() {
+        if (allowExit) return;
+        hasUserGesture = true;
+        const h = window.location.hash;
+        if (!guardArmed || (h !== GUARD_HASH && h !== VIEW_HASH)) {
+          pushSafe(hasAnyOverlayOpen() ? VIEW_HASH : GUARD_HASH, 'home');
+        }
+      }
+
+      function syncOverlayHistory() {
+        if (allowExit || !hasUserGesture) return;
+        if (hasAnyOverlayOpen() && window.location.hash !== VIEW_HASH) {
+          pushSafe(VIEW_HASH, 'view');
+        }
       }
 
       function handleBackPress() {
@@ -3355,7 +3410,20 @@
           if (capApp && typeof capApp.exitApp === 'function') {
             capApp.exitApp();
           } else {
-            window.history.back();
+            // Step out of our hash guard entries cleanly
+            try {
+              const h = window.location.hash;
+              if (h === VIEW_HASH) {
+                window.history.go(-2);
+              } else {
+                window.history.back();
+              }
+              setTimeout(() => {
+                if (window.location.hash === GUARD_HASH || window.location.hash === VIEW_HASH) {
+                  window.history.back();
+                }
+              }, 80);
+            } catch (e) {}
           }
           return true;
         }
@@ -3366,17 +3434,52 @@
         return false;
       }
 
-      // Guard history stack for hardware/gesture back button in Android WebView
+      // Expose hook for future native MainActivity.onBackPressed() bridge
+      window.__rgxHandleBack = handleBackPress;
+
+      function onHistoryBack() {
+        if (allowExit) return;
+        const now = Date.now();
+        // Prevent double-fire when WebView dispatches both popstate & hashchange
+        if (now - lastEventAt < 220) return;
+        lastEventAt = now;
+
+        handleBackPress();
+
+        if (!allowExit) {
+          // Re-arm guard entry so next back press is also caught
+          setTimeout(() => {
+            if (!allowExit) {
+              pushSafe(hasAnyOverlayOpen() ? VIEW_HASH : GUARD_HASH, hasAnyOverlayOpen() ? 'view' : 'home');
+            }
+          }, 0);
+        }
+      }
+
+      // Arm hash-based history guard on REAL user activation (fixes Chromium intervention)
+      document.addEventListener('pointerdown', armGuardFromGesture, { capture: true, passive: true });
+      document.addEventListener('touchstart', armGuardFromGesture, { capture: true, passive: true });
+      document.addEventListener('click', () => {
+        armGuardFromGesture();
+        setTimeout(syncOverlayHistory, 40);
+      }, { capture: true, passive: true });
+
+      // Watch overlay open/close class changes to push #rgx-view whenever a page/sheet opens
       try {
-        window.history.pushState({ rgxGuard: 1 }, '', window.location.href);
-        window.addEventListener('popstate', () => {
-          if (allowExit) return;
-          handleBackPress();
-          if (!allowExit) {
-            try { window.history.pushState({ rgxGuard: 1 }, '', window.location.href); } catch (e) {}
-          }
+        const obs = new MutationObserver(() => syncOverlayHistory());
+        OVERLAY_IDS.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) obs.observe(el, { attributes: true, attributeFilter: ['class'] });
         });
       } catch (e) {}
+
+      // Listen for both popstate and hashchange for max Android WebView compatibility
+      window.addEventListener('popstate', onHistoryBack);
+      window.addEventListener('hashchange', () => {
+        if (window.location.hash === '' || window.location.hash === '#') {
+          onHistoryBack();
+        }
+      });
 
       // Also hook Capacitor App plugin backButton if available in native shell
       try {
