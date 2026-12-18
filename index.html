@@ -48,7 +48,7 @@
     };
   </script>
   <style>
-    html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+    html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
     body {
       font-family: 'Inter', system-ui, sans-serif;
       background-color: #000000;
@@ -61,29 +61,29 @@
     /* Makhan Frosted Glass Tokens */
     .glass-surface {
       background: rgba(18, 20, 28, 0.58);
-      backdrop-filter: blur(22px) saturate(180%);
-      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      backdrop-filter: blur(12px) saturate(150%);
+      -webkit-backdrop-filter: blur(12px) saturate(150%);
       border: 1px solid rgba(255, 255, 255, 0.14);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 12px 32px rgba(0, 0, 0, 0.55);
     }
     .glass-btn {
       background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(16px) saturate(160%);
-      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      backdrop-filter: blur(10px) saturate(140%);
+      -webkit-backdrop-filter: blur(10px) saturate(140%);
       border: 1px solid rgba(255, 255, 255, 0.15);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
     .glass-search-bar {
       background: linear-gradient(135deg, rgba(255, 255, 255, 0.09), rgba(139, 92, 246, 0.08));
-      backdrop-filter: blur(20px) saturate(175%);
-      -webkit-backdrop-filter: blur(20px) saturate(175%);
+      backdrop-filter: blur(10px) saturate(145%);
+      -webkit-backdrop-filter: blur(10px) saturate(145%);
       border: 1px solid rgba(255, 255, 255, 0.16);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 8px 24px rgba(0, 0, 0, 0.35);
     }
     .glass-pill-active {
       background: linear-gradient(135deg, rgba(139, 92, 246, 0.45), rgba(6, 182, 212, 0.35));
-      backdrop-filter: blur(16px) saturate(180%);
-      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      backdrop-filter: blur(10px) saturate(145%);
+      -webkit-backdrop-filter: blur(10px) saturate(145%);
       border: 1px solid rgba(196, 181, 253, 0.65);
       box-shadow: 0 0 18px rgba(139, 92, 246, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
       color: #ffffff;
@@ -162,8 +162,8 @@
     }
     .ptr-orb {
       background: linear-gradient(145deg, rgba(255,255,255,0.16), rgba(139,92,246,0.16) 55%, rgba(6,182,212,0.14));
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      backdrop-filter: blur(12px) saturate(150%);
+      -webkit-backdrop-filter: blur(12px) saturate(150%);
       border: 1px solid rgba(255,255,255,0.26);
       box-shadow: 0 10px 30px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.28);
       transition: box-shadow 0.45s ease, border-color 0.45s ease;
@@ -196,8 +196,8 @@
     }
     .glass-edit-sheet {
       background: linear-gradient(165deg, rgba(24, 22, 38, 0.72), rgba(10, 10, 18, 0.86));
-      backdrop-filter: blur(28px) saturate(190%);
-      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      backdrop-filter: blur(14px) saturate(150%);
+      -webkit-backdrop-filter: blur(14px) saturate(150%);
       border: 1px solid rgba(255, 255, 255, 0.18);
       box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.22);
       animation: fadeUp 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -234,8 +234,8 @@
     .rgx-update-glass {
       position: relative;
       background: linear-gradient(165deg, rgba(255, 255, 255, 0.09) 0%, rgba(30, 28, 42, 0.16) 45%, rgba(12, 12, 20, 0.22) 100%);
-      backdrop-filter: blur(46px) saturate(230%) brightness(1.10);
-      -webkit-backdrop-filter: blur(46px) saturate(230%) brightness(1.10);
+      backdrop-filter: blur(16px) saturate(165%) brightness(1.06);
+      -webkit-backdrop-filter: blur(16px) saturate(165%) brightness(1.06);
       border: 1px solid rgba(255, 255, 255, 0.28);
       box-shadow:
         0 32px 72px rgba(0, 0, 0, 0.52),
@@ -255,16 +255,16 @@
                   radial-gradient(ellipse at 85% 100%, rgba(139,92,246,0.16), transparent 50%);
     }
     .cat-btn {
-      will-change: transform, opacity, filter;
-      transition: transform 0.28s ease-out, opacity 0.30s ease-out, filter 0.30s ease-out;
+      will-change: transform, opacity;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.20s ease-out;
     }
     .cat-btn-all-pinned {
       position: sticky;
       left: 0;
       z-index: 4;
       background: linear-gradient(135deg, rgba(139, 92, 246, 0.72), rgba(6, 182, 212, 0.56)) !important;
-      backdrop-filter: blur(20px) saturate(200%);
-      -webkit-backdrop-filter: blur(20px) saturate(200%);
+      backdrop-filter: blur(10px) saturate(150%);
+      -webkit-backdrop-filter: blur(10px) saturate(150%);
     }
     .cat-btn-tuck {
       position: relative;
@@ -285,24 +285,17 @@
       inset: 0;
       display: block;
     }
-    .rgx-prog-blur .b1 {
-      backdrop-filter: blur(2px);
-      -webkit-backdrop-filter: blur(2px);
-      mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.65) 58%, rgba(0,0,0,0) 100%);
-      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.65) 58%, rgba(0,0,0,0) 100%);
-    }
+    .rgx-prog-blur .b1,
     .rgx-prog-blur .b2 {
-      backdrop-filter: blur(6px) saturate(135%);
-      -webkit-backdrop-filter: blur(6px) saturate(135%);
-      mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.75) 42%, rgba(0,0,0,0) 78%);
-      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.75) 42%, rgba(0,0,0,0) 78%);
+      display: none;
     }
     .rgx-prog-blur .b3 {
-      backdrop-filter: blur(12px) saturate(155%);
-      -webkit-backdrop-filter: blur(12px) saturate(155%);
-      background: linear-gradient(to bottom, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0.16) 46%, rgba(0,0,0,0) 100%);
-      mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.75) 30%, rgba(0,0,0,0) 64%);
-      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.75) 30%, rgba(0,0,0,0) 64%);
+      backdrop-filter: blur(10px) saturate(135%);
+      -webkit-backdrop-filter: blur(10px) saturate(135%);
+      background: linear-gradient(to bottom, rgba(0,0,0,0.58) 0%, rgba(0,0,0,0.22) 52%, rgba(0,0,0,0) 100%);
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.55) 44%, rgba(0,0,0,0) 82%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.55) 44%, rgba(0,0,0,0) 82%);
+      transform: translate3d(0, 0, 0);
     }
     /* Smooth Pixel-Accurate Search Pill -> Exact 36x36 Menu-Matching Circle */
     #openSearchBarBtn {
@@ -321,14 +314,14 @@
       background: rgba(255, 255, 255, 0.08) !important;
       border: 1px solid rgba(255, 255, 255, 0.16) !important;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 8px 20px rgba(0, 0, 0, 0.35) !important;
-      backdrop-filter: blur(18px) saturate(180%);
-      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      backdrop-filter: blur(10px) saturate(145%);
+      -webkit-backdrop-filter: blur(10px) saturate(145%);
     }
     #searchBarLabel {
       display: inline-block;
       overflow: hidden;
       white-space: nowrap;
-      transition: opacity 0.25s ease, filter 0.25s ease;
+      transition: opacity 0.18s ease;
     }
     .rgx-update-banner {
       background: radial-gradient(circle at 22% 50%, rgba(139,92,246,0.38), transparent 55%),
@@ -417,6 +410,36 @@
       animation: rgxSpinOnce 0.75s linear infinite;
     }
 
+
+    /* === v9.9.2 Smoothness & Crisp Touch Response Polish === */
+    button, a, [role="button"], .cat-btn, .rgx-wp-card, .rgx-menu-item, .rgx-share-btn {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    button:active, .cat-btn:active, .rgx-menu-item:active, .rgx-share-btn:active {
+      transform: scale(0.95) translateZ(0);
+      transition-duration: 70ms !important;
+    }
+    .rgx-wp-card {
+      transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.12s ease;
+    }
+    .rgx-wp-card:active {
+      transform: scale(0.97) translateZ(0);
+      opacity: 0.92;
+    }
+    #galleryGrid, #categoryGrid, #downloadsGrid, #searchResultsGrid {
+      transform: translate3d(0, 0, 0);
+    }
+    #openSearchBarBtn {
+      will-change: width, padding;
+    }
+    #categoryBar {
+      -webkit-overflow-scrolling: touch;
+      scroll-behavior: auto;
+      overscroll-behavior-x: contain;
+    }
   </style>
 </head>
 <body class="relative min-h-screen bg-black text-zinc-100 antialiased pb-28 overflow-x-hidden selection:bg-violet-500/30">
@@ -2415,7 +2438,7 @@
     }
 
 
-    const RGX_APP_VERSION = '9.9.1';
+    const RGX_APP_VERSION = '9.9.2';
 
     function compareVersions(a, b) {
       const pa = String(a || '0').split('.').map(Number);
@@ -3342,11 +3365,12 @@
 
       function armGuardFromGesture() {
         if (allowExit) return;
-        hasUserGesture = true;
-        const h = window.location.hash;
-        if (!guardArmed || (h !== GUARD_HASH && h !== VIEW_HASH)) {
-          pushSafe(hasAnyOverlayOpen() ? VIEW_HASH : GUARD_HASH, 'home');
+        if (guardArmed) {
+          const h = window.location.hash;
+          if (h === GUARD_HASH || h === VIEW_HASH) return;
         }
+        hasUserGesture = true;
+        pushSafe(hasAnyOverlayOpen() ? VIEW_HASH : GUARD_HASH, 'home');
       }
 
       function syncOverlayHistory() {

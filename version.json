@@ -1,4 +1,4 @@
 {
-  "version": "9.9.1",
-  "notes": "Fixed Android WebView back button exiting immediately by using user-activation hash history guards (#rgx-home / #rgx-view), overlay MutationObserver, and popstate+hashchange debounce."
+  "version": "9.9.2",
+  "notes": "Performance & touch polish: optimized GPU backdrop-filter layers, removed animated filter repaints and stacked top blur passes, added instant touch-action: manipulation and crisp tactile press feedback."
 }
