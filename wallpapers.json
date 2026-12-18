@@ -17,6 +17,23 @@
     "src": "Anime/3 side tanjiro.jpg"
   },
   {
+    "id": "wp_anime_ace_sunny_shore_webp",
+    "title": "Ace Sunny Shore",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Ace_Sunny_Shore.webp"
+  },
+  {
     "id": "wp_anime_asuna_floating_castle_webp",
     "title": "Asuna Floating Castle",
     "category": "Anime",
@@ -34,6 +51,23 @@
     "src": "Anime/Asuna_Floating_Castle.webp"
   },
   {
+    "id": "wp_anime_bakugo_golden_rooftop_webp",
+    "title": "Bakugo Golden Rooftop",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Bakugo_Golden_Rooftop.webp"
+  },
+  {
     "id": "wp_anime_boa_hancock_royal_balcony_webp",
     "title": "Boa Hancock Royal Balcony",
     "category": "Anime",
@@ -49,6 +83,23 @@
       "hd"
     ],
     "src": "Anime/Boa_Hancock_Royal_Balcony.webp"
+  },
+  {
+    "id": "wp_anime_cha_haein_golden_city_webp",
+    "title": "Cha Haein Golden City",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Cha_HaeIn_Golden_City.webp"
   },
   {
     "id": "wp_anime_deku_clear_sky_webp",
@@ -102,6 +153,91 @@
     "src": "Anime/Doma upper rank 2 .jpg"
   },
   {
+    "id": "wp_anime_emilia_snow_sunbeams_webp",
+    "title": "Emilia Snow Sunbeams",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Emilia_Snow_Sunbeams.webp"
+  },
+  {
+    "id": "wp_anime_eren_freedom_sky_webp",
+    "title": "Eren Freedom Sky",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Eren_Freedom_Sky.webp"
+  },
+  {
+    "id": "wp_anime_erza_scarlet_sky_webp",
+    "title": "Erza Scarlet Sky",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Erza_Scarlet_Sky.webp"
+  },
+  {
+    "id": "wp_anime_frieren_flower_sky_webp",
+    "title": "Frieren Flower Sky",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Frieren_Flower_Sky.webp"
+  },
+  {
+    "id": "wp_anime_giyu_blue_river_webp",
+    "title": "Giyu Blue River",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Giyu_Blue_River.webp"
+  },
+  {
     "id": "wp_anime_gojo_daylight_sky_webp",
     "title": "Gojo Daylight Sky",
     "category": "Anime",
@@ -153,6 +289,23 @@
     "src": "Anime/Hinata_Cherry_Blossom.webp"
   },
   {
+    "id": "wp_anime_historia_sunlit_field_webp",
+    "title": "Historia Sunlit Field",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Historia_Sunlit_Field.webp"
+  },
+  {
     "id": "wp_anime_ichigo_sunset_city_webp",
     "title": "Ichigo Sunset City",
     "category": "Anime",
@@ -170,6 +323,57 @@
     "src": "Anime/Ichigo_Sunset_City.webp"
   },
   {
+    "id": "wp_anime_inosuke_bamboo_morning_webp",
+    "title": "Inosuke Bamboo Morning",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Inosuke_Bamboo_Morning.webp"
+  },
+  {
+    "id": "wp_anime_itachi_red_maple_webp",
+    "title": "Itachi Red Maple",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Itachi_Red_Maple.webp"
+  },
+  {
+    "id": "wp_anime_kaguya_golden_balcony_webp",
+    "title": "Kaguya Golden Balcony",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Kaguya_Golden_Balcony.webp"
+  },
+  {
     "id": "wp_anime_kakashi_forest_sunlight_webp",
     "title": "Kakashi Forest Sunlight",
     "category": "Anime",
@@ -185,6 +389,40 @@
       "hd"
     ],
     "src": "Anime/Kakashi_Forest_Sunlight.webp"
+  },
+  {
+    "id": "wp_anime_kanao_flower_garden_webp",
+    "title": "Kanao Flower Garden",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Kanao_Flower_Garden.webp"
+  },
+  {
+    "id": "wp_anime_killua_blue_sky_webp",
+    "title": "Killua Blue Sky",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Killua_Blue_Sky.webp"
   },
   {
     "id": "wp_anime_kokushibo_jpg",
@@ -255,6 +493,23 @@
     "src": "Anime/Little nazuko.jpg"
   },
   {
+    "id": "wp_anime_lucy_sky_balcony_webp",
+    "title": "Lucy Sky Balcony",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Lucy_Sky_Balcony.webp"
+  },
+  {
     "id": "wp_anime_luffy_sunny_ocean_webp",
     "title": "Luffy Sunny Ocean",
     "category": "Anime",
@@ -270,6 +525,40 @@
       "hd"
     ],
     "src": "Anime/Luffy_Sunny_Ocean.webp"
+  },
+  {
+    "id": "wp_anime_maki_golden_courtyard_webp",
+    "title": "Maki Golden Courtyard",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Maki_Golden_Courtyard.webp"
+  },
+  {
+    "id": "wp_anime_makima_city_sunset_webp",
+    "title": "Makima City Sunset",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Makima_City_Sunset.webp"
   },
   {
     "id": "wp_anime_mikasa_golden_meadow_webp",
@@ -357,6 +646,23 @@
     "src": "Anime/Naruto_Golden_Sky.webp"
   },
   {
+    "id": "wp_anime_natsu_mountain_sky_webp",
+    "title": "Natsu Mountain Sky",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Natsu_Mountain_Sky.webp"
+  },
+  {
     "id": "wp_anime_nezuko_bamboo_sunlight_webp",
     "title": "Nezuko Bamboo Sunlight",
     "category": "Anime",
@@ -408,6 +714,57 @@
     "src": "Anime/Nobara_Tokyo_Daylight.webp"
   },
   {
+    "id": "wp_anime_ochaco_cherry_rooftop_webp",
+    "title": "Ochaco Cherry Rooftop",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Ochaco_Cherry_Rooftop.webp"
+  },
+  {
+    "id": "wp_anime_orihime_sakura_daylight_webp",
+    "title": "Orihime Sakura Daylight",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Orihime_Sakura_Daylight.webp"
+  },
+  {
+    "id": "wp_anime_power_sunny_street_webp",
+    "title": "Power Sunny Street",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Power_Sunny_Street.webp"
+  },
+  {
     "id": "wp_anime_rem_flower_field_webp",
     "title": "Rem Flower Field",
     "category": "Anime",
@@ -425,6 +782,23 @@
     "src": "Anime/Rem_Flower_Field.webp"
   },
   {
+    "id": "wp_anime_rengoku_morning_sun_webp",
+    "title": "Rengoku Morning Sun",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Rengoku_Morning_Sun.webp"
+  },
+  {
     "id": "wp_anime_rukia_snow_morning_webp",
     "title": "Rukia Snow Morning",
     "category": "Anime",
@@ -440,6 +814,23 @@
       "hd"
     ],
     "src": "Anime/Rukia_Snow_Morning.webp"
+  },
+  {
+    "id": "wp_anime_saitama_sunny_city_webp",
+    "title": "Saitama Sunny City",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Saitama_Sunny_City.webp"
   },
   {
     "id": "wp_anime_sakura_spring_path_webp",
@@ -491,6 +882,23 @@
       "hd"
     ],
     "src": "Anime/Sasuke_Blue_Sky.webp"
+  },
+  {
+    "id": "wp_anime_shanks_sunset_ship_webp",
+    "title": "Shanks Sunset Ship",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Shanks_Sunset_Ship.webp"
   },
   {
     "id": "wp_anime_shinobu_kocho_jpg",
@@ -561,6 +969,40 @@
     "src": "Anime/Tanjiro_Sakura_Morning.webp"
   },
   {
+    "id": "wp_anime_todoroki_clear_sky_webp",
+    "title": "Todoroki Clear Sky",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Todoroki_Clear_Sky.webp"
+  },
+  {
+    "id": "wp_anime_trafalgar_law_harbor_webp",
+    "title": "Trafalgar Law Harbor",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Trafalgar_Law_Harbor.webp"
+  },
+  {
     "id": "wp_anime_tsunade_village_overlook_webp",
     "title": "Tsunade Village Overlook",
     "category": "Anime",
@@ -612,6 +1054,23 @@
     "src": "Anime/Wind x Sarpant hasirama .jpg"
   },
   {
+    "id": "wp_anime_yor_forger_park_breeze_webp",
+    "title": "Yor Forger Park Breeze",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Yor_Forger_Park_Breeze.webp"
+  },
+  {
     "id": "wp_anime_yoriichi_tsugikuni_jpg",
     "title": "Yoriichi Tsugikuni",
     "category": "Anime",
@@ -627,6 +1086,57 @@
       "hd"
     ],
     "src": "Anime/Yoriichi Tsugikuni.jpg"
+  },
+  {
+    "id": "wp_anime_yoruichi_sunset_roof_webp",
+    "title": "Yoruichi Sunset Roof",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Yoruichi_Sunset_Roof.webp"
+  },
+  {
+    "id": "wp_anime_yuji_daylight_street_webp",
+    "title": "Yuji Daylight Street",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Yuji_Daylight_Street.webp"
+  },
+  {
+    "id": "wp_anime_zenitsu_golden_field_webp",
+    "title": "Zenitsu Golden Field",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Zenitsu_Golden_Field.webp"
   },
   {
     "id": "wp_anime_zerotwo_sakura_wind_webp",
