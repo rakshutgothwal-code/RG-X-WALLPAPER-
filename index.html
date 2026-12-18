@@ -1056,7 +1056,7 @@
           <span class="text-[13.5px] font-semibold text-white">Check for Updates</span>
           <span id="menuUpdateDot" class="hidden h-2 w-2 rounded-full bg-pink-400 shadow-[0_0_8px_rgba(244,114,182,0.85)]"></span>
         </div>
-        <div id="menuUpdateSub" class="truncate text-[11px] text-white/65">Current: v9.8</div>
+        <div id="menuUpdateSub" class="truncate text-[11px] text-white/65">Current: v9.9</div>
       </div>
     </button>
 
@@ -1112,7 +1112,7 @@
       </div>
       <div class="min-w-0 flex-1">
         <div class="text-[13.5px] font-semibold text-white">About &amp; Privacy</div>
-        <div class="truncate text-[11px] text-white/65">v9.8 • Privacy &amp; Terms</div>
+        <div class="truncate text-[11px] text-white/65">v9.9 • Privacy &amp; Terms</div>
       </div>
     </button>
   </div>
@@ -1306,7 +1306,7 @@
           </div>
           <div>
             <h3 class="text-[15px] font-bold leading-tight">About &amp; Privacy</h3>
-            <p class="text-[11px] text-white/60">RG X Wallpaper • v9.8</p>
+            <p class="text-[11px] text-white/60">RG X Wallpaper • v9.9</p>
           </div>
         </div>
         <button type="button" data-close-sheet="rgxAboutModal" class="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-white/80 active:scale-95">
@@ -1320,7 +1320,7 @@
           <div class="text-[10px] text-white/55">Wallpapers</div>
         </div>
         <div class="rounded-2xl bg-white/[0.06] border border-white/12 py-2.5 px-1">
-          <div class="text-[15px] font-bold text-white">v9.8</div>
+          <div class="text-[15px] font-bold text-white">v9.9</div>
           <div class="text-[10px] text-white/55">UI Build</div>
         </div>
         <div class="rounded-2xl bg-white/[0.06] border border-white/12 py-2.5 px-1">
@@ -2415,7 +2415,7 @@
     }
 
 
-    const RGX_APP_VERSION = '9.8';
+    const RGX_APP_VERSION = '9.9';
 
     function compareVersions(a, b) {
       const pa = String(a || '0').split('.').map(Number);
@@ -3284,6 +3284,111 @@
     }
     if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {})); }
   })();
+  
+    // === v9.9 Smart Android Back Button & Double-Back-to-Exit ===
+    (function setupSmartBackButton() {
+      let lastBackTime = 0;
+      let allowExit = false;
+
+      function isVisible(id) {
+        const el = document.getElementById(id);
+        return !!(el && !el.classList.contains('hidden'));
+      }
+
+      function clickIfExists(id) {
+        const el = document.getElementById(id);
+        if (el) { el.click(); return true; }
+        return false;
+      }
+
+      function handleBackPress() {
+        // 1. Floating Glass Menu Popover
+        const menuPop = document.getElementById('rgxMenuPopover');
+        if (menuPop && menuPop.classList.contains('is-open')) {
+          document.getElementById('rgxMenuBackdrop')?.click();
+          return true;
+        }
+        // 2. Menu Sub-Sheets (Cache, Request, Share, About)
+        for (const id of ['rgxCacheModal', 'rgxRequestModal', 'rgxShareModal', 'rgxAboutModal']) {
+          if (isVisible(id)) {
+            const el = document.getElementById(id);
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+            document.body.classList.remove('overflow-hidden');
+            return true;
+          }
+        }
+        // 3. Apply Wallpaper Sheet
+        if (isVisible('applyModal')) {
+          return clickIfExists('closeApplyModalBtn');
+        }
+        // 4. Studio Glass Edit Sheet
+        if (isVisible('studioEditSheet')) {
+          return clickIfExists('closeEditSheetBtn');
+        }
+        // 5. Full Wallpaper Preview Modal
+        if (isVisible('previewModal')) {
+          return clickIfExists('closePreviewBtn');
+        }
+        // 6. Search Overlay
+        if (isVisible('searchPage')) {
+          return clickIfExists('closeSearchPageBtn');
+        }
+        // 7. Studio Generator Modal
+        if (isVisible('generatorModal')) {
+          return clickIfExists('closeGeneratorBtn');
+        }
+        // 8. Category Page
+        if (isVisible('categoryPage')) {
+          return clickIfExists('closeCategoryPageBtn');
+        }
+        // 9. Downloads Tab or Favorites / non-Home tab
+        if (isVisible('downloadsPage') || (typeof state !== 'undefined' && state.tab && state.tab !== 'home')) {
+          const homeBtn = document.querySelector('[data-nav="home"]');
+          if (homeBtn) { homeBtn.click(); return true; }
+        }
+        // 10. Home Page: Double-back within 2s to exit
+        const now = Date.now();
+        if (now - lastBackTime < 2000) {
+          allowExit = true;
+          const capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+          if (capApp && typeof capApp.exitApp === 'function') {
+            capApp.exitApp();
+          } else {
+            window.history.back();
+          }
+          return true;
+        }
+        lastBackTime = now;
+        if (typeof showToast === 'function') {
+          showToast('Press back again to exit');
+        }
+        return false;
+      }
+
+      // Guard history stack for hardware/gesture back button in Android WebView
+      try {
+        window.history.pushState({ rgxGuard: 1 }, '', window.location.href);
+        window.addEventListener('popstate', () => {
+          if (allowExit) return;
+          handleBackPress();
+          if (!allowExit) {
+            try { window.history.pushState({ rgxGuard: 1 }, '', window.location.href); } catch (e) {}
+          }
+        });
+      } catch (e) {}
+
+      // Also hook Capacitor App plugin backButton if available in native shell
+      try {
+        const capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+        if (capApp && typeof capApp.addListener === 'function') {
+          capApp.addListener('backButton', () => {
+            handleBackPress();
+          });
+        }
+      } catch (e) {}
+    })();
+
   </script>
 </body>
 </html>
