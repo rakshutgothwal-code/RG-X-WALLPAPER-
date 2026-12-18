@@ -376,23 +376,70 @@ jobs:
             echo "Custom RG X icon applied!"
           fi
 
-      - name: Set App Version 7.7.0
+      - name: Set App Version 7.8.0 & Configure Release Signing
+        env:
+          RGX_RELEASE_KEYSTORE_B64: ${{ secrets.RGX_RELEASE_KEYSTORE_B64 }}
+          RGX_KEYSTORE_PASS: ${{ secrets.RGX_KEYSTORE_PASS || 'RGXStudio2026!' }}
+          RGX_KEY_ALIAS: ${{ secrets.RGX_KEY_ALIAS || 'rgxrelease' }}
         run: |
-          sed -i 's/versionName ".*"/versionName "7.7.0"/' android/app/build.gradle
-          sed -i 's/versionCode [0-9]*/versionCode 14/' android/app/build.gradle
+          sed -i 's/versionName ".*"/versionName "7.8.0"/' android/app/build.gradle
+          sed -i 's/versionCode [0-9]*/versionCode 15/' android/app/build.gradle
+          if [ -n "$RGX_RELEASE_KEYSTORE_B64" ]; then
+            echo "$RGX_RELEASE_KEYSTORE_B64" | base64 -d > android/app/rgx-release.jks
+            echo "Loaded rgx-release.jks from GitHub Secret!"
+          elif [ -f rgx-release.jks ]; then
+            cp rgx-release.jks android/app/rgx-release.jks
+            echo "Loaded rgx-release.jks from repository root!"
+          else
+            echo "ERROR: rgx-release.jks not found! Upload rgx-release.jks or set RGX_RELEASE_KEYSTORE_B64 secret."
+            exit 1
+          fi
+          python3 - << 'PYEOF'
+          p = "android/app/build.gradle"
+          with open(p, "r", encoding="utf-8") as f:
+              g = f.read()
+          sig = '''
+              signingConfigs {
+                  release {
+                      storeFile file("rgx-release.jks")
+                      storePassword System.getenv("RGX_KEYSTORE_PASS") ?: "RGXStudio2026!"
+                      keyAlias System.getenv("RGX_KEY_ALIAS") ?: "rgxrelease"
+                      keyPassword System.getenv("RGX_KEYSTORE_PASS") ?: "RGXStudio2026!"
+                      v1SigningEnabled true
+                      v2SigningEnabled true
+                  }
+              }
+          '''
+          if "signingConfigs" not in g:
+              g = g.replace("buildTypes {", sig + "\n    buildTypes {", 1)
+          g = g.replace(
+              "release {\n            minifyEnabled false",
+              "release {\n            debuggable false\n            signingConfig signingConfigs.release\n            minifyEnabled false",
+              1
+          )
+          if "signingConfig signingConfigs.release" not in g:
+              g = g.replace("release {", "release {\n            debuggable false\n            signingConfig signingConfigs.release", 1)
+          with open(p, "w", encoding="utf-8") as f:
+              f.write(g)
+          print("Release signing configured cleanly!")
+          PYEOF
 
-      - name: Build Debug APK
+      - name: Build Signed Release APK (Amazon & Samsung Store Ready)
+        env:
+          RGX_KEYSTORE_PASS: ${{ secrets.RGX_KEYSTORE_PASS || 'RGXStudio2026!' }}
+          RGX_KEY_ALIAS: ${{ secrets.RGX_KEY_ALIAS || 'rgxrelease' }}
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
-          cp app/build/outputs/apk/debug/app-debug.apk ../rgx-latest.apk
+          ./gradlew assembleRelease --no-daemon
+          cp app/build/outputs/apk/release/app-release.apk ../rgx-latest.apk
+          ls -lh ../rgx-latest.apk
 
-      - name: Upload APK Artifact
+      - name: Upload Signed Release APK Artifact
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: RG-X-Wallpaper-v7.7-APK
+          name: RG-X-Wallpaper-v7.8-RELEASE-APK
           path: rgx-latest.apk
 
       - name: Publish Latest APK to GitHub Releases (For In-App Self-Update)
