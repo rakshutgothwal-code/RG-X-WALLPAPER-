@@ -17,6 +17,57 @@
     "src": "Anime/3 side tanjiro.jpg"
   },
   {
+    "id": "wp_anime_asuna_floating_castle_webp",
+    "title": "Asuna Floating Castle",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Asuna_Floating_Castle.webp"
+  },
+  {
+    "id": "wp_anime_boa_hancock_royal_balcony_webp",
+    "title": "Boa Hancock Royal Balcony",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Boa_Hancock_Royal_Balcony.webp"
+  },
+  {
+    "id": "wp_anime_deku_clear_sky_webp",
+    "title": "Deku Clear Sky",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Deku_Clear_Sky.webp"
+  },
+  {
     "id": "wp_anime_demon_muzaannn_jpg",
     "title": "Demon Muzaannn",
     "category": "Anime",
@@ -49,6 +100,91 @@
       "hd"
     ],
     "src": "Anime/Doma upper rank 2 .jpg"
+  },
+  {
+    "id": "wp_anime_gojo_daylight_sky_webp",
+    "title": "Gojo Daylight Sky",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Gojo_Daylight_Sky.webp"
+  },
+  {
+    "id": "wp_anime_goku_golden_cloud_webp",
+    "title": "Goku Golden Cloud",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Goku_Golden_Cloud.webp"
+  },
+  {
+    "id": "wp_anime_hinata_cherry_blossom_webp",
+    "title": "Hinata Cherry Blossom",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Hinata_Cherry_Blossom.webp"
+  },
+  {
+    "id": "wp_anime_ichigo_sunset_city_webp",
+    "title": "Ichigo Sunset City",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Ichigo_Sunset_City.webp"
+  },
+  {
+    "id": "wp_anime_kakashi_forest_sunlight_webp",
+    "title": "Kakashi Forest Sunlight",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Kakashi_Forest_Sunlight.webp"
   },
   {
     "id": "wp_anime_kokushibo_jpg",
@@ -85,6 +221,23 @@
     "src": "Anime/Kyojuro Rengoku.jpg"
   },
   {
+    "id": "wp_anime_levi_golden_city_webp",
+    "title": "Levi Golden City",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Levi_Golden_City.webp"
+  },
+  {
     "id": "wp_anime_little_nazuko_jpg",
     "title": "Little Nazuko",
     "category": "Anime",
@@ -102,6 +255,244 @@
     "src": "Anime/Little nazuko.jpg"
   },
   {
+    "id": "wp_anime_luffy_sunny_ocean_webp",
+    "title": "Luffy Sunny Ocean",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Luffy_Sunny_Ocean.webp"
+  },
+  {
+    "id": "wp_anime_mikasa_golden_meadow_webp",
+    "title": "Mikasa Golden Meadow",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Mikasa_Golden_Meadow.webp"
+  },
+  {
+    "id": "wp_anime_minato_golden_breeze_webp",
+    "title": "Minato Golden Breeze",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Minato_Golden_Breeze.webp"
+  },
+  {
+    "id": "wp_anime_mitsuri_sakura_breeze_webp",
+    "title": "Mitsuri Sakura Breeze",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Mitsuri_Sakura_Breeze.webp"
+  },
+  {
+    "id": "wp_anime_nami_tropical_beach_webp",
+    "title": "Nami Tropical Beach",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Nami_Tropical_Beach.webp"
+  },
+  {
+    "id": "wp_anime_naruto_golden_sky_webp",
+    "title": "Naruto Golden Sky",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Naruto_Golden_Sky.webp"
+  },
+  {
+    "id": "wp_anime_nezuko_bamboo_sunlight_webp",
+    "title": "Nezuko Bamboo Sunlight",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Nezuko_Bamboo_Sunlight.webp"
+  },
+  {
+    "id": "wp_anime_nico_robin_flower_meadow_webp",
+    "title": "Nico Robin Flower Meadow",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Nico_Robin_Flower_Meadow.webp"
+  },
+  {
+    "id": "wp_anime_nobara_tokyo_daylight_webp",
+    "title": "Nobara Tokyo Daylight",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Nobara_Tokyo_Daylight.webp"
+  },
+  {
+    "id": "wp_anime_rem_flower_field_webp",
+    "title": "Rem Flower Field",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Rem_Flower_Field.webp"
+  },
+  {
+    "id": "wp_anime_rukia_snow_morning_webp",
+    "title": "Rukia Snow Morning",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Rukia_Snow_Morning.webp"
+  },
+  {
+    "id": "wp_anime_sakura_spring_path_webp",
+    "title": "Sakura Spring Path",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Sakura_Spring_Path.webp"
+  },
+  {
+    "id": "wp_anime_sanji_sunset_harbor_webp",
+    "title": "Sanji Sunset Harbor",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Sanji_Sunset_Harbor.webp"
+  },
+  {
+    "id": "wp_anime_sasuke_blue_sky_webp",
+    "title": "Sasuke Blue Sky",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Sasuke_Blue_Sky.webp"
+  },
+  {
     "id": "wp_anime_shinobu_kocho_jpg",
     "title": "Shinobu Kocho",
     "category": "Anime",
@@ -117,6 +508,91 @@
       "hd"
     ],
     "src": "Anime/Shinobu Kocho.jpg"
+  },
+  {
+    "id": "wp_anime_shinobu_wisteria_daylight_webp",
+    "title": "Shinobu Wisteria Daylight",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Shinobu_Wisteria_Daylight.webp"
+  },
+  {
+    "id": "wp_anime_sung_jinwoo_city_dawn_webp",
+    "title": "Sung Jinwoo City Dawn",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Sung_JinWoo_City_Dawn.webp"
+  },
+  {
+    "id": "wp_anime_tanjiro_sakura_morning_webp",
+    "title": "Tanjiro Sakura Morning",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Tanjiro_Sakura_Morning.webp"
+  },
+  {
+    "id": "wp_anime_tsunade_village_overlook_webp",
+    "title": "Tsunade Village Overlook",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Tsunade_Village_Overlook.webp"
+  },
+  {
+    "id": "wp_anime_vegeta_mountain_sunset_webp",
+    "title": "Vegeta Mountain Sunset",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Vegeta_Mountain_Sunset.webp"
   },
   {
     "id": "wp_anime_wind_x_sarpant_hasirama_jpg",
@@ -151,6 +627,40 @@
       "hd"
     ],
     "src": "Anime/Yoriichi Tsugikuni.jpg"
+  },
+  {
+    "id": "wp_anime_zerotwo_sakura_wind_webp",
+    "title": "Zerotwo Sakura Wind",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/ZeroTwo_Sakura_Wind.webp"
+  },
+  {
+    "id": "wp_anime_zoro_sunny_deck_webp",
+    "title": "Zoro Sunny Deck",
+    "category": "Anime",
+    "palette": [
+      "#8B5CF6",
+      "#06B6D4",
+      "#18181B"
+    ],
+    "tags": [
+      "anime",
+      "amoled",
+      "4k",
+      "hd"
+    ],
+    "src": "Anime/Zoro_Sunny_Deck.webp"
   },
   {
     "id": "wp_anime_akazaa_love_jpg",
