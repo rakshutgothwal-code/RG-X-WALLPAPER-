@@ -1,4 +1,4 @@
 {
-  "version": "10.0",
-  "notes": "Zero-stutter tab switching: replaced heavy blur-[110px]/[115px] glow filters with zero-cost radial gradients, added signature-cached pre-warmed tabs (no innerHTML/lucide rebuild during slide), isolated GPU texture containment, and double-rAF synchronized 0.48s slide."
+  "version": "10.1",
+  "notes": "Expanded bottom dock to 5 tabs (Home, Live, Depth, Downloads, Saved), added a designed Depth Wallpapers Coming Soon page with layered 3D clock preview, and parked tab pages in GPU memory for extra-smooth zero-lag sliding."
 }

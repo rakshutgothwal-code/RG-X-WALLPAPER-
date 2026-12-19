@@ -504,6 +504,16 @@
     .rgx-no-trans {
       transition: none !important;
     }
+    body.rgx-sliding .rgx-wp-card,
+    body.rgx-sliding .cat-btn {
+      pointer-events: none;
+    }
+    .rgx-slide-page.rgx-parked {
+      display: flex !important;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translate3d(100%, 0, 0);
+    }
   </style>
 </head>
 <body class="relative min-h-screen bg-black text-zinc-100 antialiased pb-28 overflow-x-hidden selection:bg-violet-500/30">
@@ -983,9 +993,79 @@
     </div>
   </div>
 
-  <!-- Floating Frosted Glass Pill Bottom Dock (4-Tab: Home, Live, Downloads, Saved) -->
-  <div id="bottomDockWrap" style="bottom: max(env(safe-area-inset-bottom, 0px), 16px);" class="fixed inset-x-0 z-40 flex justify-center px-5 pointer-events-none">
-    <nav id="bottomDockNav" class="pointer-events-auto relative flex w-full max-w-[310px] items-center justify-around rounded-full glass-dock px-3 py-2.5">
+  <!-- Dedicated Depth Wallpapers Page (3rd Bottom Dock Tab — between Live & Downloads) -->
+  <div id="depthPage" class="rgx-slide-page fixed inset-0 z-[32] hidden flex-col overflow-y-auto pb-28">
+    <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+      <div class="absolute -left-20 -top-20 h-80 w-80 rounded-full pointer-events-none" style="background:radial-gradient(circle, rgba(124,58,237,0.28) 0%, rgba(124,58,237,0.08) 42%, transparent 72%);"></div>
+      <div class="absolute -right-16 top-16 h-80 w-80 rounded-full pointer-events-none" style="background:radial-gradient(circle, rgba(6,182,212,0.22) 0%, rgba(6,182,212,0.06) 44%, transparent 74%);"></div>
+    </div>
+
+    <div style="padding-top: max(env(safe-area-inset-top, 0px), 36px);" class="sticky top-0 z-10 bg-black/65 backdrop-blur-xl border-b border-white/[0.08]">
+      <div class="mx-auto flex max-w-2xl items-center justify-between gap-3 px-4 py-3">
+        <div class="flex items-center gap-2.5">
+          <div class="flex h-9 w-9 items-center justify-center rounded-2xl glass-pill-active">
+            <svg viewBox="0 0 24 24" class="h-4.5 w-4.5 text-white" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+              <polyline points="2 12 12 17 22 12"/>
+              <polyline points="2 17 12 22 22 17"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-base font-extrabold tracking-wide text-white">Depth Wallpapers</h2>
+              <span id="depthCountBadge" class="inline-flex items-center gap-1 rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-bold text-violet-300">
+                <span class="h-1.5 w-1.5 rounded-full bg-cyan-300 animate-pulse"></span>
+                3D
+              </span>
+            </div>
+            <p class="text-[10px] text-zinc-400">Clock-behind layered AMOLED depth</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mx-auto w-full max-w-2xl px-4 pt-4">
+      <div id="depthGrid" class="grid grid-cols-2 gap-3.5 sm:grid-cols-3"></div>
+
+      <div id="depthEmptyState" class="flex flex-col items-center justify-center rounded-3xl glass-surface py-12 px-6 text-center mt-4">
+        <!-- Layered 3D Depth Phone-Clock Preview Illustration -->
+        <div class="relative mb-5 flex h-44 w-28 items-center justify-center overflow-hidden rounded-[26px] border border-white/25 bg-gradient-to-b from-[#161229] via-[#0c0d18] to-[#050508] shadow-[0_18px_42px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.28)]">
+          <div class="pointer-events-none absolute -top-8 left-1/2 h-24 w-24 -translate-x-1/2 rounded-full" style="background:radial-gradient(circle, rgba(139,92,246,0.55) 0%, transparent 72%);"></div>
+          <!-- Background clock text partially hidden behind peak layer -->
+          <div class="absolute top-6 inset-x-0 text-center font-extrabold tracking-tight text-white/95 select-none leading-none" style="font-size: 32px; text-shadow: 0 0 18px rgba(167,139,250,0.6);">
+            12:45
+          </div>
+          <!-- Foreground layered mountain silhouette overlapping the bottom of clock -->
+          <svg viewBox="0 0 120 120" class="absolute inset-x-0 bottom-0 h-28 w-full" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="rgxDepthPeakBack" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#3b2667" stop-opacity="0.9"/>
+                <stop offset="100%" stop-color="#0a0a12"/>
+              </linearGradient>
+              <linearGradient id="rgxDepthPeakFront" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0891b2" stop-opacity="0.65"/>
+                <stop offset="55%" stop-color="#0b0c14"/>
+                <stop offset="100%" stop-color="#030305"/>
+              </linearGradient>
+            </defs>
+            <path d="M0 78 L34 32 L66 64 L92 38 L120 74 L120 120 L0 120 Z" fill="url(#rgxDepthPeakBack)"/>
+            <path d="M0 92 L26 60 L58 26 L88 68 L120 48 L120 120 L0 120 Z" fill="url(#rgxDepthPeakFront)"/>
+          </svg>
+          <span class="absolute bottom-2.5 rounded-full bg-white/10 border border-white/15 px-2 py-0.5 text-[8px] font-bold uppercase tracking-widest text-cyan-200">Depth</span>
+        </div>
+
+        <h3 class="text-base font-extrabold text-white tracking-wide">Depth Wallpapers Coming Soon</h3>
+        <p class="mt-1.5 text-xs text-zinc-400 max-w-[260px] leading-relaxed">Layered 3D lockscreen wallpapers that tuck cleanly behind your clock are coming in the next drop.</p>
+        <button id="depthExploreHomeBtn" type="button" class="mt-5 rounded-full glass-pill-active px-5 py-2.5 text-xs font-bold text-white active:scale-95 transition">
+          Explore 4K Wallpapers
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Frosted Glass Pill Bottom Dock (5-Tab: Home, Live, Depth, Downloads, Saved) -->
+  <div id="bottomDockWrap" style="bottom: max(env(safe-area-inset-bottom, 0px), 16px);" class="fixed inset-x-0 z-40 flex justify-center px-4 pointer-events-none">
+    <nav id="bottomDockNav" class="pointer-events-auto relative flex w-full max-w-[348px] items-center justify-around rounded-full glass-dock px-2.5 py-2.5">
       <span id="dockActivePill" aria-hidden="true"></span>
       <button type="button" data-nav="home" class="nav-btn relative z-10 flex h-10 w-12 items-center justify-center rounded-full text-white transition active:scale-90" aria-label="Home">
         <i data-lucide="home" class="h-5 w-5"></i>
@@ -994,6 +1074,13 @@
         <svg viewBox="0 0 24 24" class="h-[22px] w-[22px]" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
           <rect x="2.2" y="4.8" width="19.6" height="14.4" rx="4.2"/>
           <path d="M10.2 9.1v5.8l5-2.9-5-2.9z" fill="currentColor" stroke="none"/>
+        </svg>
+      </button>
+      <button type="button" data-nav="depth" class="nav-btn relative z-10 flex h-10 w-12 items-center justify-center rounded-full text-zinc-200/80 hover:text-white transition active:scale-90" aria-label="Depth Wallpapers">
+        <svg viewBox="0 0 24 24" class="h-[20px] w-[20px]" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="12 2.5 2.5 7.5 12 12.5 21.5 7.5 12 2.5"/>
+          <polyline points="2.5 12 12 17 21.5 12"/>
+          <polyline points="2.5 16.5 12 21.5 21.5 16.5"/>
         </svg>
       </button>
       <button type="button" data-nav="downloads" class="nav-btn relative z-10 flex h-10 w-12 items-center justify-center rounded-full text-zinc-200/80 hover:text-white transition active:scale-90" aria-label="Downloads">
@@ -2108,7 +2195,8 @@
       renderCategories();
       renderGallery();
       if (state.activeId === id) updateModalFavBtn();
-      if (!document.getElementById('savedPage')?.classList.contains('hidden')) renderSavedPage();
+      if (window._rgxTabSig) window._rgxTabSig.saved = '';
+      if (state.activeNav === 'saved') { renderSavedPage(); if (window._rgxTabSig) window._rgxTabSig.saved = state.favorites.join(','); }
       if (state.activeCatPage) renderCategoryPage(state.activeCatPage);
       if (!document.getElementById('searchPage').classList.contains('hidden')) renderSearchState();
     }
@@ -2308,6 +2396,38 @@
         `).join('');
       }
       lucide.createIcons();
+    }
+
+    function renderDepthPage() {
+      const grid = document.getElementById('depthGrid');
+      const empty = document.getElementById('depthEmptyState');
+      const badge = document.getElementById('depthCountBadge');
+      if (!grid || !empty) return;
+      const all = typeof allWallpapers === 'function' ? allWallpapers() : (typeof WALLPAPERS !== 'undefined' ? WALLPAPERS : []);
+      const list = all.filter(w => String(w.category || '').toLowerCase() === 'depth');
+      if (badge) {
+        badge.innerHTML = list.length > 0
+          ? `<span class="h-1.5 w-1.5 rounded-full bg-cyan-300 animate-pulse"></span>${list.length} 3D`
+          : `<span class="h-1.5 w-1.5 rounded-full bg-cyan-300 animate-pulse"></span>3D`;
+      }
+      if (!list.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        empty.classList.add('flex');
+        return;
+      }
+      empty.classList.add('hidden');
+      empty.classList.remove('flex');
+      grid.innerHTML = list.map(w => `
+        <article class="rgx-wp-card relative aspect-[2/3] overflow-hidden rounded-3xl glass-card cursor-pointer active:scale-[0.97] transition-transform duration-150" data-open-id="${w.id}">
+          <img src="${w.src}" alt="${w.title}" loading="lazy" decoding="async" class="h-full w-full object-cover" />
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+          <span class="absolute right-2.5 top-2.5 rounded-full bg-violet-600/85 px-2 py-0.5 text-[9px] font-bold text-white uppercase">Depth</span>
+          <div class="absolute inset-x-3 bottom-2.5">
+            <p class="truncate text-xs font-semibold text-white drop-shadow">${w.title}</p>
+          </div>
+        </article>
+      `).join('');
     }
 
     function renderSavedPage() {
@@ -2750,7 +2870,7 @@
     }
 
 
-    const RGX_APP_VERSION = '10.0';
+    const RGX_APP_VERSION = '10.1';
 
     function compareVersions(a, b) {
       const pa = String(a || '0').split('.').map(Number);
@@ -3286,6 +3406,15 @@
         switchDockTab('home');
       });
 
+      // Depth Page events
+      document.getElementById('depthGrid')?.addEventListener('click', e => {
+        const card = e.target.closest('[data-open-id]');
+        if (card) openPreview(card.dataset.openId);
+      });
+      document.getElementById('depthExploreHomeBtn')?.addEventListener('click', () => {
+        switchDockTab('home');
+      });
+
       // Live Page events
       document.getElementById('liveGrid')?.addEventListener('click', e => {
         const card = e.target.closest('[data-open-id]');
@@ -3296,25 +3425,25 @@
       });
 
       // Pixel-locked 1:1 Edge-to-Edge Synchronized Slide Controller (-100% <-> 0% <-> +100%)
-      const _dockOrder = { home: 0, live: 1, downloads: 2, saved: 3 };
-      const _slideTimers = { livePage: 0, downloadsPage: 0, savedPage: 0, home: 0 };
+      const _dockOrder = { home: 0, live: 1, depth: 2, downloads: 3, saved: 4 };
+      const _slideTimers = { livePage: 0, depthPage: 0, downloadsPage: 0, savedPage: 0, home: 0 };
 
       function _getElsForNav(nav) {
         if (nav === 'home') {
           return [document.getElementById('homeHeader'), document.getElementById('homeMain')].filter(Boolean);
         }
-        const map = { live: 'livePage', downloads: 'downloadsPage', saved: 'savedPage' };
+        const map = { live: 'livePage', depth: 'depthPage', downloads: 'downloadsPage', saved: 'savedPage' };
         const el = document.getElementById(map[nav]);
         return el ? [el] : [];
       }
 
       function _clearTimerForNav(nav) {
-        const key = nav === 'home' ? 'home' : (nav === 'live' ? 'livePage' : (nav === 'downloads' ? 'downloadsPage' : 'savedPage'));
+        const key = nav === 'home' ? 'home' : (nav === 'live' ? 'livePage' : (nav === 'depth' ? 'depthPage' : (nav === 'downloads' ? 'downloadsPage' : 'savedPage')));
         clearTimeout(_slideTimers[key]);
       }
 
       function _setTimerForNav(nav, fn, ms) {
-        const key = nav === 'home' ? 'home' : (nav === 'live' ? 'livePage' : (nav === 'downloads' ? 'downloadsPage' : 'savedPage'));
+        const key = nav === 'home' ? 'home' : (nav === 'live' ? 'livePage' : (nav === 'depth' ? 'depthPage' : (nav === 'downloads' ? 'downloadsPage' : 'savedPage')));
         clearTimeout(_slideTimers[key]);
         _slideTimers[key] = setTimeout(fn, ms);
       }
@@ -3325,7 +3454,7 @@
           if (nextNav === 'home') {
             window.scrollTo({ top: 0, behavior: 'smooth' });
           } else {
-            const pageId = nextNav === 'live' ? 'livePage' : (nextNav === 'downloads' ? 'downloadsPage' : 'savedPage');
+            const pageId = nextNav === 'live' ? 'livePage' : (nextNav === 'depth' ? 'depthPage' : (nextNav === 'downloads' ? 'downloadsPage' : 'savedPage'));
             document.getElementById(pageId)?.scrollTo({ top: 0, behavior: 'smooth' });
           }
           return;
@@ -3340,7 +3469,7 @@
         closeCategoryPage();
 
         // Smart cache signatures: ZERO DOM/lucide rebuild during slide when content hasn't changed!
-        if (!window._rgxTabSig) window._rgxTabSig = { live: '', downloads: '', saved: '', home: '' };
+        if (!window._rgxTabSig) window._rgxTabSig = { live: '', depth: '', downloads: '', saved: '', home: '' };
         const _favSig = state.favorites.join(',');
         const _dlSig = state.downloads.map(d => d.id).join(',');
         if (nextNav === 'home') {
@@ -3358,6 +3487,9 @@
         } else if (nextNav === 'live' && !window._rgxTabSig.live) {
           renderLivePage();
           window._rgxTabSig.live = 'ready';
+        } else if (nextNav === 'depth' && !window._rgxTabSig.depth) {
+          renderDepthPage();
+          window._rgxTabSig.depth = 'ready';
         }
 
         const outEls = _getElsForNav(prevNav);
@@ -3366,13 +3498,13 @@
         _clearTimerForNav(prevNav);
         _clearTimerForNav(nextNav);
 
+        document.body.classList.add('rgx-sliding');
         // Make incoming overlay visible & place it off-screen edge-to-edge (+100% or -100%)
         if (nextNav !== 'home') {
           inEls.forEach(el => {
             el.style.zIndex = '35';
-            el.classList.remove('hidden');
+            el.classList.remove('hidden', 'rgx-parked');
             el.classList.add('flex');
-            el.scrollTop = 0;
           });
         }
         if (prevNav !== 'home') {
@@ -3409,8 +3541,8 @@
         _setTimerForNav(prevNav, () => {
           if (prevNav !== 'home') {
             outEls.forEach(el => {
-              el.classList.add('hidden');
-              el.classList.remove('flex');
+              el.classList.add('rgx-parked');
+              el.classList.remove('hidden');
               el.style.transform = '';
               el.style.opacity = '';
             });
@@ -3427,6 +3559,7 @@
             el.style.transform = '';
             el.style.opacity = '';
           });
+          document.body.classList.remove('rgx-sliding');
         }, 520);
       }
 
@@ -3443,13 +3576,22 @@
       // Silently pre-warm overlay pages on idle so even the FIRST tab tap has ZERO stutter
       setTimeout(() => {
         try {
-          if (!window._rgxTabSig) window._rgxTabSig = { live: '', downloads: '', saved: '', home: '' };
+          if (!window._rgxTabSig) window._rgxTabSig = { live: '', depth: '', downloads: '', saved: '', home: '' };
           renderDownloadsPage();
           window._rgxTabSig.downloads = state.downloads.map(d => d.id).join(',');
           renderSavedPage();
           window._rgxTabSig.saved = state.favorites.join(',');
           renderLivePage();
           window._rgxTabSig.live = 'ready';
+          renderDepthPage();
+          window._rgxTabSig.depth = 'ready';
+          ['livePage', 'depthPage', 'downloadsPage', 'savedPage'].forEach(pid => {
+            const pe = document.getElementById(pid);
+            if (pe && pe.classList.contains('hidden')) {
+              pe.classList.remove('hidden');
+              pe.classList.add('rgx-parked');
+            }
+          });
         } catch (e) {}
       }, 900);
       window.addEventListener('resize', () => moveDockPill(state.activeNav || 'home', true), { passive: true });
@@ -3802,12 +3944,13 @@
         'categoryPage',
         'downloadsPage',
         'livePage',
-        'savedPage'
+        'savedPage',
+        'depthPage'
       ];
 
       function isVisible(id) {
         const el = document.getElementById(id);
-        return !!(el && !el.classList.contains('hidden'));
+        return !!(el && !el.classList.contains('hidden') && !el.classList.contains('rgx-parked'));
       }
 
       function hasAnyOverlayOpen() {
@@ -3892,7 +4035,7 @@
           return clickIfExists('closeCategoryPageBtn');
         }
         // 9. Downloads Tab or Favorites / non-Home tab
-        if (isVisible('savedPage') || isVisible('livePage') || isVisible('downloadsPage') || (typeof state !== 'undefined' && state.tab && state.tab !== 'home')) {
+        if (isVisible('depthPage') || isVisible('savedPage') || isVisible('livePage') || isVisible('downloadsPage') || (typeof state !== 'undefined' && state.tab && state.tab !== 'home')) {
           const homeBtn = document.querySelector('[data-nav="home"]');
           if (homeBtn) { homeBtn.click(); return true; }
         }
