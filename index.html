@@ -220,7 +220,7 @@
         inset 0 -1px 0.5px rgba(255, 255, 255, 0.18),
         0 6px 18px rgba(0, 0, 0, 0.36);
       transform: translate3d(0, 0, 0);
-      transition: transform 0.52s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.20s ease;
+      transition: transform 0.58s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease;
       will-change: transform;
       opacity: 0;
     }
@@ -486,13 +486,13 @@
       overflow-x: hidden;
     }
     .rgx-slide-host {
-      transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.58s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.48s cubic-bezier(0.16, 1, 0.3, 1);
       will-change: transform, opacity;
       backface-visibility: hidden;
     }
     .rgx-slide-page {
       background: #000000;
-      transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.36s ease;
+      transition: transform 0.58s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.46s cubic-bezier(0.16, 1, 0.3, 1);
       will-change: transform, opacity;
       backface-visibility: hidden;
       -webkit-overflow-scrolling: touch;
@@ -929,6 +929,50 @@
         <h3 class="text-base font-extrabold text-white tracking-wide">Live Wallpapers Coming Soon</h3>
         <p class="mt-1.5 text-xs text-zinc-400 max-w-[260px] leading-relaxed">Smooth 4K AMOLED animated &amp; video wallpapers are being crafted for the next drop.</p>
         <button id="liveExploreHomeBtn" type="button" class="mt-5 rounded-full glass-pill-active px-5 py-2.5 text-xs font-bold text-white active:scale-95 transition">
+          Explore 4K Wallpapers
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dedicated Saved / Liked Wallpapers Page (4th Bottom Dock Tab — 1:1 Downloads Style) -->
+  <div id="savedPage" class="rgx-slide-page fixed inset-0 z-[32] hidden flex-col overflow-y-auto pb-28">
+    <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+      <div class="absolute -left-20 -top-20 h-72 w-72 rounded-full bg-violet-600/25 blur-[110px]"></div>
+      <div class="absolute -right-16 top-16 h-72 w-72 rounded-full bg-cyan-500/20 blur-[115px]"></div>
+    </div>
+
+    <div style="padding-top: max(env(safe-area-inset-top, 0px), 36px);" class="sticky top-0 z-10 bg-black/65 backdrop-blur-xl border-b border-white/[0.08]">
+      <div class="mx-auto flex max-w-2xl items-center justify-between gap-3 px-4 py-3">
+        <div class="flex items-center gap-2.5">
+          <div class="flex h-9 w-9 items-center justify-center rounded-2xl glass-pill-active">
+            <i data-lucide="heart" class="h-4 w-4 text-white"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-base font-extrabold tracking-wide text-white">Saved</h2>
+              <span id="savedCountBadge" class="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-bold text-violet-300">0</span>
+            </div>
+            <p class="text-[10px] text-zinc-400">Your liked wallpapers</p>
+          </div>
+        </div>
+
+        <button id="clearAllSavedBtn" type="button" class="hidden rounded-full glass-btn px-3 py-1.5 text-[11px] font-semibold text-rose-400 hover:text-rose-300 active:scale-95 transition">
+          Clear All
+        </button>
+      </div>
+    </div>
+
+    <div class="mx-auto w-full max-w-2xl px-4 pt-4">
+      <div id="savedGrid" class="grid grid-cols-2 gap-3.5 sm:grid-cols-3"></div>
+
+      <div id="savedEmptyState" class="hidden flex-col items-center justify-center rounded-3xl glass-surface py-14 px-6 text-center mt-4">
+        <div class="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl glass-pill-active text-white">
+          <i data-lucide="heart" class="h-6 w-6"></i>
+        </div>
+        <h3 class="text-sm font-bold text-white">No saved wallpapers yet</h3>
+        <p class="mt-1 text-xs text-zinc-400 max-w-[240px]">Tap the heart icon on any wallpaper to keep it right here.</p>
+        <button id="savedExploreHomeBtn" type="button" class="mt-5 rounded-full glass-pill-active px-5 py-2.5 text-xs font-bold text-white active:scale-95 transition">
           Explore 4K Wallpapers
         </button>
       </div>
@@ -2060,6 +2104,7 @@
       renderCategories();
       renderGallery();
       if (state.activeId === id) updateModalFavBtn();
+      if (!document.getElementById('savedPage')?.classList.contains('hidden')) renderSavedPage();
       if (state.activeCatPage) renderCategoryPage(state.activeCatPage);
       if (!document.getElementById('searchPage').classList.contains('hidden')) renderSearchState();
     }
@@ -2251,6 +2296,39 @@
             <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
             <button type="button" data-del-dl="${w.id}" class="card-fav-btn absolute right-2.5 top-2.5 flex h-8 w-8 items-center justify-center rounded-full text-zinc-200 active:scale-90 transition-transform duration-100" aria-label="Remove">
               <i data-lucide="trash-2" class="h-3.5 w-3.5"></i>
+            </button>
+            <div class="absolute inset-x-3 bottom-2.5">
+              <p class="truncate text-xs font-semibold text-white drop-shadow">${w.title}</p>
+            </div>
+          </article>
+        `).join('');
+      }
+      lucide.createIcons();
+    }
+
+    function renderSavedPage() {
+      const grid = document.getElementById('savedGrid');
+      const empty = document.getElementById('savedEmptyState');
+      const badge = document.getElementById('savedCountBadge');
+      const clearBtn = document.getElementById('clearAllSavedBtn');
+      if (!grid || !empty || !badge) return;
+      const all = typeof allWallpapers === 'function' ? allWallpapers() : (typeof WALLPAPERS !== 'undefined' ? WALLPAPERS : []);
+      const list = all.filter(w => state.favorites.includes(w.id));
+      badge.textContent = String(list.length);
+      if (clearBtn) clearBtn.classList.toggle('hidden', list.length === 0);
+      if (!list.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        empty.classList.add('flex');
+      } else {
+        empty.classList.add('hidden');
+        empty.classList.remove('flex');
+        grid.innerHTML = list.map(w => `
+          <article class="rgx-wp-card relative aspect-[2/3] overflow-hidden rounded-3xl glass-card cursor-pointer active:scale-[0.97] transition-transform duration-150" data-open-id="${w.id}">
+            <img src="${w.src}" alt="${w.title}" loading="lazy" decoding="async" class="h-full w-full object-cover" />
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+            <button type="button" data-unfav-id="${w.id}" class="card-fav-btn absolute right-2.5 top-2.5 flex h-8 w-8 items-center justify-center rounded-full text-rose-400 active:scale-90 transition-transform duration-100" aria-label="Remove from saved">
+              <i data-lucide="heart" class="h-3.5 w-3.5 fill-rose-400"></i>
             </button>
             <div class="absolute inset-x-3 bottom-2.5">
               <p class="truncate text-xs font-semibold text-white drop-shadow">${w.title}</p>
@@ -2668,7 +2746,7 @@
     }
 
 
-    const RGX_APP_VERSION = '9.9.7';
+    const RGX_APP_VERSION = '9.9.8';
 
     function compareVersions(a, b) {
       const pa = String(a || '0').split('.').map(Number);
@@ -3185,6 +3263,25 @@
         showToast('Downloads cleared');
       });
 
+      // Saved Page delegation & Clear All
+      document.getElementById('savedGrid')?.addEventListener('click', e => {
+        const unfav = e.target.closest('[data-unfav-id]');
+        if (unfav) { e.stopPropagation(); toggleFavorite(unfav.dataset.unfavId); return; }
+        const card = e.target.closest('[data-open-id]');
+        if (card) openPreview(card.dataset.openId);
+      });
+      document.getElementById('clearAllSavedBtn')?.addEventListener('click', () => {
+        state.favorites = [];
+        saveStorage('rgx_favorites', []);
+        renderCategories();
+        renderGallery();
+        renderSavedPage();
+        showToast('Saved wallpapers cleared');
+      });
+      document.getElementById('savedExploreHomeBtn')?.addEventListener('click', () => {
+        switchDockTab('home');
+      });
+
       // Live Page events
       document.getElementById('liveGrid')?.addEventListener('click', e => {
         const card = e.target.closest('[data-open-id]');
@@ -3196,7 +3293,7 @@
 
       // Native-style Directional Horizontal Slide Controller for Bottom Dock Tabs
       const _dockOrder = { home: 0, live: 1, downloads: 2, saved: 3 };
-      const _slideTimers = { livePage: 0, downloadsPage: 0, home: 0 };
+      const _slideTimers = { livePage: 0, downloadsPage: 0, savedPage: 0, home: 0 };
 
       function _setHomeParallax(offsetPct, opacityVal, instant) {
         const els = [document.getElementById('homeHeader'), document.getElementById('homeMain')].filter(Boolean);
@@ -3217,7 +3314,7 @@
               el.style.transform = '';
               el.style.opacity = '';
             });
-          }, 460);
+          }, 600);
         }
       }
 
@@ -3262,7 +3359,7 @@
           el.classList.remove('flex');
           el.style.transform = '';
           el.style.opacity = '';
-        }, 450);
+        }, 600);
       }
 
       function switchDockTab(nextNav) {
@@ -3274,6 +3371,8 @@
             document.getElementById('livePage')?.scrollTo({ top: 0, behavior: 'smooth' });
           } else if (nextNav === 'downloads') {
             document.getElementById('downloadsPage')?.scrollTo({ top: 0, behavior: 'smooth' });
+          } else if (nextNav === 'saved') {
+            document.getElementById('savedPage')?.scrollTo({ top: 0, behavior: 'smooth' });
           }
           return;
         }
@@ -3286,39 +3385,42 @@
         closeSearchPage();
         closeCategoryPage();
 
-        const isPrevOverlay = (prevNav === 'live' || prevNav === 'downloads');
-        const isNextOverlay = (nextNav === 'live' || nextNav === 'downloads');
+        const overlayMap = {
+          live: { id: 'livePage', render: renderLivePage },
+          downloads: { id: 'downloadsPage', render: renderDownloadsPage },
+          saved: { id: 'savedPage', render: renderSavedPage }
+        };
+        const isPrevOverlay = !!overlayMap[prevNav];
+        const isNextOverlay = !!overlayMap[nextNav];
 
         if (isNextOverlay) {
-          const nextId = nextNav === 'live' ? 'livePage' : 'downloadsPage';
-          const renderFn = nextNav === 'live' ? renderLivePage : renderDownloadsPage;
+          const next = overlayMap[nextNav];
           document.body.classList.add('overflow-hidden');
 
           if (!isPrevOverlay) {
-            // Home/Saved -> Live/Downloads: Home slides LEFT, new page slides IN from RIGHT
+            // Home -> Live / Downloads / Saved: Home slides LEFT, new page glides IN from RIGHT
             _setHomeParallax(0, 1, true);
             requestAnimationFrame(() => _setHomeParallax(-26, 0.55, false));
-            _slideInPage(nextId, 100, renderFn);
+            _slideInPage(next.id, 100, next.render);
           } else {
-            // Live <-> Downloads
-            const prevId = prevNav === 'live' ? 'livePage' : 'downloadsPage';
-            _slideOutPage(prevId, goingRight ? -26 : 100, false);
-            _slideInPage(nextId, goingRight ? 100 : -26, renderFn);
+            // Live <-> Downloads <-> Saved
+            const prev = overlayMap[prevNav];
+            _slideOutPage(prev.id, goingRight ? -26 : 100, false);
+            _slideInPage(next.id, goingRight ? 100 : -26, next.render);
           }
         } else {
-          // Returning to Home or Saved
-          state.homeMode = nextNav === 'saved' ? 'Saved' : 'All';
+          // Returning to Home
+          state.homeMode = 'All';
           renderCategories();
           renderGallery();
 
           if (isPrevOverlay) {
-            // Live/Downloads -> Home/Saved: Overlay slides OUT to RIGHT, Home slides IN from LEFT
+            // Live / Downloads / Saved -> Home: Overlay glides OUT to RIGHT, Home glides IN from LEFT
             _setHomeParallax(-26, 0.55, true);
-            _slideOutPage(prevNav === 'live' ? 'livePage' : 'downloadsPage', 100, false);
+            _slideOutPage(overlayMap[prevNav].id, 100, false);
             requestAnimationFrame(() => _setHomeParallax(0, 1, false));
             document.body.classList.remove('overflow-hidden');
           } else {
-            // Home <-> Saved smooth scroll-top
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }
         }
@@ -3683,7 +3785,8 @@
         'generatorModal',
         'categoryPage',
         'downloadsPage',
-        'livePage'
+        'livePage',
+        'savedPage'
       ];
 
       function isVisible(id) {
@@ -3773,7 +3876,7 @@
           return clickIfExists('closeCategoryPageBtn');
         }
         // 9. Downloads Tab or Favorites / non-Home tab
-        if (isVisible('livePage') || isVisible('downloadsPage') || (typeof state !== 'undefined' && state.tab && state.tab !== 'home')) {
+        if (isVisible('savedPage') || isVisible('livePage') || isVisible('downloadsPage') || (typeof state !== 'undefined' && state.tab && state.tab !== 'home')) {
           const homeBtn = document.querySelector('[data-nav="home"]');
           if (homeBtn) { homeBtn.click(); return true; }
         }
