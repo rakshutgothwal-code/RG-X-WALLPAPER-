@@ -1,4 +1,4 @@
 {
-  "version": "9.9.8",
-  "notes": "Added dedicated Saved/Liked page matching the Downloads page 1:1, unified horizontal slide transitions across all 4 dock tabs, and tuned page + dock pill slides to a silkier, slightly slower 0.58s expo ease-out."
+  "version": "9.9.9",
+  "notes": "Upgraded tab transitions to exact 1:1 edge-to-edge synchronized slides (-100% <-> 0% <-> +100%) in a single frame with Apple-grade cubic-bezier(0.32, 0.72, 0, 1) easing matched with the dock pill."
 }

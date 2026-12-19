@@ -220,7 +220,7 @@
         inset 0 -1px 0.5px rgba(255, 255, 255, 0.18),
         0 6px 18px rgba(0, 0, 0, 0.36);
       transform: translate3d(0, 0, 0);
-      transition: transform 0.58s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease;
+      transition: transform 0.52s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.20s ease;
       will-change: transform;
       opacity: 0;
     }
@@ -486,14 +486,14 @@
       overflow-x: hidden;
     }
     .rgx-slide-host {
-      transition: transform 0.58s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.48s cubic-bezier(0.16, 1, 0.3, 1);
-      will-change: transform, opacity;
+      transition: transform 0.52s cubic-bezier(0.32, 0.72, 0, 1);
+      will-change: transform;
       backface-visibility: hidden;
     }
     .rgx-slide-page {
       background: #000000;
-      transition: transform 0.58s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.46s cubic-bezier(0.16, 1, 0.3, 1);
-      will-change: transform, opacity;
+      transition: transform 0.52s cubic-bezier(0.32, 0.72, 0, 1);
+      will-change: transform;
       backface-visibility: hidden;
       -webkit-overflow-scrolling: touch;
     }
@@ -2746,7 +2746,7 @@
     }
 
 
-    const RGX_APP_VERSION = '9.9.8';
+    const RGX_APP_VERSION = '9.9.9';
 
     function compareVersions(a, b) {
       const pa = String(a || '0').split('.').map(Number);
@@ -3291,139 +3291,129 @@
         switchDockTab('home');
       });
 
-      // Native-style Directional Horizontal Slide Controller for Bottom Dock Tabs
+      // Pixel-locked 1:1 Edge-to-Edge Synchronized Slide Controller (-100% <-> 0% <-> +100%)
       const _dockOrder = { home: 0, live: 1, downloads: 2, saved: 3 };
       const _slideTimers = { livePage: 0, downloadsPage: 0, savedPage: 0, home: 0 };
 
-      function _setHomeParallax(offsetPct, opacityVal, instant) {
-        const els = [document.getElementById('homeHeader'), document.getElementById('homeMain')].filter(Boolean);
-        if (!els.length) return;
-        clearTimeout(_slideTimers.home);
-        els.forEach(el => {
-          if (instant) el.classList.add('rgx-no-trans');
-          el.style.transform = offsetPct === 0 ? 'translate3d(0, 0, 0)' : `translate3d(${offsetPct}%, 0, 0)`;
-          el.style.opacity = String(opacityVal);
-        });
-        if (instant) {
-          void els[0].offsetWidth;
-          els.forEach(el => el.classList.remove('rgx-no-trans'));
+      function _getElsForNav(nav) {
+        if (nav === 'home') {
+          return [document.getElementById('homeHeader'), document.getElementById('homeMain')].filter(Boolean);
         }
-        if (offsetPct === 0) {
-          _slideTimers.home = setTimeout(() => {
-            els.forEach(el => {
-              el.style.transform = '';
-              el.style.opacity = '';
-            });
-          }, 600);
-        }
+        const map = { live: 'livePage', downloads: 'downloadsPage', saved: 'savedPage' };
+        const el = document.getElementById(map[nav]);
+        return el ? [el] : [];
       }
 
-      function _slideInPage(id, fromPct, renderFn) {
-        const el = document.getElementById(id);
-        if (!el) return;
-        clearTimeout(_slideTimers[id]);
-        el.style.zIndex = '35';
-        el.classList.remove('hidden');
-        el.classList.add('flex');
-        el.classList.add('rgx-no-trans');
-        el.style.transform = `translate3d(${fromPct}%, 0, 0)`;
-        el.style.opacity = fromPct < 0 ? '0.65' : '1';
-        el.scrollTop = 0;
-        if (typeof renderFn === 'function') renderFn();
-        void el.offsetWidth; // Commit starting frame
-        el.classList.remove('rgx-no-trans');
-        requestAnimationFrame(() => {
-          el.style.transform = 'translate3d(0, 0, 0)';
-          el.style.opacity = '1';
-        });
+      function _clearTimerForNav(nav) {
+        const key = nav === 'home' ? 'home' : (nav === 'live' ? 'livePage' : (nav === 'downloads' ? 'downloadsPage' : 'savedPage'));
+        clearTimeout(_slideTimers[key]);
       }
 
-      function _slideOutPage(id, toPct, instant) {
-        const el = document.getElementById(id);
-        if (!el || el.classList.contains('hidden')) return;
-        clearTimeout(_slideTimers[id]);
-        el.style.zIndex = '32';
-        if (instant) {
-          el.classList.add('hidden');
-          el.classList.remove('flex');
-          el.style.transform = '';
-          el.style.opacity = '';
-          return;
-        }
-        requestAnimationFrame(() => {
-          el.style.transform = `translate3d(${toPct}%, 0, 0)`;
-          el.style.opacity = toPct < 0 ? '0.55' : '1';
-        });
-        _slideTimers[id] = setTimeout(() => {
-          el.classList.add('hidden');
-          el.classList.remove('flex');
-          el.style.transform = '';
-          el.style.opacity = '';
-        }, 600);
+      function _setTimerForNav(nav, fn, ms) {
+        const key = nav === 'home' ? 'home' : (nav === 'live' ? 'livePage' : (nav === 'downloads' ? 'downloadsPage' : 'savedPage'));
+        clearTimeout(_slideTimers[key]);
+        _slideTimers[key] = setTimeout(fn, ms);
       }
 
       function switchDockTab(nextNav) {
         const prevNav = state.activeNav || 'home';
         if (nextNav === prevNav) {
-          if (nextNav === 'home' || nextNav === 'saved') {
+          if (nextNav === 'home') {
             window.scrollTo({ top: 0, behavior: 'smooth' });
-          } else if (nextNav === 'live') {
-            document.getElementById('livePage')?.scrollTo({ top: 0, behavior: 'smooth' });
-          } else if (nextNav === 'downloads') {
-            document.getElementById('downloadsPage')?.scrollTo({ top: 0, behavior: 'smooth' });
-          } else if (nextNav === 'saved') {
-            document.getElementById('savedPage')?.scrollTo({ top: 0, behavior: 'smooth' });
+          } else {
+            const pageId = nextNav === 'live' ? 'livePage' : (nextNav === 'downloads' ? 'downloadsPage' : 'savedPage');
+            document.getElementById(pageId)?.scrollTo({ top: 0, behavior: 'smooth' });
           }
           return;
         }
 
         const prevIdx = _dockOrder[prevNav] ?? 0;
         const nextIdx = _dockOrder[nextNav] ?? 0;
-        const goingRight = nextIdx > prevIdx; // e.g., home (0) -> live (1)
+        const goingRight = nextIdx > prevIdx; // e.g. home(0) -> downloads(2)
 
         updateDockHighlight(nextNav);
         closeSearchPage();
         closeCategoryPage();
 
-        const overlayMap = {
-          live: { id: 'livePage', render: renderLivePage },
-          downloads: { id: 'downloadsPage', render: renderDownloadsPage },
-          saved: { id: 'savedPage', render: renderSavedPage }
-        };
-        const isPrevOverlay = !!overlayMap[prevNav];
-        const isNextOverlay = !!overlayMap[nextNav];
-
-        if (isNextOverlay) {
-          const next = overlayMap[nextNav];
-          document.body.classList.add('overflow-hidden');
-
-          if (!isPrevOverlay) {
-            // Home -> Live / Downloads / Saved: Home slides LEFT, new page glides IN from RIGHT
-            _setHomeParallax(0, 1, true);
-            requestAnimationFrame(() => _setHomeParallax(-26, 0.55, false));
-            _slideInPage(next.id, 100, next.render);
-          } else {
-            // Live <-> Downloads <-> Saved
-            const prev = overlayMap[prevNav];
-            _slideOutPage(prev.id, goingRight ? -26 : 100, false);
-            _slideInPage(next.id, goingRight ? 100 : -26, next.render);
-          }
-        } else {
-          // Returning to Home
+        const renderMap = { live: renderLivePage, downloads: renderDownloadsPage, saved: renderSavedPage };
+        if (nextNav === 'home') {
           state.homeMode = 'All';
           renderCategories();
           renderGallery();
-
-          if (isPrevOverlay) {
-            // Live / Downloads / Saved -> Home: Overlay glides OUT to RIGHT, Home glides IN from LEFT
-            _setHomeParallax(-26, 0.55, true);
-            _slideOutPage(overlayMap[prevNav].id, 100, false);
-            requestAnimationFrame(() => _setHomeParallax(0, 1, false));
-            document.body.classList.remove('overflow-hidden');
-          } else {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }
+        } else if (renderMap[nextNav]) {
+          renderMap[nextNav]();
         }
+
+        const outEls = _getElsForNav(prevNav);
+        const inEls = _getElsForNav(nextNav);
+
+        _clearTimerForNav(prevNav);
+        _clearTimerForNav(nextNav);
+
+        // Make incoming overlay visible & place it off-screen edge-to-edge (+100% or -100%)
+        if (nextNav !== 'home') {
+          inEls.forEach(el => {
+            el.style.zIndex = '35';
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+            el.scrollTop = 0;
+          });
+        }
+        if (prevNav !== 'home') {
+          outEls.forEach(el => {
+            el.style.zIndex = '33';
+          });
+        }
+
+        // Toggle body scroll lock cleanly
+        if (nextNav === 'home') {
+          document.body.classList.remove('overflow-hidden');
+        } else {
+          document.body.classList.add('overflow-hidden');
+        }
+
+        const inStart = goingRight ? 'translate3d(100%, 0, 0)' : 'translate3d(-100%, 0, 0)';
+        const outEnd = goingRight ? 'translate3d(-100%, 0, 0)' : 'translate3d(100%, 0, 0)';
+
+        // 1. Freeze transitions and snap BOTH pages to exact starting positions
+        [...outEls, ...inEls].forEach(el => el.classList.add('rgx-no-trans'));
+        outEls.forEach(el => { el.style.transform = 'translate3d(0%, 0, 0)'; el.style.opacity = '1'; });
+        inEls.forEach(el => { el.style.transform = inStart; el.style.opacity = '1'; });
+
+        // 2. Commit single reflow so both pages start at exact pixel-locked frame 0
+        if (inEls[0]) void inEls[0].offsetWidth;
+        else if (outEls[0]) void outEls[0].offsetWidth;
+
+        // 3. Re-enable transitions and slide BOTH simultaneously in ONE rAF callback
+        [...outEls, ...inEls].forEach(el => el.classList.remove('rgx-no-trans'));
+        requestAnimationFrame(() => {
+          outEls.forEach(el => { el.style.transform = outEnd; });
+          inEls.forEach(el => { el.style.transform = 'translate3d(0%, 0, 0)'; });
+        });
+
+        // 4. Clean up after 540ms
+        _setTimerForNav(prevNav, () => {
+          if (prevNav !== 'home') {
+            outEls.forEach(el => {
+              el.classList.add('hidden');
+              el.classList.remove('flex');
+              el.style.transform = '';
+              el.style.opacity = '';
+            });
+          } else {
+            outEls.forEach(el => {
+              el.style.transform = '';
+              el.style.opacity = '';
+            });
+          }
+        }, 550);
+
+        _setTimerForNav(nextNav, () => {
+          inEls.forEach(el => {
+            el.style.transform = '';
+            el.style.opacity = '';
+          });
+        }, 550);
       }
 
       // Override global close helpers so back-button uses smooth slide out too
