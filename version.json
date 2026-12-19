@@ -1,4 +1,4 @@
 {
-  "version": "10.4",
-  "notes": "Added the Option 1 Neon Cyber Slash app-opening splash animation at a silky 0.75x speed with pure GPU transform/opacity transitions and automatic self-cleanup."
+  "version": "10.4.1",
+  "notes": "Updated splash screen tagline from '4K AMOLED Studio' to 'RG X Studio'."
 }
