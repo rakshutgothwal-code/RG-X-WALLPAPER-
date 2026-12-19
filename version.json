@@ -1,4 +1,4 @@
 {
-  "version": "10.2",
-  "notes": "Saved Home wallpaper order across app restarts (only shuffles when you tap Refresh!), prevented background fetch from aborting in-flight image downloads, added preconnect hints, and switched top 6 visible cards to eager high-priority loading."
+  "version": "10.3",
+  "notes": "Hotfix: Fixed Home page vertical scrolling lock on Android WebView by replacing html/body overflow-x: hidden with body overflow-x: clip, setting explicit touch-action: pan-y on Home and wallpaper cards, and clearing idle header/main transforms."
 }

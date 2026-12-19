@@ -456,7 +456,7 @@
 
 
     /* === v9.9.2 Smoothness & Crisp Touch Response Polish === */
-    button, a, [role="button"], .cat-btn, .rgx-wp-card, .rgx-menu-item, .rgx-share-btn {
+    button, a, [role="button"], .cat-btn, .rgx-menu-item, .rgx-share-btn {
       touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
       user-select: none;
@@ -467,6 +467,7 @@
       transition-duration: 70ms !important;
     }
     .rgx-wp-card {
+      touch-action: pan-y;
       transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.12s ease;
     }
     .rgx-wp-card:active {
@@ -485,16 +486,23 @@
       overscroll-behavior-x: contain;
     }
 
-    /* === v9.9.7 Native Horizontal Slide Transitions (Home <-> Live <-> Downloads <-> Saved) === */
-    html, body {
-      overflow-x: hidden;
+    /* === v10.3 Horizontal Slide Clipping (ZERO vertical scroll lock on Android WebView!) === */
+    html {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    body {
+      overflow-x: clip;
+      overflow-y: auto;
+      touch-action: pan-y;
+    }
+    #homeMain {
+      touch-action: pan-y;
     }
     .rgx-slide-host {
       transition: transform 0.48s cubic-bezier(0.32, 0.72, 0, 1);
-      will-change: transform;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      transform: translate3d(0, 0, 0);
     }
     .rgx-slide-page {
       background: #000000;
@@ -520,7 +528,7 @@
     }
   </style>
 </head>
-<body class="relative min-h-screen bg-black text-zinc-100 antialiased pb-28 overflow-x-hidden selection:bg-violet-500/30">
+<body class="relative min-h-screen bg-black text-zinc-100 antialiased pb-28 selection:bg-violet-500/30">
 
   <!-- Soft Violet-Cyan Ambient Glow -->
   <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
@@ -2920,7 +2928,7 @@
     }
 
 
-    const RGX_APP_VERSION = '10.2';
+    const RGX_APP_VERSION = '10.3';
 
     function compareVersions(a, b) {
       const pa = String(a || '0').split('.').map(Number);
@@ -3037,6 +3045,7 @@
         state.wallpapers = smartShuffleAll(state.wallpapers);
         saveHomeOrder(state.wallpapers);
       }
+      document.body.classList.remove('overflow-hidden');
       updateDockHighlight('home');
       renderCategories();
       renderGallery();
