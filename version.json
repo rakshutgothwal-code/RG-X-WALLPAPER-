@@ -1,4 +1,4 @@
 {
-  "version": "9.9.4",
-  "notes": "Cleaned up Live Wallpapers tab & icon to match the native RG X violet/cyan glass theme with a minimal play button icon (removed YouTube red box theme)."
+  "version": "9.9.5",
+  "notes": "Restored the rounded-rect play outline icon in the bottom dock (Live tab page untouched) and added a smooth spring-sliding active pill indicator across Home, Live, Downloads, and Saved."
 }

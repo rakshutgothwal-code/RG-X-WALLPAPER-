@@ -203,7 +203,25 @@
     }
     .nav-btn.nav-btn-pop svg,
     .nav-btn.nav-btn-pop i {
-      animation: rgxDockPop 0.32s cubic-bezier(0.22, 1.4, 0.36, 1);
+      animation: rgxDockPop 0.30s cubic-bezier(0.22, 1.38, 0.36, 1);
+    }
+    #dockActivePill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.12) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 4px 14px rgba(0, 0, 0, 0.32);
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.38s cubic-bezier(0.22, 1.24, 0.36, 1), width 0.28s ease, height 0.28s ease, opacity 0.18s ease;
+      will-change: transform;
+      opacity: 0;
+    }
+    #dockActivePill.no-anim {
+      transition: none !important;
     }
     body.has-admob-banner #studioEditSheet {
       padding-bottom: calc(max(env(safe-area-inset-bottom, 0px), 16px) + 68px) !important;
@@ -894,19 +912,21 @@
 
   <!-- Floating Frosted Glass Pill Bottom Dock (4-Tab: Home, Live, Downloads, Saved) -->
   <div id="bottomDockWrap" style="bottom: max(env(safe-area-inset-bottom, 0px), 16px);" class="fixed inset-x-0 z-40 flex justify-center px-5 pointer-events-none">
-    <nav class="pointer-events-auto flex w-full max-w-[310px] items-center justify-around rounded-full glass-dock px-3 py-2.5">
-      <button type="button" data-nav="home" class="nav-btn flex h-10 w-12 items-center justify-center rounded-full text-white transition active:scale-90" aria-label="Home">
+    <nav id="bottomDockNav" class="pointer-events-auto relative flex w-full max-w-[310px] items-center justify-around rounded-full glass-dock px-3 py-2.5">
+      <span id="dockActivePill" aria-hidden="true"></span>
+      <button type="button" data-nav="home" class="nav-btn relative z-10 flex h-10 w-12 items-center justify-center rounded-full text-white transition active:scale-90" aria-label="Home">
         <i data-lucide="home" class="h-5 w-5"></i>
       </button>
-      <button type="button" data-nav="live" class="nav-btn flex h-10 w-12 items-center justify-center rounded-full text-zinc-400 hover:text-white transition active:scale-90" aria-label="Live Wallpapers">
-        <svg viewBox="0 0 24 24" class="h-[20px] w-[20px] translate-x-[1px]" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
-          <polygon points="6.5 4.8 19.5 12 6.5 19.2 6.5 4.8"/>
+      <button type="button" data-nav="live" class="nav-btn relative z-10 flex h-10 w-12 items-center justify-center rounded-full text-zinc-200/80 hover:text-white transition active:scale-90" aria-label="Live Wallpapers">
+        <svg viewBox="0 0 24 24" class="h-[22px] w-[22px]" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.2" y="4.8" width="19.6" height="14.4" rx="4.2"/>
+          <path d="M10.2 9.1v5.8l5-2.9-5-2.9z" fill="currentColor" stroke="none"/>
         </svg>
       </button>
-      <button type="button" data-nav="downloads" class="nav-btn flex h-10 w-12 items-center justify-center rounded-full text-zinc-400 hover:text-white transition active:scale-90" aria-label="Downloads">
+      <button type="button" data-nav="downloads" class="nav-btn relative z-10 flex h-10 w-12 items-center justify-center rounded-full text-zinc-200/80 hover:text-white transition active:scale-90" aria-label="Downloads">
         <i data-lucide="download" class="h-5 w-5"></i>
       </button>
-      <button type="button" data-nav="saved" class="nav-btn flex h-10 w-12 items-center justify-center rounded-full text-zinc-400 hover:text-white transition active:scale-90" aria-label="Saved">
+      <button type="button" data-nav="saved" class="nav-btn relative z-10 flex h-10 w-12 items-center justify-center rounded-full text-zinc-200/80 hover:text-white transition active:scale-90" aria-label="Saved">
         <i data-lucide="heart" class="h-5 w-5"></i>
       </button>
     </nav>
@@ -1919,14 +1939,32 @@
       if (!state.activeCatPage) document.body.classList.remove('overflow-hidden');
     }
 
-    function updateDockHighlight(nav) {
+    function moveDockPill(nav, instant) {
+      const pill = document.getElementById('dockActivePill');
+      const dock = document.getElementById('bottomDockNav');
+      if (!pill || !dock) return;
+      const target = dock.querySelector(`.nav-btn[data-nav="${nav}"]`);
+      if (!target) return;
+      if (instant) pill.classList.add('no-anim');
+      pill.style.width = target.offsetWidth + 'px';
+      pill.style.height = target.offsetHeight + 'px';
+      pill.style.transform = `translate3d(${target.offsetLeft}px, ${target.offsetTop}px, 0)`;
+      pill.style.opacity = '1';
+      if (instant) {
+        void pill.offsetWidth;
+        pill.classList.remove('no-anim');
+      }
+    }
+
+    function updateDockHighlight(nav, instant) {
       state.activeNav = nav;
       document.querySelectorAll('.nav-btn').forEach(b => {
         const act = b.dataset.nav === nav;
-        b.className = `nav-btn flex h-10 w-12 items-center justify-center rounded-full transition active:scale-90 ${
-          act ? 'text-white bg-white/18 shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] nav-btn-pop' : 'text-zinc-200/80 hover:text-white'
+        b.className = `nav-btn relative z-10 flex h-10 w-12 items-center justify-center rounded-full transition active:scale-90 ${
+          act ? 'text-white nav-btn-pop' : 'text-zinc-200/80 hover:text-white'
         }`;
       });
+      moveDockPill(nav, !!instant);
     }
 
     function openLivePage() {
@@ -2600,7 +2638,7 @@
     }
 
 
-    const RGX_APP_VERSION = '9.9.4';
+    const RGX_APP_VERSION = '9.9.5';
 
     function compareVersions(a, b) {
       const pa = String(a || '0').split('.').map(Number);
@@ -3157,6 +3195,10 @@
           }
         });
       });
+
+      // Place sliding dock pill initially (no animation) & keep synced on resize
+      requestAnimationFrame(() => moveDockPill(state.activeNav || 'home', true));
+      window.addEventListener('resize', () => moveDockPill(state.activeNav || 'home', true), { passive: true });
 
       // Preview Modal
       document.getElementById('closePreviewBtn').addEventListener('click', closePreview);
