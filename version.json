@@ -1,4 +1,4 @@
 {
-  "version": "9.9.3",
-  "notes": "Bottom dock now stays at bottom until a real AdMob banner loads, then glides up with a spring animation; replaced 2nd dock tab (Studio/Mash) with YouTube-style play button Live Wallpapers page."
+  "version": "9.9.4",
+  "notes": "Cleaned up Live Wallpapers tab & icon to match the native RG X violet/cyan glass theme with a minimal play button icon (removed YouTube red box theme)."
 }
