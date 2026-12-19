@@ -1,4 +1,4 @@
 {
-  "version": "10.9",
-  "notes": "Fixed Preview wallpaper left-offset black bar caused by Tailwind img max-width: 100% clamping .rgx-hp-wall width. Added max-width: none !important, safe parallax/crop bleed bounds (zero black edges), and defaulted Preview to center page (Page 2 / 3)."
+  "version": "11.0",
+  "notes": "Smooth 60fps Refresh fix: fixed bottom Refresh button arrow spinning forever (moved spin class to #refreshAllBtn + guaranteed cleanup), added smooth opacity fade + rAF shuffle, and moved remote GitHub fetch to non-blocking background so Pull-to-Refresh & Refresh button finish cleanly with zero lag."
 }

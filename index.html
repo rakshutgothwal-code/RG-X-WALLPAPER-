@@ -243,6 +243,14 @@
     }
     .rgx-hp-toggle.on .rgx-hp-thumb { transform: translateX(18px); }
     
+        #refreshAllBtn.rgx-refreshing svg,
+    #refreshAllBtn.rgx-refreshing i {
+      animation: xPtrSpin 0.85s linear infinite;
+    }
+    #galleryGrid {
+      transition: opacity 0.22s ease;
+    }
+    
     .ptr-spinning {
       animation: xPtrSpin 1.15s cubic-bezier(0.32, 0.72, 0, 1) infinite;
       filter: drop-shadow(0 0 7px rgba(236,72,153,0.75));
@@ -3247,7 +3255,7 @@
     }
 
 
-    const RGX_APP_VERSION = '10.9';
+    const RGX_APP_VERSION = '11.0';
 
     function compareVersions(a, b) {
       const pa = String(a || '0').split('.').map(Number);
@@ -3372,20 +3380,43 @@
       renderGallery();
 
       let isRefreshing = false;
+      function stopRefreshSpinner() {
+        const btn = document.getElementById('refreshAllBtn');
+        if (btn) btn.classList.remove('rgx-refreshing');
+        const ic = document.getElementById('refreshAllIcon');
+        if (ic) ic.classList.remove('animate-spin');
+        document.querySelectorAll('#refreshAllBtn .animate-spin').forEach(el => el.classList.remove('animate-spin'));
+      }
+
       async function refreshAndShuffle() {
         if (isRefreshing) return;
         isRefreshing = true;
-        const icon = document.getElementById('refreshAllIcon');
-        if (icon) icon.classList.add('animate-spin');
-        state.wallpapers = smartShuffleAll(state.wallpapers);
-        saveHomeOrder(state.wallpapers);
-        renderGallery();
-        try { localStorage.removeItem('rgx_tree_fetched_at'); await loadRemoteWallpapers(); } catch (e) {}
-        setTimeout(() => {
-          if (icon) icon.classList.remove('animate-spin');
-          isRefreshing = false;
-        }, 550);
-        showToast('Refreshed & Shuffled!');
+        const btn = document.getElementById('refreshAllBtn');
+        if (btn) btn.classList.add('rgx-refreshing');
+        const grid = document.getElementById('galleryGrid');
+        try {
+          if (grid) grid.style.opacity = '0.35';
+          await new Promise(r => setTimeout(r, 110));
+          state.wallpapers = smartShuffleAll(state.wallpapers);
+          saveHomeOrder(state.wallpapers);
+          await new Promise(r => requestAnimationFrame(() => {
+            renderGallery();
+            requestAnimationFrame(r);
+          }));
+          if (grid) grid.style.opacity = '1';
+          showToast('Refreshed & Shuffled!');
+          // Check for new GitHub wallpapers in background so refresh NEVER lags or hangs on network!
+          try {
+            localStorage.removeItem('rgx_tree_fetched_at');
+            Promise.resolve(loadRemoteWallpapers()).catch(() => {});
+          } catch (e) {}
+        } finally {
+          setTimeout(() => {
+            if (grid) grid.style.opacity = '';
+            stopRefreshSpinner();
+            isRefreshing = false;
+          }, 420);
+        }
       }
 
       document.getElementById('refreshAllBtn')?.addEventListener('click', refreshAndShuffle);
@@ -3551,11 +3582,12 @@
             setTimeout(() => {
               if (ptrSvg) ptrSvg.classList.remove('ptr-spinning');
               if (ptrOrb) ptrOrb.classList.remove('ptr-orb-ready');
+              stopRefreshSpinner();
               ptrBusy = false;
               ptrPull = 0;
               ptrWasReady = false;
               applyPtrVisual(0, true);
-            }, 1050);
+            }, 520);
           });
         } else {
           ptrPull = 0;
