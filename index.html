@@ -740,9 +740,9 @@
   </header>
 
   <!-- Circular Frosted Glass Pull-to-Refresh Orb (Flagship Smooth Animation) -->
-  <div id="ptrIndicator" class="pointer-events-none fixed left-1/2 top-20 z-50 opacity-0 will-change-transform" style="transform: translate3d(-50%, -64px, 0) scale(0.55);">
-    <div id="ptrOrb" class="ptr-orb flex h-12 w-12 items-center justify-center rounded-full">
-      <svg id="ptrRingSvg" class="h-6 w-6 overflow-visible will-change-transform" viewBox="0 0 36 36" style="transform: rotate(0deg);">
+  <div id="ptrIndicator" class="pointer-events-none fixed left-1/2 z-20 flex flex-col items-center gap-1 opacity-0" style="top: 136px; transform: translate3d(-50%, 6px, 0) scale(0.86);">
+    <div id="ptrOrb" class="ptr-orb flex h-11 w-11 items-center justify-center rounded-full">
+      <svg id="ptrRingSvg" class="h-5.5 w-5.5 overflow-visible will-change-transform" viewBox="0 0 36 36" style="width:22px;height:22px;transform: rotate(0deg);">
         <defs>
           <linearGradient id="xPtrG" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stop-color="#ff3b5c" />
@@ -753,6 +753,7 @@
         <polygon id="ptrXPoly" points="4,4 12,4 18,13 24,4 32,4 22.5,18 32,32 24,32 18,23 12,32 4,32 13.5,18" fill="url(#xPtrG)" fill-opacity="0.28" stroke="url(#xPtrG)" stroke-width="2.2" stroke-linejoin="round" />
       </svg>
     </div>
+    <span id="ptrLabel" class="text-[9px] font-bold uppercase tracking-widest text-zinc-300/90 transition-colors">Pull to refresh</span>
   </div>
 
   <main id="homeMain" class="rgx-slide-host mx-auto max-w-2xl px-4 pt-4">
@@ -3042,7 +3043,7 @@
     }
 
 
-    const RGX_APP_VERSION = '10.6';
+    const RGX_APP_VERSION = '10.7';
 
     function compareVersions(a, b) {
       const pa = String(a || '0').split('.').map(Number);
@@ -3186,12 +3187,22 @@
       document.getElementById('refreshAllBtn')?.addEventListener('click', refreshAndShuffle);
 
       // Flagship Smooth Elastic Circular Glass Pull-to-Refresh (Bidirectional Unwind & Cancel)
-      let ptrStartY = 0, ptrPull = 0, ptrActive = false, ptrWasReady = false, ptrBusy = false;
+      let ptrStartX = 0, ptrStartY = 0, ptrPull = 0, ptrActive = false, ptrMode = null, ptrWasReady = false, ptrBusy = false, ptrOnHero = false;
       const ptrEl = document.getElementById('ptrIndicator');
       const ptrOrb = document.getElementById('ptrOrb');
       const ptrSvg = document.getElementById('ptrRingSvg');
       const ptrXPoly = document.getElementById('ptrXPoly');
-      const PTR_THRESHOLD = 52; // Smooth ~90px thumb pull
+      const ptrLabel = document.getElementById('ptrLabel');
+      const ptrHomeMain = document.getElementById('homeMain');
+      const ptrHeaderEl = document.getElementById('homeHeader');
+      const PTR_THRESHOLD = 68; // ~115px smooth thumb pull
+      const PTR_MAX_SHIFT = 92;
+
+      function syncPtrAnchorTop() {
+        if (!ptrEl || !ptrHeaderEl) return;
+        const rect = ptrHeaderEl.getBoundingClientRect();
+        if (rect.bottom > 40) ptrEl.style.top = Math.round(rect.bottom + 4) + 'px';
+      }
 
       function applyPtrVisual(pull, animate) {
         if (!ptrEl || !ptrSvg || !ptrOrb) return;
@@ -3206,25 +3217,56 @@
         ptrOrb.classList.toggle('ptr-orb-ready', ready);
         ptrSvg.classList.toggle('ptr-x-ready', ready);
 
-        const y = -62 + pull * 1.35; // Glides smoothly down from -62px to +18px
-        const scale = ready ? 1.1 : (0.55 + progress * 0.45);
-        const opacity = pull <= 1 ? 0 : Math.min(progress * 1.35, 1);
+        // Shift ENTIRE Home content (Hero slider + wallpapers below) smoothly down!
+        const shift = Math.min(PTR_MAX_SHIFT, pull);
+        if (ptrHomeMain) {
+          if (pull <= 0.5 && !ptrBusy) {
+            ptrHomeMain.style.transition = animate ? 'transform 0.52s cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
+            ptrHomeMain.style.transform = 'translate3d(0, 0px, 0)';
+            if (animate) {
+              setTimeout(() => {
+                if (!ptrActive && !ptrBusy && ptrPull <= 0.5 && ptrHomeMain) {
+                  // Clear GPU transform when idle so Android WebView scroll stays 100% unlocked!
+                  ptrHomeMain.style.transform = '';
+                  ptrHomeMain.style.transition = '';
+                }
+              }, 540);
+            } else {
+              ptrHomeMain.style.transform = '';
+              ptrHomeMain.style.transition = '';
+            }
+          } else {
+            ptrHomeMain.style.transition = animate ? 'transform 0.52s cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
+            ptrHomeMain.style.transform = `translate3d(0, ${shift}px, 0)`;
+          }
+        }
 
-        // Zero-lag 1:1 tracking while pulling: slow pull = slow drop/spin, fast pull = fast drop/spin
+        // X orb sits strictly BELOW category pills (never overlaps Jungle/Anime/Cars!)
+        const orbY = Math.min(18, Math.max(-6, (shift - 52) * 0.45));
+        const scale = ready ? 1.08 : (0.76 + progress * 0.24);
+        const opacity = pull <= 2 ? 0 : Math.min(progress * 1.45, 1);
+
         ptrEl.style.transition = animate
-          ? 'transform 0.58s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.48s ease'
+          ? 'transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease'
           : 'none';
         ptrEl.style.opacity = String(opacity);
-        ptrEl.style.transform = `translate3d(-50%, ${y}px, 0) scale(${scale})`;
+        ptrEl.style.transform = `translate3d(-50%, ${orbY}px, 0) scale(${scale})`;
 
-        // X rotates strictly proportional to pull distance and LOCKS at 360deg (stops rotating) when ready!
+        // Slow pull = slow spin, fast pull = fast spin, LOCKS strictly at 360deg when ready!
         const deg = ready ? 360 : (progress * 360);
         const xScale = ready ? 1.06 : (0.86 + progress * 0.14);
-        ptrSvg.style.transition = animate
-          ? 'transform 0.54s cubic-bezier(0.22, 1, 0.36, 1)'
-          : 'none';
-        ptrSvg.style.transform = `rotate(${deg}deg) scale(${xScale})`;
-        if (ptrXPoly) ptrXPoly.setAttribute('fill-opacity', ready ? '0.42' : String((0.18 + progress * 0.16).toFixed(2)));
+        if (!ptrSvg.classList.contains('ptr-spinning')) {
+          ptrSvg.style.transition = animate
+            ? 'transform 0.48s cubic-bezier(0.22, 1, 0.36, 1)'
+            : 'none';
+          ptrSvg.style.transform = `rotate(${deg}deg) scale(${xScale})`;
+        }
+        if (ptrXPoly) ptrXPoly.setAttribute('fill-opacity', ready ? '0.46' : String((0.18 + progress * 0.18).toFixed(2)));
+        if (ptrLabel) {
+          ptrLabel.textContent = ptrBusy ? 'Refreshing...' : (ready ? 'Release to refresh!' : 'Pull to refresh');
+          ptrLabel.classList.toggle('text-pink-300', ready);
+          ptrLabel.classList.toggle('text-zinc-300/90', !ready);
+        }
       }
 
       window.addEventListener('touchstart', e => {
@@ -3233,12 +3275,19 @@
           !document.getElementById('searchPage')?.classList.contains('hidden') ||
           !document.getElementById('previewModal')?.classList.contains('hidden') ||
           !document.getElementById('generatorModal')?.classList.contains('hidden') ||
-          !document.getElementById('downloadsPage')?.classList.contains('hidden');
-        if (!modalOpen && state.homeMode === 'All' && window.scrollY <= 2 && !e.target.closest('#heroViewport')) {
+          !document.getElementById('downloadsPage')?.classList.contains('hidden') ||
+          !document.getElementById('livePage')?.classList.contains('hidden') ||
+          !document.getElementById('depthPage')?.classList.contains('hidden') ||
+          !document.getElementById('savedPage')?.classList.contains('hidden');
+        if (!modalOpen && state.homeMode === 'All' && window.scrollY <= 2) {
+          ptrStartX = e.touches[0].clientX;
           ptrStartY = e.touches[0].clientY;
+          ptrOnHero = Boolean(e.target.closest && e.target.closest('#heroViewport'));
           ptrPull = 0;
+          ptrMode = null;
           ptrWasReady = false;
           ptrActive = true;
+          syncPtrAnchorTop();
           if (ptrSvg) { ptrSvg.classList.remove('ptr-spinning', 'ptr-x-ready'); }
         }
       }, { passive: true });
@@ -3247,47 +3296,64 @@
         if (!ptrActive || ptrBusy) return;
         if (window.scrollY > 2) {
           ptrPull = 0;
+          ptrMode = null;
           applyPtrVisual(0, true);
           return;
         }
+        const dx = e.touches[0].clientX - ptrStartX;
         const dy = e.touches[0].clientY - ptrStartY;
-        // Smooth elastic resistance both pulling down AND sliding back up to cancel
-        const raw = Math.max(0, dy - 6);
-        ptrPull = raw > 0 ? Math.min(72, raw * 0.58) : 0;
+
+        // Smart direction lock: horizontal swipe on Hero changes slides; vertical pull refreshes!
+        if (!ptrMode) {
+          if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+          if (ptrOnHero && Math.abs(dx) > Math.abs(dy)) {
+            ptrMode = 'hero';
+            return;
+          } else if (dy > 0 && Math.abs(dy) >= Math.abs(dx)) {
+            ptrMode = 'ptr';
+          } else {
+            return;
+          }
+        }
+        if (ptrMode !== 'ptr') return;
+
+        const raw = Math.max(0, dy);
+        ptrPull = raw > 0 ? Math.min(PTR_MAX_SHIFT, raw * 0.62) : 0;
         applyPtrVisual(ptrPull, false);
       }, { passive: true });
 
       window.addEventListener('touchend', () => {
         if (!ptrActive || ptrBusy) return;
+        const wasPtr = ptrMode === 'ptr';
         ptrActive = false;
-        const shouldTrigger = ptrPull >= PTR_THRESHOLD && window.scrollY <= 2;
+        ptrMode = null;
+        if (!wasPtr) return;
 
+        const shouldTrigger = ptrPull >= PTR_THRESHOLD && window.scrollY <= 2;
         if (shouldTrigger) {
           ptrBusy = true;
-          if (ptrEl) {
-            ptrEl.style.transition = 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease';
-            ptrEl.style.opacity = '1';
-            ptrEl.style.transform = 'translate3d(-50%, 14px, 0) scale(1)';
-          }
-          if (ptrOrb) ptrOrb.classList.add('ptr-orb-ready');
+          syncPtrAnchorTop();
           if (ptrSvg) {
             ptrSvg.classList.remove('ptr-x-ready');
             ptrSvg.style.transition = 'none';
             ptrSvg.style.transform = '';
             ptrSvg.classList.add('ptr-spinning');
           }
+          if (ptrOrb) ptrOrb.classList.add('ptr-orb-ready');
+          if (ptrLabel) ptrLabel.textContent = 'Refreshing...';
+          applyPtrVisual(PTR_THRESHOLD + 8, true);
+
           Promise.resolve(refreshAndShuffle()).finally(() => {
             setTimeout(() => {
               if (ptrSvg) ptrSvg.classList.remove('ptr-spinning');
               if (ptrOrb) ptrOrb.classList.remove('ptr-orb-ready');
+              ptrBusy = false;
               ptrPull = 0;
               ptrWasReady = false;
               applyPtrVisual(0, true);
-              setTimeout(() => { ptrBusy = false; }, 640);
             }, 1050);
           });
         } else {
-          // Smooth spring animation unwinding the circle and gliding back up!
           ptrPull = 0;
           ptrWasReady = false;
           applyPtrVisual(0, true);

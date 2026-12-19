@@ -1,4 +1,4 @@
 {
-  "version": "10.6",
-  "notes": "Confirmed Android WebView vertical scroll fix + Cyber X Spin Pull-to-Refresh with 1:1 speed-matched drag rotation that locks still at release threshold."
+  "version": "10.7",
+  "notes": "Pull-to-Refresh v2: Cyber X now sits cleanly BELOW category pills (never overlapping), pulling down works from anywhere including Hero slider (with horizontal swipe preserved), and the entire Home content shifts down smoothly (transform cleared when idle to keep scroll 100% unlocked)."
 }
