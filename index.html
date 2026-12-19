@@ -56,7 +56,6 @@
       font-family: 'Inter', system-ui, sans-serif;
       background-color: #000000;
       color: #f4f4f5;
-      overscroll-behavior-y: contain;
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -111,7 +110,6 @@
       -webkit-overflow-scrolling: touch;
     }
     body {
-      overscroll-behavior-y: contain;
     }
     .glass-card {
       background: rgba(18, 20, 28, 0.72);
@@ -121,9 +119,6 @@
     /* 90fps Virtualized Wallpaper Card (zero layout thrash offscreen) */
     .rgx-wp-card {
       background-color: #0d0e15;
-      contain: layout style paint;
-      transform: translateZ(0);
-      backface-visibility: hidden;
     }
     /* Zero per-card backdrop-filter (eliminates 149 GPU blur passes during fast scroll!) */
     .card-fav-btn {
@@ -154,32 +149,29 @@
     .card-anim { animation: fadeUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
     .page-enter { animation: slideInRight 0.24s cubic-bezier(0.22, 1, 0.36, 1) both; }
     input[type="range"] { accent-color: #a78bfa; }
-    @keyframes ptrSpin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-    @keyframes ptrDash {
-      0% { stroke-dashoffset: 56; }
-      50% { stroke-dashoffset: 16; }
-      100% { stroke-dashoffset: 56; }
+    @keyframes xPtrSpin {
+      0%   { transform: rotate(0deg) scale(0.94); }
+      50%  { transform: rotate(180deg) scale(1.08); }
+      100% { transform: rotate(360deg) scale(0.94); }
     }
     .ptr-orb {
-      background: linear-gradient(145deg, rgba(255,255,255,0.16), rgba(139,92,246,0.16) 55%, rgba(6,182,212,0.14));
+      background: linear-gradient(145deg, rgba(255,255,255,0.16), rgba(236,72,153,0.16) 52%, rgba(139,92,246,0.18));
       backdrop-filter: blur(12px) saturate(150%);
       -webkit-backdrop-filter: blur(12px) saturate(150%);
       border: 1px solid rgba(255,255,255,0.26);
-      box-shadow: 0 10px 30px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.28);
-      transition: box-shadow 0.45s ease, border-color 0.45s ease;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.48), inset 0 1px 0 rgba(255,255,255,0.28);
+      transition: box-shadow 0.25s ease, border-color 0.25s ease;
     }
     .ptr-orb-ready {
-      border-color: rgba(167,139,250,0.75);
-      box-shadow: 0 0 24px rgba(139,92,246,0.55), 0 0 12px rgba(34,211,238,0.4), inset 0 1px 0 rgba(255,255,255,0.4);
+      border-color: rgba(236,72,153,0.92);
+      box-shadow: 0 0 26px rgba(236,72,153,0.62), 0 0 14px rgba(139,92,246,0.52), inset 0 1px 0 rgba(255,255,255,0.48);
+    }
+    .ptr-x-ready {
+      filter: drop-shadow(0 0 8px rgba(236,72,153,0.9)) drop-shadow(0 0 4px rgba(255,59,92,0.75));
     }
     .ptr-spinning {
-      animation: ptrSpin 1.45s linear infinite;
-    }
-    .ptr-spinning #ptrRingArc {
-      animation: ptrDash 2.0s ease-in-out infinite;
+      animation: xPtrSpin 1.15s cubic-bezier(0.32, 0.72, 0, 1) infinite;
+      filter: drop-shadow(0 0 7px rgba(236,72,153,0.75));
     }
     :root {
       --rgx-banner-offset: 0px;
@@ -471,8 +463,9 @@
       transform: scale(0.97) translateZ(0);
       opacity: 0.92;
     }
+    /* v10.6: Never promote tall 15,000px+ grids to a single GPU texture layer! */
     #galleryGrid, #categoryGrid, #downloadsGrid, #searchResultsGrid {
-      transform: translate3d(0, 0, 0);
+      transform: none;
     }
     #openSearchBarBtn {
       will-change: width, padding;
@@ -493,8 +486,6 @@
     }
     .rgx-slide-host {
       transition: transform 0.48s cubic-bezier(0.32, 0.72, 0, 1);
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
     }
     .rgx-slide-page {
       background: #000000;
@@ -751,16 +742,15 @@
   <!-- Circular Frosted Glass Pull-to-Refresh Orb (Flagship Smooth Animation) -->
   <div id="ptrIndicator" class="pointer-events-none fixed left-1/2 top-20 z-50 opacity-0 will-change-transform" style="transform: translate3d(-50%, -64px, 0) scale(0.55);">
     <div id="ptrOrb" class="ptr-orb flex h-12 w-12 items-center justify-center rounded-full">
-      <svg id="ptrRingSvg" class="h-6 w-6 will-change-transform" viewBox="0 0 28 28" style="transform: rotate(-90deg);">
-        <circle cx="14" cy="14" r="10.5" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="2.6" />
-        <circle id="ptrRingArc" cx="14" cy="14" r="10.5" fill="none" stroke="url(#ptrGrad)" stroke-width="2.7" stroke-linecap="round" stroke-dasharray="65.97" stroke-dashoffset="65.97" />
+      <svg id="ptrRingSvg" class="h-6 w-6 overflow-visible will-change-transform" viewBox="0 0 36 36" style="transform: rotate(0deg);">
         <defs>
-          <linearGradient id="ptrGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#c4b5fd" />
-            <stop offset="50%" stop-color="#a78bfa" />
-            <stop offset="100%" stop-color="#22d3ee" />
+          <linearGradient id="xPtrG" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ff3b5c" />
+            <stop offset="50%" stop-color="#ec4899" />
+            <stop offset="100%" stop-color="#8b5cf6" />
           </linearGradient>
         </defs>
+        <polygon id="ptrXPoly" points="4,4 12,4 18,13 24,4 32,4 22.5,18 32,32 24,32 18,23 12,32 4,32 13.5,18" fill="url(#xPtrG)" fill-opacity="0.28" stroke="url(#xPtrG)" stroke-width="2.2" stroke-linejoin="round" />
       </svg>
     </div>
   </div>
@@ -3052,7 +3042,7 @@
     }
 
 
-    const RGX_APP_VERSION = '10.5';
+    const RGX_APP_VERSION = '10.6';
 
     function compareVersions(a, b) {
       const pa = String(a || '0').split('.').map(Number);
@@ -3169,7 +3159,9 @@
         state.wallpapers = smartShuffleAll(state.wallpapers);
         saveHomeOrder(state.wallpapers);
       }
-      document.body.classList.remove('overflow-hidden');
+      document.body.classList.remove('overflow-hidden', 'rgx-sliding');
+      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
       updateDockHighlight('home');
       renderCategories();
       renderGallery();
@@ -3198,12 +3190,11 @@
       const ptrEl = document.getElementById('ptrIndicator');
       const ptrOrb = document.getElementById('ptrOrb');
       const ptrSvg = document.getElementById('ptrRingSvg');
-      const ptrArc = document.getElementById('ptrRingArc');
-      const PTR_CIRC = 65.97;
+      const ptrXPoly = document.getElementById('ptrXPoly');
       const PTR_THRESHOLD = 52; // Smooth ~90px thumb pull
 
       function applyPtrVisual(pull, animate) {
-        if (!ptrEl || !ptrArc || !ptrSvg || !ptrOrb) return;
+        if (!ptrEl || !ptrSvg || !ptrOrb) return;
         const progress = Math.max(0, Math.min(pull / PTR_THRESHOLD, 1));
         const ready = progress >= 1;
         if (ready && !ptrWasReady) {
@@ -3213,26 +3204,27 @@
           ptrWasReady = false;
         }
         ptrOrb.classList.toggle('ptr-orb-ready', ready);
+        ptrSvg.classList.toggle('ptr-x-ready', ready);
 
         const y = -62 + pull * 1.35; // Glides smoothly down from -62px to +18px
-        const scale = ready ? 1.08 : (0.55 + progress * 0.45);
-        const opacity = pull <= 1 ? 0 : Math.min(progress * 1.3, 1);
+        const scale = ready ? 1.1 : (0.55 + progress * 0.45);
+        const opacity = pull <= 1 ? 0 : Math.min(progress * 1.35, 1);
 
+        // Zero-lag 1:1 tracking while pulling: slow pull = slow drop/spin, fast pull = fast drop/spin
         ptrEl.style.transition = animate
-          ? 'transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.52s ease'
-          : 'transform 0.12s ease-out, opacity 0.12s ease-out';
+          ? 'transform 0.58s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.48s ease'
+          : 'none';
         ptrEl.style.opacity = String(opacity);
         ptrEl.style.transform = `translate3d(-50%, ${y}px, 0) scale(${scale})`;
 
-        ptrArc.style.transition = animate
-          ? 'stroke-dashoffset 0.58s cubic-bezier(0.22, 1, 0.36, 1)'
-          : 'stroke-dashoffset 0.12s ease-out';
-        ptrArc.style.strokeDashoffset = String(PTR_CIRC * (1 - progress));
-
+        // X rotates strictly proportional to pull distance and LOCKS at 360deg (stops rotating) when ready!
+        const deg = ready ? 360 : (progress * 360);
+        const xScale = ready ? 1.06 : (0.86 + progress * 0.14);
         ptrSvg.style.transition = animate
-          ? 'transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)'
-          : 'transform 0.12s ease-out';
-        ptrSvg.style.transform = `rotate(${-90 + progress * 180}deg)`;
+          ? 'transform 0.54s cubic-bezier(0.22, 1, 0.36, 1)'
+          : 'none';
+        ptrSvg.style.transform = `rotate(${deg}deg) scale(${xScale})`;
+        if (ptrXPoly) ptrXPoly.setAttribute('fill-opacity', ready ? '0.42' : String((0.18 + progress * 0.16).toFixed(2)));
       }
 
       window.addEventListener('touchstart', e => {
@@ -3247,7 +3239,7 @@
           ptrPull = 0;
           ptrWasReady = false;
           ptrActive = true;
-          if (ptrSvg) ptrSvg.classList.remove('ptr-spinning');
+          if (ptrSvg) { ptrSvg.classList.remove('ptr-spinning', 'ptr-x-ready'); }
         }
       }, { passive: true });
 
@@ -3279,6 +3271,7 @@
           }
           if (ptrOrb) ptrOrb.classList.add('ptr-orb-ready');
           if (ptrSvg) {
+            ptrSvg.classList.remove('ptr-x-ready');
             ptrSvg.style.transition = 'none';
             ptrSvg.style.transform = '';
             ptrSvg.classList.add('ptr-spinning');

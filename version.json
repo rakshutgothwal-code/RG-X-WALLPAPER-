@@ -1,4 +1,4 @@
 {
-  "version": "10.5",
-  "notes": "Complete Home scroll fix for Android WebView: removed nested overflow rules on html/body, kept inactive overlay pages cleanly display:none (hidden) while preserving pre-rendered cache, removed content-visibility scroll-height bug, and released splash pointer capture early."
+  "version": "10.6",
+  "notes": "Confirmed Android WebView vertical scroll fix + Cyber X Spin Pull-to-Refresh with 1:1 speed-matched drag rotation that locks still at release threshold."
 }
