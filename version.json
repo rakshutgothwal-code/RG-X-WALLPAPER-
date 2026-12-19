@@ -1,4 +1,4 @@
 {
-  "version": "9.9.5",
-  "notes": "Restored the rounded-rect play outline icon in the bottom dock (Live tab page untouched) and added a smooth spring-sliding active pill indicator across Home, Live, Downloads, and Saved."
+  "version": "9.9.6",
+  "notes": "Silky-smooth dock pill slide (0.52s expo ease-out, pure GPU transform), exactly 5% larger centered pill, and polished optical glass rims on the bottom dock and top header glass bar."
 }

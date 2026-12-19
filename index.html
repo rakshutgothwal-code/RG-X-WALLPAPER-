@@ -67,18 +67,18 @@
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 12px 32px rgba(0, 0, 0, 0.55);
     }
     .glass-btn {
-      background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(10px) saturate(140%);
-      -webkit-backdrop-filter: blur(10px) saturate(140%);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.06) 100%);
+      backdrop-filter: blur(12px) saturate(150%);
+      -webkit-backdrop-filter: blur(12px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: inset 0 1px 0.4px rgba(255, 255, 255, 0.34), 0 6px 18px rgba(0, 0, 0, 0.34);
     }
     .glass-search-bar {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.09), rgba(139, 92, 246, 0.08));
-      backdrop-filter: blur(10px) saturate(145%);
-      -webkit-backdrop-filter: blur(10px) saturate(145%);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 8px 24px rgba(0, 0, 0, 0.35);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0%, rgba(139, 92, 246, 0.07) 55%, rgba(255, 255, 255, 0.06) 100%);
+      backdrop-filter: blur(12px) saturate(155%);
+      -webkit-backdrop-filter: blur(12px) saturate(155%);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: inset 0 1.2px 0.5px rgba(255, 255, 255, 0.40), inset 0 -0.8px 0.4px rgba(255, 255, 255, 0.14), 0 8px 24px rgba(0, 0, 0, 0.38);
     }
     .glass-pill-active {
       background: linear-gradient(135deg, rgba(139, 92, 246, 0.45), rgba(6, 182, 212, 0.35));
@@ -91,16 +91,17 @@
     /* Clean See-Through Optical Glass (Reference Style: soft 10px blur, zero harsh glow!) */
     .glass-dock {
       position: relative;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(20, 20, 26, 0.18) 55%, rgba(255, 255, 255, 0.06) 100%);
-      backdrop-filter: blur(10px) saturate(115%) brightness(0.92);
-      -webkit-backdrop-filter: blur(10px) saturate(115%) brightness(0.92);
-      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0%, rgba(18, 19, 28, 0.26) 48%, rgba(255, 255, 255, 0.07) 100%);
+      backdrop-filter: blur(12px) saturate(145%) brightness(0.96);
+      -webkit-backdrop-filter: blur(12px) saturate(145%) brightness(0.96);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       box-shadow:
-        0 12px 32px rgba(0, 0, 0, 0.48),
-        inset 0 1.2px 0.5px rgba(255, 255, 255, 0.52),
-        inset 0 -1px 0.5px rgba(255, 255, 255, 0.26),
-        inset 1px 0 0 rgba(255, 255, 255, 0.18),
-        inset -1px 0 0 rgba(255, 255, 255, 0.14);
+        0 14px 36px rgba(0, 0, 0, 0.56),
+        0 2px 8px rgba(0, 0, 0, 0.34),
+        inset 0 1.4px 0.6px rgba(255, 255, 255, 0.62),
+        inset 0 -1px 0.6px rgba(255, 255, 255, 0.22),
+        inset 1px 0 0 rgba(255, 255, 255, 0.20),
+        inset -1px 0 0 rgba(255, 255, 255, 0.16);
     }
     html {
       scroll-behavior: auto;
@@ -212,11 +213,14 @@
       border-radius: 9999px;
       pointer-events: none;
       z-index: 0;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.12) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.26);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 4px 14px rgba(0, 0, 0, 0.32);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.14) 52%, rgba(255, 255, 255, 0.08) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      box-shadow:
+        inset 0 1.2px 0.5px rgba(255, 255, 255, 0.60),
+        inset 0 -1px 0.5px rgba(255, 255, 255, 0.18),
+        0 6px 18px rgba(0, 0, 0, 0.36);
       transform: translate3d(0, 0, 0);
-      transition: transform 0.38s cubic-bezier(0.22, 1.24, 0.36, 1), width 0.28s ease, height 0.28s ease, opacity 0.18s ease;
+      transition: transform 0.52s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.20s ease;
       will-change: transform;
       opacity: 0;
     }
@@ -325,12 +329,13 @@
       display: none;
     }
     .rgx-prog-blur .b3 {
-      backdrop-filter: blur(10px) saturate(135%);
-      -webkit-backdrop-filter: blur(10px) saturate(135%);
-      background: linear-gradient(to bottom, rgba(0,0,0,0.58) 0%, rgba(0,0,0,0.22) 52%, rgba(0,0,0,0) 100%);
-      mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.55) 44%, rgba(0,0,0,0) 82%);
-      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.55) 44%, rgba(0,0,0,0) 82%);
+      backdrop-filter: blur(13px) saturate(150%) brightness(0.95);
+      -webkit-backdrop-filter: blur(13px) saturate(150%) brightness(0.95);
+      background: linear-gradient(to bottom, rgba(6, 7, 12, 0.62) 0%, rgba(6, 7, 12, 0.26) 46%, rgba(6, 7, 12, 0.06) 76%, rgba(0, 0, 0, 0) 100%);
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.82) 32%, rgba(0,0,0,0.34) 62%, rgba(0,0,0,0) 94%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.82) 32%, rgba(0,0,0,0.34) 62%, rgba(0,0,0,0) 94%);
       transform: translate3d(0, 0, 0);
+      will-change: transform;
     }
     /* Smooth Pixel-Accurate Search Pill -> Exact 36x36 Menu-Matching Circle */
     #openSearchBarBtn {
@@ -1945,10 +1950,15 @@
       if (!pill || !dock) return;
       const target = dock.querySelector(`.nav-btn[data-nav="${nav}"]`);
       if (!target) return;
+      const scale = 1.05; // Exactly 5% larger
+      const w = +(target.offsetWidth * scale).toFixed(2);
+      const h = +(target.offsetHeight * scale).toFixed(2);
+      const left = +(target.offsetLeft - (w - target.offsetWidth) / 2).toFixed(2);
+      const top = +(target.offsetTop - (h - target.offsetHeight) / 2).toFixed(2);
       if (instant) pill.classList.add('no-anim');
-      pill.style.width = target.offsetWidth + 'px';
-      pill.style.height = target.offsetHeight + 'px';
-      pill.style.transform = `translate3d(${target.offsetLeft}px, ${target.offsetTop}px, 0)`;
+      pill.style.width = w + 'px';
+      pill.style.height = h + 'px';
+      pill.style.transform = `translate3d(${left}px, ${top}px, 0)`;
       pill.style.opacity = '1';
       if (instant) {
         void pill.offsetWidth;
@@ -2638,7 +2648,7 @@
     }
 
 
-    const RGX_APP_VERSION = '9.9.5';
+    const RGX_APP_VERSION = '9.9.6';
 
     function compareVersions(a, b) {
       const pa = String(a || '0').split('.').map(Number);
