@@ -1,4 +1,4 @@
 {
-  "version": "10.1",
-  "notes": "Expanded bottom dock to 5 tabs (Home, Live, Depth, Downloads, Saved), added a designed Depth Wallpapers Coming Soon page with layered 3D clock preview, and parked tab pages in GPU memory for extra-smooth zero-lag sliding."
+  "version": "10.2",
+  "notes": "Saved Home wallpaper order across app restarts (only shuffles when you tap Refresh!), prevented background fetch from aborting in-flight image downloads, added preconnect hints, and switched top 6 visible cards to eager high-priority loading."
 }

@@ -2,6 +2,9 @@
 <html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
+  <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin />
+  <link rel="dns-prefetch" href="https://raw.githubusercontent.com" />
+  <link rel="preconnect" href="https://rakshutgothwal-code.github.io" crossorigin />
   <script>
     (function() {
       try {
@@ -117,6 +120,7 @@
     }
     /* 90fps Virtualized Wallpaper Card (zero layout thrash offscreen) */
     .rgx-wp-card {
+      background-color: #0d0e15;
       content-visibility: auto;
       contain-intrinsic-size: 170px 255px;
       contain: layout style paint;
@@ -1699,11 +1703,13 @@
       return c.toDataURL('image/png');
     }
 
-    function cardMarkup(w) {
+    function cardMarkup(w, idx) {
       const isFav = state.favorites.includes(w.id);
+      const isAboveFold = typeof idx === 'number' && idx < 6;
+      const loadAttr = isAboveFold ? 'loading="eager" fetchpriority="high"' : 'loading="lazy" fetchpriority="low"';
       return `
         <article class="rgx-wp-card relative aspect-[2/3] overflow-hidden rounded-3xl glass-card cursor-pointer active:scale-[0.97] transition-transform duration-150" data-open-id="${w.id}">
-          <img src="${w.src}" alt="${w.title}" loading="lazy" decoding="async" class="h-full w-full object-cover" />
+          <img src="${w.src}" alt="${w.title}" ${loadAttr} decoding="async" class="h-full w-full object-cover" />
           <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
           <button type="button" data-fav-id="${w.id}" class="card-fav-btn absolute right-2.5 top-2.5 flex h-8 w-8 items-center justify-center rounded-full active:scale-90 transition-transform duration-100 ${isFav ? 'text-rose-400' : 'text-white/90'}" aria-label="Save">
             <i data-lucide="heart" class="h-4 w-4 ${isFav ? 'fill-current' : ''}"></i>
@@ -1829,6 +1835,37 @@
           sLbl.style.filter = lOp <= 0.01 ? 'none' : `blur(${(sEase * 4).toFixed(1)}px)`;
           sLbl.style.width = sEase > 0.55 ? '0px' : 'auto';
         }
+      }
+    }
+
+    const RGX_ORDER_KEY = 'rgx_home_order_v1';
+
+    function saveHomeOrder(list) {
+      try {
+        localStorage.setItem(RGX_ORDER_KEY, JSON.stringify((list || []).map(w => w.id)));
+      } catch (e) {}
+    }
+
+    function applySavedHomeOrder(list) {
+      try {
+        const raw = localStorage.getItem(RGX_ORDER_KEY);
+        if (!raw) return null;
+        const ids = JSON.parse(raw);
+        if (!Array.isArray(ids) || !ids.length) return null;
+        const map = new Map();
+        (list || []).forEach(w => map.set(w.id, w));
+        const ordered = [];
+        ids.forEach(id => {
+          if (map.has(id)) {
+            ordered.push(map.get(id));
+            map.delete(id);
+          }
+        });
+        // Append any brand-new wallpapers at the END so visible top wallpapers never jump!
+        map.forEach(w => ordered.push(w));
+        return ordered.length ? ordered : null;
+      } catch (e) {
+        return null;
       }
     }
 
@@ -2843,16 +2880,29 @@
 
       // 3. Fallback: if tree API didn't return anything (rate limit), try jsDelivr / cached wallpapers
       if (fetched.length > 0) {
+        const prevSig = (state.wallpapers || []).map(w => w.id).join(',');
         const merged = mergeWallpapersUnique(state.wallpapers, fetched);
-        state.wallpapers = smartShuffleAll(merged);
+        const ordered = applySavedHomeOrder(merged);
+        if (ordered) {
+          state.wallpapers = ordered;
+        } else {
+          state.wallpapers = smartShuffleAll(merged);
+          saveHomeOrder(state.wallpapers);
+        }
         saveWallpapersCache(state.wallpapers);
-        renderCategories();
-        renderGallery();
-        if (state.activeCatPage) renderCategoryPage(state.activeCatPage);
-        if (!document.getElementById('searchPage').classList.contains('hidden')) renderSearchState();
+        const nextSig = state.wallpapers.map(w => w.id).join(',');
+        // Only re-render Home if the wallpaper list actually changed (prevents aborting in-flight photo downloads!)
+        if (nextSig !== prevSig) {
+          renderCategories();
+          renderGallery();
+          if (state.activeCatPage) renderCategoryPage(state.activeCatPage);
+          if (!document.getElementById('searchPage').classList.contains('hidden')) renderSearchState();
+        }
       } else if (!hasCache) {
         if (hydrateCachedWallpapers()) {
-          state.wallpapers = smartShuffleAll(state.wallpapers);
+          const ordered = applySavedHomeOrder(state.wallpapers);
+          state.wallpapers = ordered || smartShuffleAll(state.wallpapers);
+          if (!ordered) saveHomeOrder(state.wallpapers);
           renderCategories();
           renderGallery();
         } else {
@@ -2870,7 +2920,7 @@
     }
 
 
-    const RGX_APP_VERSION = '10.1';
+    const RGX_APP_VERSION = '10.2';
 
     function compareVersions(a, b) {
       const pa = String(a || '0').split('.').map(Number);
@@ -2980,7 +3030,13 @@
       state.searchHistory = loadStorage('rgx_search_history', []);
       state.downloads = loadStorage('rgx_downloads', []);
       hydrateCachedWallpapers();
-      state.wallpapers = smartShuffleAll(state.wallpapers);
+      const _savedOrder = applySavedHomeOrder(state.wallpapers);
+      if (_savedOrder) {
+        state.wallpapers = _savedOrder;
+      } else {
+        state.wallpapers = smartShuffleAll(state.wallpapers);
+        saveHomeOrder(state.wallpapers);
+      }
       updateDockHighlight('home');
       renderCategories();
       renderGallery();
@@ -2992,6 +3048,7 @@
         const icon = document.getElementById('refreshAllIcon');
         if (icon) icon.classList.add('animate-spin');
         state.wallpapers = smartShuffleAll(state.wallpapers);
+        saveHomeOrder(state.wallpapers);
         renderGallery();
         try { localStorage.removeItem('rgx_tree_fetched_at'); await loadRemoteWallpapers(); } catch (e) {}
         setTimeout(() => {
