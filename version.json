@@ -1,4 +1,4 @@
 {
-  "version": "10.4.1",
-  "notes": "Updated splash screen tagline from '4K AMOLED Studio' to 'RG X Studio'."
+  "version": "10.5",
+  "notes": "Complete Home scroll fix for Android WebView: removed nested overflow rules on html/body, kept inactive overlay pages cleanly display:none (hidden) while preserving pre-rendered cache, removed content-visibility scroll-height bug, and released splash pointer capture early."
 }

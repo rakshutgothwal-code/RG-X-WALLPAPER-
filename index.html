@@ -121,8 +121,6 @@
     /* 90fps Virtualized Wallpaper Card (zero layout thrash offscreen) */
     .rgx-wp-card {
       background-color: #0d0e15;
-      content-visibility: auto;
-      contain-intrinsic-size: 170px 255px;
       contain: layout style paint;
       transform: translateZ(0);
       backface-visibility: hidden;
@@ -467,7 +465,6 @@
       transition-duration: 70ms !important;
     }
     .rgx-wp-card {
-      touch-action: pan-y;
       transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.12s ease;
     }
     .rgx-wp-card:active {
@@ -486,18 +483,13 @@
       overscroll-behavior-x: contain;
     }
 
-    /* === v10.3 Horizontal Slide Clipping (ZERO vertical scroll lock on Android WebView!) === */
-    html {
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
+    /* === v10.5 Native Root Document Scroll (ZERO WebView Scroll Lock!) === */
+    html, body {
+      height: auto;
+      min-height: 100%;
     }
-    body {
+    body.rgx-sliding {
       overflow-x: clip;
-      overflow-y: auto;
-      touch-action: pan-y;
-    }
-    #homeMain {
-      touch-action: pan-y;
     }
     .rgx-slide-host {
       transition: transform 0.48s cubic-bezier(0.32, 0.72, 0, 1);
@@ -521,10 +513,7 @@
       pointer-events: none;
     }
     .rgx-slide-page.rgx-parked {
-      display: flex !important;
-      visibility: hidden;
-      pointer-events: none;
-      transform: translate3d(100%, 0, 0);
+      display: none !important;
     }
 
     /* === v10.4 App Opening Animation: Neon Cyber Slash (0.75x Speed, 60/90fps GPU) === */
@@ -660,7 +649,7 @@
       var el = document.getElementById('rgxSplash');
       if (!el) return;
       // Release pointer capture slightly before fade finishes so Home feels instant
-      setTimeout(function() { el.classList.add('rgx-spl-done'); }, 1900);
+      setTimeout(function() { el.classList.add('rgx-spl-done'); el.style.pointerEvents = 'none'; }, 1200);
       setTimeout(function() { if (el.parentNode) el.parentNode.removeChild(el); }, 2620);
     })();
   </script>
@@ -3063,7 +3052,7 @@
     }
 
 
-    const RGX_APP_VERSION = '10.4.1';
+    const RGX_APP_VERSION = '10.5';
 
     function compareVersions(a, b) {
       const pa = String(a || '0').split('.').map(Number);
@@ -3742,8 +3731,8 @@
         _setTimerForNav(prevNav, () => {
           if (prevNav !== 'home') {
             outEls.forEach(el => {
-              el.classList.add('rgx-parked');
-              el.classList.remove('hidden');
+              el.classList.add('hidden');
+              el.classList.remove('flex', 'rgx-parked');
               el.style.transform = '';
               el.style.opacity = '';
             });
@@ -3786,13 +3775,8 @@
           window._rgxTabSig.live = 'ready';
           renderDepthPage();
           window._rgxTabSig.depth = 'ready';
-          ['livePage', 'depthPage', 'downloadsPage', 'savedPage'].forEach(pid => {
-            const pe = document.getElementById(pid);
-            if (pe && pe.classList.contains('hidden')) {
-              pe.classList.remove('hidden');
-              pe.classList.add('rgx-parked');
-            }
-          });
+          // Keep inactive overlay pages cleanly display:none (hidden) so native Home scroll NEVER locks!
+          document.body.classList.remove('overflow-hidden', 'rgx-sliding');
         } catch (e) {}
       }, 900);
       window.addEventListener('resize', () => moveDockPill(state.activeNav || 'home', true), { passive: true });
