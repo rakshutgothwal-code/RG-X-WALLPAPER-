@@ -220,7 +220,7 @@
         inset 0 -1px 0.5px rgba(255, 255, 255, 0.18),
         0 6px 18px rgba(0, 0, 0, 0.36);
       transform: translate3d(0, 0, 0);
-      transition: transform 0.52s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.20s ease;
+      transition: transform 0.48s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.18s ease;
       will-change: transform;
       opacity: 0;
     }
@@ -486,15 +486,19 @@
       overflow-x: hidden;
     }
     .rgx-slide-host {
-      transition: transform 0.52s cubic-bezier(0.32, 0.72, 0, 1);
+      transition: transform 0.48s cubic-bezier(0.32, 0.72, 0, 1);
       will-change: transform;
       backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transform: translate3d(0, 0, 0);
     }
     .rgx-slide-page {
       background: #000000;
-      transition: transform 0.52s cubic-bezier(0.32, 0.72, 0, 1);
+      contain: layout style paint;
+      transition: transform 0.48s cubic-bezier(0.32, 0.72, 0, 1);
       will-change: transform;
       backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
       -webkit-overflow-scrolling: touch;
     }
     .rgx-no-trans {
@@ -735,8 +739,8 @@
   <!-- Dedicated Full-Screen Category Page (Uniform 2:3 Makhan Glass UI) -->
   <div id="categoryPage" class="fixed inset-0 z-40 hidden flex-col bg-black/95 overflow-y-auto pb-28 page-enter">
     <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-      <div class="absolute -left-20 -top-20 h-72 w-72 rounded-full bg-violet-600/25 blur-[110px]"></div>
-      <div class="absolute -right-16 top-10 h-72 w-72 rounded-full bg-cyan-500/20 blur-[115px]"></div>
+      <div class="absolute -left-20 -top-20 h-80 w-80 rounded-full pointer-events-none" style="background:radial-gradient(circle, rgba(124,58,237,0.28) 0%, rgba(124,58,237,0.08) 42%, transparent 72%);"></div>
+      <div class="absolute -right-16 top-10 h-80 w-80 rounded-full pointer-events-none" style="background:radial-gradient(circle, rgba(6,182,212,0.22) 0%, rgba(6,182,212,0.06) 44%, transparent 74%);"></div>
     </div>
 
     <div style="padding-top: max(env(safe-area-inset-top, 0px), 36px);" class="sticky top-0 z-10 bg-black/55 backdrop-blur-2xl border-b border-white/[0.07]">
@@ -778,8 +782,8 @@
   <!-- Dedicated Full-Screen Search Page (Live Suggestions + Search History + Delete) -->
   <div id="searchPage" class="fixed inset-0 z-50 hidden flex-col bg-black/95 overflow-y-auto pb-28 page-enter">
     <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-      <div class="absolute -left-20 -top-20 h-72 w-72 rounded-full bg-violet-600/25 blur-[110px]"></div>
-      <div class="absolute -right-16 top-16 h-72 w-72 rounded-full bg-cyan-500/20 blur-[115px]"></div>
+      <div class="absolute -left-20 -top-20 h-80 w-80 rounded-full pointer-events-none" style="background:radial-gradient(circle, rgba(124,58,237,0.28) 0%, rgba(124,58,237,0.08) 42%, transparent 72%);"></div>
+      <div class="absolute -right-16 top-16 h-80 w-80 rounded-full pointer-events-none" style="background:radial-gradient(circle, rgba(6,182,212,0.22) 0%, rgba(6,182,212,0.06) 44%, transparent 74%);"></div>
     </div>
 
     <!-- Search Page Top Bar -->
@@ -850,8 +854,8 @@
   <!-- Dedicated In-App Downloads Folder Page (3rd Bottom Dock Tab) -->
   <div id="downloadsPage" class="rgx-slide-page fixed inset-0 z-[32] hidden flex-col overflow-y-auto pb-28">
     <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-      <div class="absolute -left-20 -top-20 h-72 w-72 rounded-full bg-violet-600/25 blur-[110px]"></div>
-      <div class="absolute -right-16 top-16 h-72 w-72 rounded-full bg-cyan-500/20 blur-[115px]"></div>
+      <div class="absolute -left-20 -top-20 h-80 w-80 rounded-full pointer-events-none" style="background:radial-gradient(circle, rgba(124,58,237,0.28) 0%, rgba(124,58,237,0.08) 42%, transparent 72%);"></div>
+      <div class="absolute -right-16 top-16 h-80 w-80 rounded-full pointer-events-none" style="background:radial-gradient(circle, rgba(6,182,212,0.22) 0%, rgba(6,182,212,0.06) 44%, transparent 74%);"></div>
     </div>
 
     <div style="padding-top: max(env(safe-area-inset-top, 0px), 36px);" class="sticky top-0 z-10 bg-black/65 backdrop-blur-2xl border-b border-white/[0.08]">
@@ -891,8 +895,8 @@
   <!-- Dedicated Live Wallpapers Page (2nd Bottom Dock Tab) -->
   <div id="livePage" class="rgx-slide-page fixed inset-0 z-[32] hidden flex-col overflow-y-auto pb-28">
     <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-      <div class="absolute -left-20 -top-20 h-72 w-72 rounded-full bg-violet-600/25 blur-[110px]"></div>
-      <div class="absolute -right-16 top-16 h-72 w-72 rounded-full bg-cyan-500/20 blur-[115px]"></div>
+      <div class="absolute -left-20 -top-20 h-80 w-80 rounded-full pointer-events-none" style="background:radial-gradient(circle, rgba(124,58,237,0.28) 0%, rgba(124,58,237,0.08) 42%, transparent 72%);"></div>
+      <div class="absolute -right-16 top-16 h-80 w-80 rounded-full pointer-events-none" style="background:radial-gradient(circle, rgba(6,182,212,0.22) 0%, rgba(6,182,212,0.06) 44%, transparent 74%);"></div>
     </div>
 
     <div style="padding-top: max(env(safe-area-inset-top, 0px), 36px);" class="sticky top-0 z-10 bg-black/65 backdrop-blur-xl border-b border-white/[0.08]">
@@ -938,8 +942,8 @@
   <!-- Dedicated Saved / Liked Wallpapers Page (4th Bottom Dock Tab — 1:1 Downloads Style) -->
   <div id="savedPage" class="rgx-slide-page fixed inset-0 z-[32] hidden flex-col overflow-y-auto pb-28">
     <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-      <div class="absolute -left-20 -top-20 h-72 w-72 rounded-full bg-violet-600/25 blur-[110px]"></div>
-      <div class="absolute -right-16 top-16 h-72 w-72 rounded-full bg-cyan-500/20 blur-[115px]"></div>
+      <div class="absolute -left-20 -top-20 h-80 w-80 rounded-full pointer-events-none" style="background:radial-gradient(circle, rgba(124,58,237,0.28) 0%, rgba(124,58,237,0.08) 42%, transparent 72%);"></div>
+      <div class="absolute -right-16 top-16 h-80 w-80 rounded-full pointer-events-none" style="background:radial-gradient(circle, rgba(6,182,212,0.22) 0%, rgba(6,182,212,0.06) 44%, transparent 74%);"></div>
     </div>
 
     <div style="padding-top: max(env(safe-area-inset-top, 0px), 36px);" class="sticky top-0 z-10 bg-black/65 backdrop-blur-xl border-b border-white/[0.08]">
@@ -2746,7 +2750,7 @@
     }
 
 
-    const RGX_APP_VERSION = '9.9.9';
+    const RGX_APP_VERSION = '10.0';
 
     function compareVersions(a, b) {
       const pa = String(a || '0').split('.').map(Number);
@@ -3335,13 +3339,25 @@
         closeSearchPage();
         closeCategoryPage();
 
-        const renderMap = { live: renderLivePage, downloads: renderDownloadsPage, saved: renderSavedPage };
+        // Smart cache signatures: ZERO DOM/lucide rebuild during slide when content hasn't changed!
+        if (!window._rgxTabSig) window._rgxTabSig = { live: '', downloads: '', saved: '', home: '' };
+        const _favSig = state.favorites.join(',');
+        const _dlSig = state.downloads.map(d => d.id).join(',');
         if (nextNav === 'home') {
-          state.homeMode = 'All';
-          renderCategories();
-          renderGallery();
-        } else if (renderMap[nextNav]) {
-          renderMap[nextNav]();
+          if (state.homeMode !== 'All') {
+            state.homeMode = 'All';
+            renderCategories();
+            renderGallery();
+          }
+        } else if (nextNav === 'downloads' && window._rgxTabSig.downloads !== _dlSig) {
+          renderDownloadsPage();
+          window._rgxTabSig.downloads = _dlSig;
+        } else if (nextNav === 'saved' && window._rgxTabSig.saved !== _favSig) {
+          renderSavedPage();
+          window._rgxTabSig.saved = _favSig;
+        } else if (nextNav === 'live' && !window._rgxTabSig.live) {
+          renderLivePage();
+          window._rgxTabSig.live = 'ready';
         }
 
         const outEls = _getElsForNav(prevNav);
@@ -3380,15 +3396,13 @@
         outEls.forEach(el => { el.style.transform = 'translate3d(0%, 0, 0)'; el.style.opacity = '1'; });
         inEls.forEach(el => { el.style.transform = inStart; el.style.opacity = '1'; });
 
-        // 2. Commit single reflow so both pages start at exact pixel-locked frame 0
-        if (inEls[0]) void inEls[0].offsetWidth;
-        else if (outEls[0]) void outEls[0].offsetWidth;
-
-        // 3. Re-enable transitions and slide BOTH simultaneously in ONE rAF callback
-        [...outEls, ...inEls].forEach(el => el.classList.remove('rgx-no-trans'));
+        // 2. Double-rAF GPU-only launch: paint frame 0 cleanly with ZERO synchronous layout stall!
         requestAnimationFrame(() => {
-          outEls.forEach(el => { el.style.transform = outEnd; });
-          inEls.forEach(el => { el.style.transform = 'translate3d(0%, 0, 0)'; });
+          [...outEls, ...inEls].forEach(el => el.classList.remove('rgx-no-trans'));
+          requestAnimationFrame(() => {
+            outEls.forEach(el => { el.style.transform = outEnd; });
+            inEls.forEach(el => { el.style.transform = 'translate3d(0%, 0, 0)'; });
+          });
         });
 
         // 4. Clean up after 540ms
@@ -3406,14 +3420,14 @@
               el.style.opacity = '';
             });
           }
-        }, 550);
+        }, 520);
 
         _setTimerForNav(nextNav, () => {
           inEls.forEach(el => {
             el.style.transform = '';
             el.style.opacity = '';
           });
-        }, 550);
+        }, 520);
       }
 
       // Override global close helpers so back-button uses smooth slide out too
@@ -3426,6 +3440,18 @@
 
       // Place sliding dock pill initially (no animation) & keep synced on resize
       requestAnimationFrame(() => moveDockPill(state.activeNav || 'home', true));
+      // Silently pre-warm overlay pages on idle so even the FIRST tab tap has ZERO stutter
+      setTimeout(() => {
+        try {
+          if (!window._rgxTabSig) window._rgxTabSig = { live: '', downloads: '', saved: '', home: '' };
+          renderDownloadsPage();
+          window._rgxTabSig.downloads = state.downloads.map(d => d.id).join(',');
+          renderSavedPage();
+          window._rgxTabSig.saved = state.favorites.join(',');
+          renderLivePage();
+          window._rgxTabSig.live = 'ready';
+        } catch (e) {}
+      }, 900);
       window.addEventListener('resize', () => moveDockPill(state.activeNav || 'home', true), { passive: true });
 
       // Preview Modal

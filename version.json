@@ -1,4 +1,4 @@
 {
-  "version": "9.9.9",
-  "notes": "Upgraded tab transitions to exact 1:1 edge-to-edge synchronized slides (-100% <-> 0% <-> +100%) in a single frame with Apple-grade cubic-bezier(0.32, 0.72, 0, 1) easing matched with the dock pill."
+  "version": "10.0",
+  "notes": "Zero-stutter tab switching: replaced heavy blur-[110px]/[115px] glow filters with zero-cost radial gradients, added signature-cached pre-warmed tabs (no innerHTML/lucide rebuild during slide), isolated GPU texture containment, and double-rAF synchronized 0.48s slide."
 }
