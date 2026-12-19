@@ -526,9 +526,144 @@
       pointer-events: none;
       transform: translate3d(100%, 0, 0);
     }
+
+    /* === v10.4 App Opening Animation: Neon Cyber Slash (0.75x Speed, 60/90fps GPU) === */
+    #rgxSplash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #000000;
+      overflow: hidden;
+      pointer-events: auto;
+      will-change: transform, opacity;
+      animation: rgxSplExit 0.68s cubic-bezier(0.32, 0.72, 0, 1) 1.84s forwards;
+    }
+    .rgx-spl-slash {
+      position: absolute;
+      width: 170vmax;
+      height: 5px;
+      background: linear-gradient(90deg, transparent 0%, #ff2e55 18%, #ec4899 44%, #8b5cf6 68%, #ffffff 84%, transparent 100%);
+      box-shadow: 0 0 24px #ff3b5c, 0 0 46px #8b5cf6;
+      transform: rotate(-38deg) translate3d(-120%, 0, 0) scaleX(0.5);
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: rgxSplSlash 0.90s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards;
+    }
+    .rgx-spl-flash {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle, rgba(236,72,153,0.44) 0%, rgba(139,92,246,0.22) 38%, transparent 72%);
+      opacity: 0;
+      transform: scale(0.35);
+      will-change: transform, opacity;
+      animation: rgxSplFlash 1.00s ease-out 0.36s forwards;
+    }
+    .rgx-spl-logo {
+      position: relative;
+      z-index: 2;
+      opacity: 0;
+      transform: scale(0.64) translate3d(0, 10px, 0);
+      will-change: transform, opacity;
+      animation: rgxSplLogo 0.96s cubic-bezier(0.16, 1, 0.3, 1) 0.38s forwards;
+    }
+    .rgx-spl-tag {
+      position: relative;
+      z-index: 2;
+      margin-top: 18px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.36em;
+      color: rgba(251, 207, 232, 0.85);
+      opacity: 0;
+      transform: translate3d(0, 12px, 0);
+      will-change: transform, opacity;
+      animation: rgxSplTag 0.66s ease-out 0.76s forwards;
+    }
+    #rgxSplash.rgx-spl-done {
+      pointer-events: none;
+    }
+    @keyframes rgxSplSlash {
+      0%   { opacity: 0; transform: rotate(-38deg) translate3d(-115%, 0, 0) scaleX(0.4); }
+      26%  { opacity: 1; }
+      74%  { opacity: 1; transform: rotate(-38deg) translate3d(20%, 0, 0) scaleX(1.22); }
+      100% { opacity: 0; transform: rotate(-38deg) translate3d(118%, 0, 0) scaleX(0.6); }
+    }
+    @keyframes rgxSplFlash {
+      0%   { opacity: 0; transform: scale(0.35); }
+      35%  { opacity: 1; transform: scale(1.1); }
+      100% { opacity: 0; transform: scale(1.75); }
+    }
+    @keyframes rgxSplLogo {
+      0%   { opacity: 0; transform: scale(0.64) translate3d(0, 10px, 0); }
+      62%  { opacity: 1; transform: scale(1.06) translate3d(0, 0, 0); }
+      100% { opacity: 1; transform: scale(1) translate3d(0, 0, 0); }
+    }
+    @keyframes rgxSplTag {
+      0%   { opacity: 0; transform: translate3d(0, 12px, 0); }
+      100% { opacity: 0.88; transform: translate3d(0, 0, 0); }
+    }
+    @keyframes rgxSplExit {
+      0%   { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1.07); visibility: hidden; }
+    }
   </style>
 </head>
 <body class="relative min-h-screen bg-black text-zinc-100 antialiased pb-28 selection:bg-violet-500/30">
+  <!-- v10.4 Neon Cyber Slash Splash (0.75x Speed, auto-removes after animation) -->
+  <div id="rgxSplash" aria-hidden="true">
+    <div class="rgx-spl-flash"></div>
+    <div class="rgx-spl-slash"></div>
+    <div class="rgx-spl-logo">
+      <svg style="height:52px;width:auto;overflow:visible;" viewBox="0 0 132 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="rgPinkGlowSpl" x="-45%" y="-45%" width="190%" height="190%">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="2.6" result="b1" />
+            <feColorMatrix in="b1" type="matrix" values="1 0 0 0 0.22  0 0.35 0 0 0  0 0 0.62 0 0.08  0 0 0 0.85 0" result="pinkAura" />
+            <feMerge><feMergeNode in="pinkAura" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+          <linearGradient id="xBladeGradSpl" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ff3b5c" />
+            <stop offset="48%" stop-color="#ec4899" />
+            <stop offset="100%" stop-color="#8b5cf6" />
+          </linearGradient>
+          <linearGradient id="xSlashLineSpl" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#e879f9" />
+            <stop offset="45%" stop-color="#ff4d7d" />
+            <stop offset="100%" stop-color="#ff2e55" />
+          </linearGradient>
+          <filter id="xNeonGlowSpl" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="2.4" result="blur" />
+            <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+        </defs>
+        <g filter="url(#rgPinkGlowSpl)">
+          <path d="M5 32V9.5h16.2c4.4 0 7.1 2.3 7.1 6.2 0 3.1-1.6 5.2-4.4 5.9l5.3 10.4h-6.8l-4.5-9.4H11.3V32H5zm6.3-14.5h9.1c1.3 0 2-.7 2-1.8 0-1.2-.7-1.9-2-1.9h-9.1v3.7z" fill="#FFFFFF" stroke="#ff7aa8" stroke-width="0.7" stroke-linejoin="round"/>
+          <path d="M33.2 20.8c0-6.9 4.4-11.3 11.4-11.3h12.2v5.4H45c-3.4 0-5.4 2.1-5.4 5.9 0 3.8 2 5.8 5.4 5.8h6.2v-3.7h-5.8v-4.7h11.8V32H44.6c-7 0-11.4-4.3-11.4-11.2z" fill="#FFFFFF" stroke="#ff7aa8" stroke-width="0.7" stroke-linejoin="round"/>
+        </g>
+        <g filter="url(#xNeonGlowSpl)" transform="translate(94, 21) scale(1.16) translate(-94, -21)">
+          <polygon points="75,7 84.5,7 94,18.2 103.5,7 113,7 99.6,21.5 113.5,35 103.6,35 94,24.4 84.4,35 74.5,35 88.4,21.5" fill="none" stroke="url(#xBladeGradSpl)" stroke-width="2.1" stroke-linejoin="round"/>
+          <polygon points="75,7 84.5,7 94,18.2 103.5,7 113,7 99.6,21.5 113.5,35 103.6,35 94,24.4 84.4,35 74.5,35 88.4,21.5" fill="url(#xBladeGradSpl)" fill-opacity="0.22"/>
+          <polygon points="70,39.5 116.5,2.5 118.4,2.5 72.2,39.5" fill="url(#xSlashLineSpl)"/>
+          <line x1="78.5" y1="9.2" x2="109.5" y2="32.8" stroke="rgba(255,255,255,0.45)" stroke-width="0.8"/>
+        </g>
+      </svg>
+    </div>
+    <p class="rgx-spl-tag">4K AMOLED Studio</p>
+  </div>
+  <script>
+    (function() {
+      var el = document.getElementById('rgxSplash');
+      if (!el) return;
+      // Release pointer capture slightly before fade finishes so Home feels instant
+      setTimeout(function() { el.classList.add('rgx-spl-done'); }, 1900);
+      setTimeout(function() { if (el.parentNode) el.parentNode.removeChild(el); }, 2620);
+    })();
+  </script>
 
   <!-- Soft Violet-Cyan Ambient Glow -->
   <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
@@ -2928,7 +3063,7 @@
     }
 
 
-    const RGX_APP_VERSION = '10.3';
+    const RGX_APP_VERSION = '10.4';
 
     function compareVersions(a, b) {
       const pa = String(a || '0').split('.').map(Number);
