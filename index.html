@@ -480,6 +480,26 @@
       scroll-behavior: auto;
       overscroll-behavior-x: contain;
     }
+
+    /* === v9.9.7 Native Horizontal Slide Transitions (Home <-> Live <-> Downloads <-> Saved) === */
+    html, body {
+      overflow-x: hidden;
+    }
+    .rgx-slide-host {
+      transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+    }
+    .rgx-slide-page {
+      background: #000000;
+      transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.36s ease;
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+      -webkit-overflow-scrolling: touch;
+    }
+    .rgx-no-trans {
+      transition: none !important;
+    }
   </style>
 </head>
 <body class="relative min-h-screen bg-black text-zinc-100 antialiased pb-28 overflow-x-hidden selection:bg-violet-500/30">
@@ -492,7 +512,7 @@
   </div>
 
   <!-- Home Top Progressive-Blur Glass Header (Zero Boxy Line) -->
-  <header style="padding-top: max(env(safe-area-inset-top, 0px), 36px);" class="sticky top-0 z-30 relative">
+  <header id="homeHeader" style="padding-top: max(env(safe-area-inset-top, 0px), 36px);" class="rgx-slide-host sticky top-0 z-30 relative">
     <div class="rgx-prog-blur" aria-hidden="true">
       <span class="b1"></span>
       <span class="b2"></span>
@@ -595,7 +615,7 @@
     </div>
   </div>
 
-  <main class="mx-auto max-w-2xl px-4 pt-4">
+  <main id="homeMain" class="rgx-slide-host mx-auto max-w-2xl px-4 pt-4">
     <!-- Swipeable 4-Slide Spotlight Hero Carousel -->
     <section class="relative mb-6">
       <div id="heroViewport" class="overflow-hidden rounded-3xl select-none" style="touch-action: pan-y;">
@@ -828,7 +848,7 @@
   </div>
 
   <!-- Dedicated In-App Downloads Folder Page (3rd Bottom Dock Tab) -->
-  <div id="downloadsPage" class="fixed inset-0 z-30 hidden flex-col bg-black/95 overflow-y-auto pb-28 page-enter">
+  <div id="downloadsPage" class="rgx-slide-page fixed inset-0 z-[32] hidden flex-col overflow-y-auto pb-28">
     <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
       <div class="absolute -left-20 -top-20 h-72 w-72 rounded-full bg-violet-600/25 blur-[110px]"></div>
       <div class="absolute -right-16 top-16 h-72 w-72 rounded-full bg-cyan-500/20 blur-[115px]"></div>
@@ -869,7 +889,7 @@
   </div>
 
   <!-- Dedicated Live Wallpapers Page (2nd Bottom Dock Tab) -->
-  <div id="livePage" class="fixed inset-0 z-30 hidden flex-col bg-black/95 overflow-y-auto pb-28 page-enter">
+  <div id="livePage" class="rgx-slide-page fixed inset-0 z-[32] hidden flex-col overflow-y-auto pb-28">
     <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
       <div class="absolute -left-20 -top-20 h-72 w-72 rounded-full bg-violet-600/25 blur-[110px]"></div>
       <div class="absolute -right-16 top-16 h-72 w-72 rounded-full bg-cyan-500/20 blur-[115px]"></div>
@@ -2648,7 +2668,7 @@
     }
 
 
-    const RGX_APP_VERSION = '9.9.6';
+    const RGX_APP_VERSION = '9.9.7';
 
     function compareVersions(a, b) {
       const pa = String(a || '0').split('.').map(Number);
@@ -3171,39 +3191,145 @@
         if (card) openPreview(card.dataset.openId);
       });
       document.getElementById('liveExploreHomeBtn')?.addEventListener('click', () => {
-        document.querySelector('[data-nav="home"]')?.click();
+        switchDockTab('home');
       });
+
+      // Native-style Directional Horizontal Slide Controller for Bottom Dock Tabs
+      const _dockOrder = { home: 0, live: 1, downloads: 2, saved: 3 };
+      const _slideTimers = { livePage: 0, downloadsPage: 0, home: 0 };
+
+      function _setHomeParallax(offsetPct, opacityVal, instant) {
+        const els = [document.getElementById('homeHeader'), document.getElementById('homeMain')].filter(Boolean);
+        if (!els.length) return;
+        clearTimeout(_slideTimers.home);
+        els.forEach(el => {
+          if (instant) el.classList.add('rgx-no-trans');
+          el.style.transform = offsetPct === 0 ? 'translate3d(0, 0, 0)' : `translate3d(${offsetPct}%, 0, 0)`;
+          el.style.opacity = String(opacityVal);
+        });
+        if (instant) {
+          void els[0].offsetWidth;
+          els.forEach(el => el.classList.remove('rgx-no-trans'));
+        }
+        if (offsetPct === 0) {
+          _slideTimers.home = setTimeout(() => {
+            els.forEach(el => {
+              el.style.transform = '';
+              el.style.opacity = '';
+            });
+          }, 460);
+        }
+      }
+
+      function _slideInPage(id, fromPct, renderFn) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        clearTimeout(_slideTimers[id]);
+        el.style.zIndex = '35';
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+        el.classList.add('rgx-no-trans');
+        el.style.transform = `translate3d(${fromPct}%, 0, 0)`;
+        el.style.opacity = fromPct < 0 ? '0.65' : '1';
+        el.scrollTop = 0;
+        if (typeof renderFn === 'function') renderFn();
+        void el.offsetWidth; // Commit starting frame
+        el.classList.remove('rgx-no-trans');
+        requestAnimationFrame(() => {
+          el.style.transform = 'translate3d(0, 0, 0)';
+          el.style.opacity = '1';
+        });
+      }
+
+      function _slideOutPage(id, toPct, instant) {
+        const el = document.getElementById(id);
+        if (!el || el.classList.contains('hidden')) return;
+        clearTimeout(_slideTimers[id]);
+        el.style.zIndex = '32';
+        if (instant) {
+          el.classList.add('hidden');
+          el.classList.remove('flex');
+          el.style.transform = '';
+          el.style.opacity = '';
+          return;
+        }
+        requestAnimationFrame(() => {
+          el.style.transform = `translate3d(${toPct}%, 0, 0)`;
+          el.style.opacity = toPct < 0 ? '0.55' : '1';
+        });
+        _slideTimers[id] = setTimeout(() => {
+          el.classList.add('hidden');
+          el.classList.remove('flex');
+          el.style.transform = '';
+          el.style.opacity = '';
+        }, 450);
+      }
+
+      function switchDockTab(nextNav) {
+        const prevNav = state.activeNav || 'home';
+        if (nextNav === prevNav) {
+          if (nextNav === 'home' || nextNav === 'saved') {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          } else if (nextNav === 'live') {
+            document.getElementById('livePage')?.scrollTo({ top: 0, behavior: 'smooth' });
+          } else if (nextNav === 'downloads') {
+            document.getElementById('downloadsPage')?.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+          return;
+        }
+
+        const prevIdx = _dockOrder[prevNav] ?? 0;
+        const nextIdx = _dockOrder[nextNav] ?? 0;
+        const goingRight = nextIdx > prevIdx; // e.g., home (0) -> live (1)
+
+        updateDockHighlight(nextNav);
+        closeSearchPage();
+        closeCategoryPage();
+
+        const isPrevOverlay = (prevNav === 'live' || prevNav === 'downloads');
+        const isNextOverlay = (nextNav === 'live' || nextNav === 'downloads');
+
+        if (isNextOverlay) {
+          const nextId = nextNav === 'live' ? 'livePage' : 'downloadsPage';
+          const renderFn = nextNav === 'live' ? renderLivePage : renderDownloadsPage;
+          document.body.classList.add('overflow-hidden');
+
+          if (!isPrevOverlay) {
+            // Home/Saved -> Live/Downloads: Home slides LEFT, new page slides IN from RIGHT
+            _setHomeParallax(0, 1, true);
+            requestAnimationFrame(() => _setHomeParallax(-26, 0.55, false));
+            _slideInPage(nextId, 100, renderFn);
+          } else {
+            // Live <-> Downloads
+            const prevId = prevNav === 'live' ? 'livePage' : 'downloadsPage';
+            _slideOutPage(prevId, goingRight ? -26 : 100, false);
+            _slideInPage(nextId, goingRight ? 100 : -26, renderFn);
+          }
+        } else {
+          // Returning to Home or Saved
+          state.homeMode = nextNav === 'saved' ? 'Saved' : 'All';
+          renderCategories();
+          renderGallery();
+
+          if (isPrevOverlay) {
+            // Live/Downloads -> Home/Saved: Overlay slides OUT to RIGHT, Home slides IN from LEFT
+            _setHomeParallax(-26, 0.55, true);
+            _slideOutPage(prevNav === 'live' ? 'livePage' : 'downloadsPage', 100, false);
+            requestAnimationFrame(() => _setHomeParallax(0, 1, false));
+            document.body.classList.remove('overflow-hidden');
+          } else {
+            // Home <-> Saved smooth scroll-top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        }
+      }
+
+      // Override global close helpers so back-button uses smooth slide out too
+      window.__rgxSwitchDockTab = switchDockTab;
 
       // Floating Glass Dock (Home, Live, Downloads, Saved)
       document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const nav = btn.dataset.nav;
-          updateDockHighlight(nav);
-          if (nav === 'home') {
-            closeLivePage();
-            closeDownloadsPage();
-            closeSearchPage();
-            closeCategoryPage();
-            state.homeMode = 'All';
-            renderCategories();
-            renderGallery();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          } else if (nav === 'live') {
-            openLivePage();
-          } else if (nav === 'downloads') {
-            closeLivePage();
-            openDownloadsPage();
-          } else if (nav === 'saved') {
-            closeLivePage();
-            closeDownloadsPage();
-            closeSearchPage();
-            closeCategoryPage();
-            state.homeMode = 'Saved';
-            renderCategories();
-            renderGallery();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }
-        });
+        btn.addEventListener('click', () => switchDockTab(btn.dataset.nav));
       });
 
       // Place sliding dock pill initially (no animation) & keep synced on resize
