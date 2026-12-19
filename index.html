@@ -63,29 +63,29 @@
     /* Makhan Frosted Glass Tokens */
     .glass-surface {
       background: rgba(18, 20, 28, 0.58);
-      backdrop-filter: blur(12px) saturate(150%);
-      -webkit-backdrop-filter: blur(12px) saturate(150%);
+      backdrop-filter: blur(9px) saturate(150%);
+      -webkit-backdrop-filter: blur(9px) saturate(150%);
       border: 1px solid rgba(255, 255, 255, 0.14);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 12px 32px rgba(0, 0, 0, 0.55);
     }
     .glass-btn {
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.06) 100%);
-      backdrop-filter: blur(12px) saturate(150%);
-      -webkit-backdrop-filter: blur(12px) saturate(150%);
+      backdrop-filter: blur(9px) saturate(150%);
+      -webkit-backdrop-filter: blur(9px) saturate(150%);
       border: 1px solid rgba(255, 255, 255, 0.22);
       box-shadow: inset 0 1px 0.4px rgba(255, 255, 255, 0.34), 0 6px 18px rgba(0, 0, 0, 0.34);
     }
     .glass-search-bar {
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0%, rgba(139, 92, 246, 0.07) 55%, rgba(255, 255, 255, 0.06) 100%);
-      backdrop-filter: blur(12px) saturate(155%);
-      -webkit-backdrop-filter: blur(12px) saturate(155%);
+      backdrop-filter: blur(9px) saturate(155%);
+      -webkit-backdrop-filter: blur(9px) saturate(155%);
       border: 1px solid rgba(255, 255, 255, 0.24);
       box-shadow: inset 0 1.2px 0.5px rgba(255, 255, 255, 0.40), inset 0 -0.8px 0.4px rgba(255, 255, 255, 0.14), 0 8px 24px rgba(0, 0, 0, 0.38);
     }
     .glass-pill-active {
       background: linear-gradient(135deg, rgba(139, 92, 246, 0.45), rgba(6, 182, 212, 0.35));
-      backdrop-filter: blur(10px) saturate(145%);
-      -webkit-backdrop-filter: blur(10px) saturate(145%);
+      backdrop-filter: blur(9px) saturate(145%);
+      -webkit-backdrop-filter: blur(9px) saturate(145%);
       border: 1px solid rgba(196, 181, 253, 0.65);
       box-shadow: 0 0 18px rgba(139, 92, 246, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
       color: #ffffff;
@@ -94,8 +94,8 @@
     .glass-dock {
       position: relative;
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0%, rgba(18, 19, 28, 0.26) 48%, rgba(255, 255, 255, 0.07) 100%);
-      backdrop-filter: blur(12px) saturate(145%) brightness(0.96);
-      -webkit-backdrop-filter: blur(12px) saturate(145%) brightness(0.96);
+      backdrop-filter: blur(9px) saturate(145%) brightness(0.96);
+      -webkit-backdrop-filter: blur(9px) saturate(145%) brightness(0.96);
       border: 1px solid rgba(255, 255, 255, 0.28);
       box-shadow:
         0 14px 36px rgba(0, 0, 0, 0.56),
@@ -156,8 +156,8 @@
     }
     .ptr-orb {
       background: linear-gradient(145deg, rgba(255,255,255,0.16), rgba(236,72,153,0.16) 52%, rgba(139,92,246,0.18));
-      backdrop-filter: blur(12px) saturate(150%);
-      -webkit-backdrop-filter: blur(12px) saturate(150%);
+      backdrop-filter: blur(9px) saturate(150%);
+      -webkit-backdrop-filter: blur(9px) saturate(150%);
       border: 1px solid rgba(255,255,255,0.26);
       box-shadow: 0 10px 30px rgba(0,0,0,0.48), inset 0 1px 0 rgba(255,255,255,0.28);
       transition: box-shadow 0.25s ease, border-color 0.25s ease;
@@ -251,6 +251,28 @@
       transition: opacity 0.22s ease;
     }
     
+        /* === v11.1 Safe OTA Smoothness Pack: Skeleton Shimmer + Fast Reveal === */
+    @keyframes rgxShimmer {
+      0%   { background-position: 180% 0; }
+      100% { background-position: -80% 0; }
+    }
+    .rgx-wp-card {
+      background: linear-gradient(110deg, #0d0d14 22%, #191928 46%, #0d0d14 70%);
+      background-size: 220% 100%;
+      animation: rgxShimmer 1.35s linear infinite;
+    }
+    .rgx-wp-card.rgx-card-loaded {
+      animation: none;
+      background: #0b0b12;
+    }
+    .rgx-wp-card > img {
+      opacity: 0;
+      transition: opacity 0.24s ease;
+    }
+    .rgx-wp-card > img.rgx-img-ready {
+      opacity: 1;
+    }
+    
     .ptr-spinning {
       animation: xPtrSpin 1.15s cubic-bezier(0.32, 0.72, 0, 1) infinite;
       filter: drop-shadow(0 0 7px rgba(236,72,153,0.75));
@@ -311,8 +333,8 @@
     }
     .glass-edit-sheet {
       background: linear-gradient(165deg, rgba(24, 22, 38, 0.72), rgba(10, 10, 18, 0.86));
-      backdrop-filter: blur(14px) saturate(150%);
-      -webkit-backdrop-filter: blur(14px) saturate(150%);
+      backdrop-filter: blur(9px) saturate(150%);
+      -webkit-backdrop-filter: blur(9px) saturate(150%);
       border: 1px solid rgba(255, 255, 255, 0.18);
       box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.22);
       animation: fadeUp 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -349,8 +371,8 @@
     .rgx-update-glass {
       position: relative;
       background: linear-gradient(165deg, rgba(255, 255, 255, 0.09) 0%, rgba(30, 28, 42, 0.16) 45%, rgba(12, 12, 20, 0.22) 100%);
-      backdrop-filter: blur(16px) saturate(165%) brightness(1.06);
-      -webkit-backdrop-filter: blur(16px) saturate(165%) brightness(1.06);
+      backdrop-filter: blur(9px) saturate(165%) brightness(1.06);
+      -webkit-backdrop-filter: blur(9px) saturate(165%) brightness(1.06);
       border: 1px solid rgba(255, 255, 255, 0.28);
       box-shadow:
         0 32px 72px rgba(0, 0, 0, 0.52),
@@ -378,8 +400,8 @@
       left: 0;
       z-index: 4;
       background: linear-gradient(135deg, rgba(139, 92, 246, 0.72), rgba(6, 182, 212, 0.56)) !important;
-      backdrop-filter: blur(10px) saturate(150%);
-      -webkit-backdrop-filter: blur(10px) saturate(150%);
+      backdrop-filter: blur(9px) saturate(150%);
+      -webkit-backdrop-filter: blur(9px) saturate(150%);
     }
     .cat-btn-tuck {
       position: relative;
@@ -405,8 +427,8 @@
       display: none;
     }
     .rgx-prog-blur .b3 {
-      backdrop-filter: blur(13px) saturate(150%) brightness(0.95);
-      -webkit-backdrop-filter: blur(13px) saturate(150%) brightness(0.95);
+      backdrop-filter: blur(9px) saturate(150%) brightness(0.95);
+      -webkit-backdrop-filter: blur(9px) saturate(150%) brightness(0.95);
       background: linear-gradient(to bottom, rgba(6, 7, 12, 0.62) 0%, rgba(6, 7, 12, 0.26) 46%, rgba(6, 7, 12, 0.06) 76%, rgba(0, 0, 0, 0) 100%);
       mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.82) 32%, rgba(0,0,0,0.34) 62%, rgba(0,0,0,0) 94%);
       -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.82) 32%, rgba(0,0,0,0.34) 62%, rgba(0,0,0,0) 94%);
@@ -430,8 +452,8 @@
       background: rgba(255, 255, 255, 0.08) !important;
       border: 1px solid rgba(255, 255, 255, 0.16) !important;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 8px 20px rgba(0, 0, 0, 0.35) !important;
-      backdrop-filter: blur(10px) saturate(145%);
-      -webkit-backdrop-filter: blur(10px) saturate(145%);
+      backdrop-filter: blur(9px) saturate(145%);
+      -webkit-backdrop-filter: blur(9px) saturate(145%);
     }
     #searchBarLabel {
       display: inline-block;
@@ -454,8 +476,8 @@
         rgba(14, 14, 20, 0.28) 55%,
         rgba(255, 255, 255, 0.06) 100%
       );
-      backdrop-filter: blur(11px) saturate(116%) brightness(0.90);
-      -webkit-backdrop-filter: blur(11px) saturate(116%) brightness(0.90);
+      backdrop-filter: blur(9px) saturate(116%) brightness(0.90);
+      -webkit-backdrop-filter: blur(9px) saturate(116%) brightness(0.90);
       border: 1px solid rgba(255, 255, 255, 0.24);
       box-shadow:
         0 18px 46px rgba(0, 0, 0, 0.56),
@@ -494,8 +516,8 @@
         rgba(12, 12, 18, 0.44) 48%,
         rgba(10, 10, 16, 0.58) 100%
       );
-      backdrop-filter: blur(14px) saturate(118%) brightness(0.86);
-      -webkit-backdrop-filter: blur(14px) saturate(118%) brightness(0.86);
+      backdrop-filter: blur(9px) saturate(118%) brightness(0.86);
+      -webkit-backdrop-filter: blur(9px) saturate(118%) brightness(0.86);
       border: 1px solid rgba(255, 255, 255, 0.22);
       box-shadow:
         0 24px 60px rgba(0, 0, 0, 0.65),
@@ -1990,7 +2012,7 @@
       const loadAttr = isAboveFold ? 'loading="eager" fetchpriority="high"' : 'loading="lazy" fetchpriority="low"';
       return `
         <article class="rgx-wp-card relative aspect-[2/3] overflow-hidden rounded-3xl glass-card cursor-pointer active:scale-[0.97] transition-transform duration-150" data-open-id="${w.id}">
-          <img src="${w.src}" alt="${w.title}" ${loadAttr} decoding="async" class="h-full w-full object-cover" />
+          <img src="${w.src}" alt="${w.title}" ${loadAttr} decoding="async" onload="this.classList.add('rgx-img-ready');this.parentElement&&this.parentElement.classList.add('rgx-card-loaded');" onerror="this.classList.add('rgx-img-ready');this.parentElement&&this.parentElement.classList.add('rgx-card-loaded');" class="h-full w-full object-cover" />
           <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
           <button type="button" data-fav-id="${w.id}" class="card-fav-btn absolute right-2.5 top-2.5 flex h-8 w-8 items-center justify-center rounded-full active:scale-90 transition-transform duration-100 ${isFav ? 'text-rose-400' : 'text-white/90'}" aria-label="Save">
             <i data-lucide="heart" class="h-4 w-4 ${isFav ? 'fill-current' : ''}"></i>
@@ -2198,14 +2220,15 @@
         grid.innerHTML = '';
         empty.classList.remove('hidden');
         empty.classList.add('flex');
-        lucide.createIcons();
+        if (window.__rgxIcons) window.__rgxIcons(); else lucide.createIcons();
         return;
       }
 
       empty.classList.add('hidden');
       empty.classList.remove('flex');
       grid.innerHTML = items.map(cardMarkup).join('');
-      lucide.createIcons();
+      if (window.__rgxIcons) window.__rgxIcons(grid); else if (window.__rgxIcons) window.__rgxIcons(); else lucide.createIcons();
+      if (window.__rgxRevealLoadedImgs) window.__rgxRevealLoadedImgs(grid);
     }
 
     // Dedicated Category Page
@@ -2232,7 +2255,7 @@
         empty.classList.remove('flex');
         grid.innerHTML = items.map(cardMarkup).join('');
       }
-      lucide.createIcons();
+      if (window.__rgxIcons) window.__rgxIcons(); else lucide.createIcons();
     }
 
     function openCategoryPage(cat) {
@@ -2304,7 +2327,7 @@
           </button>
         </div>
       `).join('');
-      lucide.createIcons();
+      if (window.__rgxIcons) window.__rgxIcons(); else lucide.createIcons();
     }
 
     function renderTrendingTags() {
@@ -2394,7 +2417,7 @@
         noRes.classList.remove('flex');
         resGrid.innerHTML = matches.map(cardMarkup).join('');
       }
-      lucide.createIcons();
+      if (window.__rgxIcons) window.__rgxIcons(); else lucide.createIcons();
     }
 
     function openSearchPage(prefill = '') {
@@ -2536,7 +2559,7 @@
         btn.className = 'flex-1 flex items-center justify-center gap-2 rounded-2xl glass-btn py-3 text-xs font-bold text-white active:scale-95 transition';
         btn.innerHTML = '<i data-lucide="download" class="h-4 w-4"></i> Download';
       }
-      lucide.createIcons();
+      if (window.__rgxIcons) window.__rgxIcons(); else lucide.createIcons();
     }
 
     function updateModalFavBtn() {
@@ -2551,7 +2574,7 @@
       modal.classList.remove('hidden');
       modal.classList.add('flex');
       document.body.classList.add('overflow-hidden');
-      lucide.createIcons();
+      if (window.__rgxIcons) window.__rgxIcons(); else lucide.createIcons();
     }
 
     function hideOtaUpdateModal() {
@@ -2604,7 +2627,7 @@
       updateModalPrimaryBtn();
       document.getElementById('previewModal').classList.remove('hidden');
       document.getElementById('previewModal').classList.add('flex');
-      lucide.createIcons();
+      if (window.__rgxIcons) window.__rgxIcons(); else lucide.createIcons();
     }
 
     function closeEditSheet() {
@@ -2623,7 +2646,7 @@
         es.classList.remove('hidden');
         es.classList.add('flex');
         document.getElementById('modalEditBtn')?.classList.add('glass-pill-active');
-        lucide.createIcons();
+        if (window.__rgxIcons) window.__rgxIcons(); else lucide.createIcons();
       } else {
         closeEditSheet();
       }
@@ -2767,7 +2790,7 @@
           </article>
         `).join('');
       }
-      lucide.createIcons();
+      if (window.__rgxIcons) window.__rgxIcons(); else lucide.createIcons();
     }
 
     function renderDepthPage() {
@@ -2832,7 +2855,7 @@
           </article>
         `).join('');
       }
-      lucide.createIcons();
+      if (window.__rgxIcons) window.__rgxIcons(); else lucide.createIcons();
     }
 
     function openDownloadsPage() {
@@ -2986,7 +3009,7 @@
       if (!m) return;
       m.classList.remove('hidden');
       m.classList.add('flex');
-      lucide.createIcons();
+      if (window.__rgxIcons) window.__rgxIcons(); else lucide.createIcons();
     }
 
     function closeApplyModal() {
@@ -3005,7 +3028,7 @@
       if (btn) {
         btn.disabled = true;
         btn.innerHTML = '<i data-lucide="loader-2" class="h-4 w-4 animate-spin"></i> Applying...';
-        lucide.createIcons();
+        if (window.__rgxIcons) window.__rgxIcons(); else lucide.createIcons();
       }
       showToast('Applying wallpaper...');
 
@@ -3255,7 +3278,7 @@
     }
 
 
-    const RGX_APP_VERSION = '11.0';
+    const RGX_APP_VERSION = '11.1';
 
     function compareVersions(a, b) {
       const pa = String(a || '0').split('.').map(Number);
@@ -3624,6 +3647,43 @@
           }, { passive: true });
         }
       })();
+            // v11.1 Scoped Lucide Icons helper + Instant Card Preload + Cached Reveal
+      window.__rgxIcons = function(root) {
+        try {
+          if (!window.lucide || !lucide.createIcons) return;
+          if (root && root.querySelector) {
+            if (!root.querySelector('[data-lucide]')) return;
+            lucide.createIcons({ root: root });
+          } else {
+            if (!document.querySelector('[data-lucide]')) return;
+            lucide.createIcons();
+          }
+        } catch (e) {
+          try { if (window.lucide && lucide.createIcons) lucide.createIcons(); } catch (_) {}
+        }
+      };
+      window.__rgxRevealLoadedImgs = function(scope) {
+        (scope || document).querySelectorAll('.rgx-wp-card > img').forEach(img => {
+          if (img.complete && img.naturalWidth > 0) {
+            img.classList.add('rgx-img-ready');
+            if (img.parentElement) img.parentElement.classList.add('rgx-card-loaded');
+          }
+        });
+      };
+      (function initCardPreload() {
+        const seen = new Set();
+        document.addEventListener('pointerdown', e => {
+          const card = e.target && e.target.closest ? e.target.closest('.rgx-wp-card') : null;
+          if (!card) return;
+          const img = card.querySelector('img');
+          const url = img && (img.currentSrc || img.src);
+          if (!url || seen.has(url)) return;
+          seen.add(url);
+          const pre = new Image();
+          pre.decoding = 'async';
+          pre.src = url;
+        }, { passive: true });
+      })();
             renderTrendingTags();
       renderGeneratorCanvas();
       loadRemoteWallpapers();
@@ -3639,7 +3699,7 @@
       cacheCategoryMetrics();
       applyCategoryScrollCollapse();
       setTimeout(initAdMob, 900);
-      lucide.createIcons();
+      if (window.__rgxIcons) window.__rgxIcons(); else lucide.createIcons();
 
       // Category Pills: 'All' & 'Saved' stay on Home; every category pill opens its own dedicated page
       document.getElementById('categoryBar').addEventListener('click', e => {
@@ -3667,7 +3727,7 @@
       const lastClone = origSlides[totalSlides - 1].cloneNode(true);
       track.insertBefore(lastClone, origSlides[0]);
       track.appendChild(firstClone);
-      lucide.createIcons();
+      if (window.__rgxIcons) window.__rgxIcons(); else lucide.createIcons();
 
       let heroPos = 1; // 1..totalSlides are real slides
       let heroWidth = viewport.clientWidth || 340;
@@ -4181,7 +4241,7 @@
           popover.classList.remove('is-closed');
           popover.classList.add('is-open');
           menuBtn.classList.add('is-menu-open');
-          if (window.lucide) lucide.createIcons();
+          if (window.lucide) if (window.__rgxIcons) window.__rgxIcons(); else lucide.createIcons();
         }
 
         function closeMenu() {
@@ -4208,7 +4268,7 @@
             const total = (state && state.wallpapers && state.wallpapers.length) || 0;
             if (sc) sc.textContent = total > 0 ? `${total}+ Live 4K Wallpapers` : 'Live 4K Collection';
           }
-          if (window.lucide) lucide.createIcons();
+          if (window.lucide) if (window.__rgxIcons) window.__rgxIcons(); else lucide.createIcons();
         }
 
         function closeSheet(id) {

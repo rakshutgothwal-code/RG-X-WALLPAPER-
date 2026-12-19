@@ -1,4 +1,4 @@
 {
-  "version": "11.0",
-  "notes": "Smooth 60fps Refresh fix: fixed bottom Refresh button arrow spinning forever (moved spin class to #refreshAllBtn + guaranteed cleanup), added smooth opacity fade + rAF shuffle, and moved remote GitHub fetch to non-blocking background so Pull-to-Refresh & Refresh button finish cleanly with zero lag."
+  "version": "11.1",
+  "notes": "Safe OTA Smoothness Pack: GPU blur budget capped to 9px, scoped Lucide icon rendering (__rgxIcons), AMOLED skeleton shimmer loading cards with smooth onload fade-in, and instant wallpaper image preload on card touch."
 }
