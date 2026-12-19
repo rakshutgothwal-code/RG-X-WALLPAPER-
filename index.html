@@ -184,12 +184,13 @@
     .rgx-hp-wall {
       position: absolute;
       top: -4%;
-      bottom: -4%;
-      left: -26%;
-      right: -26%;
-      width: 152%;
+      left: -20%;
+      width: 140%;
       height: 108%;
+      max-width: none !important;
+      max-height: none !important;
       object-fit: cover;
+      object-position: center;
       will-change: transform;
       transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1);
       pointer-events: none;
@@ -2578,7 +2579,7 @@
       const hpImg = document.getElementById('previewImgHome');
       if (hpImg) hpImg.src = w.src;
       if (typeof syncHomePreviewUI === 'function') {
-        hpState.page = 0;
+        hpState.page = 1;
         syncHomePreviewUI();
       }
       const now = new Date();
@@ -2628,7 +2629,7 @@
     }
 
     const hpState = {
-      page: 0,
+      page: 1,
       scrollable: (() => { try { const v = localStorage.getItem('rgx_wall_scroll_pref'); return v === null ? true : v === '1'; } catch (e) { return true; } })(),
       zoom: 108,
       posOffset: 0
@@ -2651,8 +2652,8 @@
       });
       if (pageText) pageText.textContent = `Page ${hpState.page + 1} / 3`;
       if (wall) {
-        const parallax = hpState.scrollable ? (1 - hpState.page) * 11 : 0;
-        const tx = parallax + hpState.posOffset * 0.4;
+        const parallax = hpState.scrollable ? (1 - hpState.page) * 6.5 : 0;
+        const tx = Math.max(-13.5, Math.min(13.5, parallax + hpState.posOffset * 0.35));
         wall.style.transform = `translate3d(${tx}%, 0, 0) scale(${hpState.zoom / 100})`;
       }
       if (tTrack) tTrack.classList.toggle('on', hpState.scrollable);
@@ -3246,7 +3247,7 @@
     }
 
 
-    const RGX_APP_VERSION = '10.8';
+    const RGX_APP_VERSION = '10.9';
 
     function compareVersions(a, b) {
       const pa = String(a || '0').split('.').map(Number);

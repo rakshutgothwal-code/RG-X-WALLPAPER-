@@ -1,4 +1,4 @@
 {
-  "version": "10.8",
-  "notes": "Added smooth Home Screen Preview & Scroll Mode Studio inside wallpaper modal (3 swipeable pages, Fixed vs Scrollable parallax toggle saved locally, Zoom & Crop sliders, zero heavy nested blurs for 60fps Android WebView)."
+  "version": "10.9",
+  "notes": "Fixed Preview wallpaper left-offset black bar caused by Tailwind img max-width: 100% clamping .rgx-hp-wall width. Added max-width: none !important, safe parallax/crop bleed bounds (zero black edges), and defaulted Preview to center page (Page 2 / 3)."
 }
