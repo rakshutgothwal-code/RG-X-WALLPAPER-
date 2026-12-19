@@ -1,4 +1,4 @@
 {
-  "version": "11.1",
-  "notes": "Safe OTA Smoothness Pack: GPU blur budget capped to 9px, scoped Lucide icon rendering (__rgxIcons), AMOLED skeleton shimmer loading cards with smooth onload fade-in, and instant wallpaper image preload on card touch."
+  "version": "11.2",
+  "notes": "Deep Audit Cleanup & GPU Fix: replaced 3 heavy full-screen blur-[120px/125px/130px] Home orbs with zero-cost radial-gradients, removed 3 dead legacy functions (openLivePage/closeLivePage/openDownloadsPage), and paused hero auto-slide timer on Live/Depth/Downloads/Saved tabs."
 }
