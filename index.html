@@ -178,15 +178,32 @@
     .ptr-spinning #ptrRingArc {
       animation: ptrDash 2.0s ease-in-out infinite;
     }
+    :root {
+      --rgx-banner-offset: 0px;
+    }
+    #bottomDockWrap {
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.50s cubic-bezier(0.22, 1.28, 0.36, 1), opacity 0.22s ease;
+      will-change: transform;
+    }
     body.has-admob-banner {
-      padding-bottom: 168px !important;
+      padding-bottom: calc(112px + var(--rgx-banner-offset, 64px)) !important;
     }
     body.has-admob-banner #bottomDockWrap {
-      bottom: calc(max(env(safe-area-inset-bottom, 0px), 16px) + 60px) !important;
-      transition: bottom 0.3s ease;
+      transform: translate3d(0, calc(-1 * var(--rgx-banner-offset, 64px)), 0);
     }
     body.has-admob-banner #applyModal {
-      padding-bottom: calc(max(env(safe-area-inset-bottom, 0px), 16px) + 68px) !important;
+      padding-bottom: calc(max(env(safe-area-inset-bottom, 0px), 16px) + var(--rgx-banner-offset, 64px) + 8px) !important;
+      transition: padding-bottom 0.42s cubic-bezier(0.22, 1.2, 0.36, 1);
+    }
+    @keyframes rgxDockPop {
+      0% { transform: scale(0.84); }
+      55% { transform: scale(1.10); }
+      100% { transform: scale(1); }
+    }
+    .nav-btn.nav-btn-pop svg,
+    .nav-btn.nav-btn-pop i {
+      animation: rgxDockPop 0.32s cubic-bezier(0.22, 1.4, 0.36, 1);
     }
     body.has-admob-banner #studioEditSheet {
       padding-bottom: calc(max(env(safe-area-inset-bottom, 0px), 16px) + 68px) !important;
@@ -828,14 +845,65 @@
     </div>
   </div>
 
-  <!-- Floating Frosted Glass Pill Bottom Dock (4-Tab: Home, Studio, Downloads, Saved) -->
+  <!-- Dedicated Live Wallpapers Page (2nd Bottom Dock Tab) -->
+  <div id="livePage" class="fixed inset-0 z-30 hidden flex-col bg-black/95 overflow-y-auto pb-28 page-enter">
+    <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+      <div class="absolute -left-20 -top-20 h-72 w-72 rounded-full bg-rose-600/20 blur-[110px]"></div>
+      <div class="absolute -right-16 top-16 h-72 w-72 rounded-full bg-violet-500/20 blur-[115px]"></div>
+    </div>
+
+    <div style="padding-top: max(env(safe-area-inset-top, 0px), 36px);" class="sticky top-0 z-10 bg-black/65 backdrop-blur-xl border-b border-white/[0.08]">
+      <div class="mx-auto flex max-w-2xl items-center justify-between gap-3 px-4 py-3">
+        <div class="flex items-center gap-2.5">
+          <div class="flex h-9 w-9 items-center justify-center rounded-2xl bg-gradient-to-br from-rose-500/80 to-violet-600/80 border border-white/25 shadow-[0_0_16px_rgba(244,63,94,0.35)]">
+            <svg viewBox="0 0 24 24" class="h-4.5 w-4.5 text-white" fill="currentColor" aria-hidden="true">
+              <path d="M9.5 7.5v9l7.5-4.5-7.5-4.5z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-base font-extrabold tracking-wide text-white">Live Wallpapers</h2>
+              <span id="liveCountBadge" class="inline-flex items-center gap-1 rounded-full bg-rose-500/20 border border-rose-400/35 px-2 py-0.5 text-[9.5px] font-bold tracking-wider text-rose-300 uppercase">
+                <span class="h-1.5 w-1.5 rounded-full bg-rose-400 animate-pulse"></span>
+                Live
+              </span>
+            </div>
+            <p class="text-[10px] text-zinc-400">Smooth AMOLED motion wallpapers</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mx-auto w-full max-w-2xl px-4 pt-4">
+      <div id="liveGrid" class="grid grid-cols-2 gap-3.5 sm:grid-cols-3"></div>
+
+      <div id="liveEmptyState" class="flex flex-col items-center justify-center rounded-3xl glass-surface py-14 px-6 text-center mt-4">
+        <div class="mb-4 flex h-16 w-20 items-center justify-center rounded-2xl bg-gradient-to-br from-rose-500/25 via-fuchsia-500/20 to-violet-600/25 border border-white/20 shadow-[0_0_32px_rgba(244,63,94,0.28)]">
+          <svg viewBox="0 0 28 20" class="h-8 w-11 text-white" fill="none" aria-hidden="true">
+            <rect x="1.25" y="1.25" width="25.5" height="17.5" rx="5" stroke="currentColor" stroke-width="1.8" fill="rgba(244,63,94,0.85)"/>
+            <path d="M11.6 6.4v7.2l6.2-3.6-6.2-3.6z" fill="white"/>
+          </svg>
+        </div>
+        <h3 class="text-base font-extrabold text-white tracking-wide">Live Wallpapers Coming Soon</h3>
+        <p class="mt-1.5 text-xs text-zinc-400 max-w-[260px] leading-relaxed">Smooth 4K AMOLED animated &amp; video wallpapers are being crafted for the next drop.</p>
+        <button id="liveExploreHomeBtn" type="button" class="mt-5 rounded-full glass-pill-active px-5 py-2.5 text-xs font-bold text-white active:scale-95 transition">
+          Explore 4K Wallpapers
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Frosted Glass Pill Bottom Dock (4-Tab: Home, Live, Downloads, Saved) -->
   <div id="bottomDockWrap" style="bottom: max(env(safe-area-inset-bottom, 0px), 16px);" class="fixed inset-x-0 z-40 flex justify-center px-5 pointer-events-none">
     <nav class="pointer-events-auto flex w-full max-w-[310px] items-center justify-around rounded-full glass-dock px-3 py-2.5">
       <button type="button" data-nav="home" class="nav-btn flex h-10 w-12 items-center justify-center rounded-full text-white transition active:scale-90" aria-label="Home">
         <i data-lucide="home" class="h-5 w-5"></i>
       </button>
-      <button type="button" data-nav="studio" class="nav-btn flex h-10 w-12 items-center justify-center rounded-full text-zinc-400 hover:text-white transition active:scale-90" aria-label="Studio">
-        <i data-lucide="sparkles" class="h-5 w-5"></i>
+      <button type="button" data-nav="live" class="nav-btn flex h-10 w-12 items-center justify-center rounded-full text-zinc-400 hover:text-white transition active:scale-90" aria-label="Live Wallpapers">
+        <svg viewBox="0 0 24 24" class="h-[22px] w-[22px]" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.2" y="4.8" width="19.6" height="14.4" rx="4.2"/>
+          <path d="M10.2 9.1v5.8l5-2.9-5-2.9z" fill="currentColor" stroke="none"/>
+        </svg>
       </button>
       <button type="button" data-nav="downloads" class="nav-btn flex h-10 w-12 items-center justify-center rounded-full text-zinc-400 hover:text-white transition active:scale-90" aria-label="Downloads">
         <i data-lucide="download" class="h-5 w-5"></i>
@@ -1858,9 +1926,64 @@
       document.querySelectorAll('.nav-btn').forEach(b => {
         const act = b.dataset.nav === nav;
         b.className = `nav-btn flex h-10 w-12 items-center justify-center rounded-full transition active:scale-90 ${
-          act ? 'text-white bg-white/18 shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]' : 'text-zinc-200/80 hover:text-white'
+          act ? 'text-white bg-white/18 shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] nav-btn-pop' : 'text-zinc-200/80 hover:text-white'
         }`;
       });
+    }
+
+    function openLivePage() {
+      closeDownloadsPage();
+      closeSearchPage();
+      closeCategoryPage();
+      const page = document.getElementById('livePage');
+      if (!page) return;
+      page.classList.remove('hidden');
+      page.classList.add('flex');
+      page.scrollTop = 0;
+      document.body.classList.add('overflow-hidden');
+      renderLivePage();
+    }
+
+    function closeLivePage() {
+      const page = document.getElementById('livePage');
+      if (!page) return;
+      page.classList.add('hidden');
+      page.classList.remove('flex');
+      if (!state.activeCatPage) document.body.classList.remove('overflow-hidden');
+    }
+
+    function renderLivePage() {
+      const grid = document.getElementById('liveGrid');
+      const empty = document.getElementById('liveEmptyState');
+      const badge = document.getElementById('liveCountBadge');
+      if (!grid || !empty) return;
+      const list = (typeof allWallpapers === 'function' ? allWallpapers() : (typeof WALLPAPERS !== 'undefined' ? WALLPAPERS : []))
+        .filter(w => {
+          const cat = String(w.category || '').toLowerCase();
+          const src = String(w.src || '').toLowerCase();
+          return cat === 'live' || src.endsWith('.mp4') || src.endsWith('.webm') || src.endsWith('.gif');
+        });
+      if (badge) {
+        badge.innerHTML = list.length > 0
+          ? `<span class="h-1.5 w-1.5 rounded-full bg-rose-400 animate-pulse"></span>${list.length} Live`
+          : `<span class="h-1.5 w-1.5 rounded-full bg-rose-400 animate-pulse"></span>Live`;
+      }
+      if (!list.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        empty.classList.add('flex');
+        return;
+      }
+      empty.classList.add('hidden');
+      empty.classList.remove('flex');
+      grid.innerHTML = list.map(w => `
+        <button type="button" data-open-id="${w.id}" class="rgx-wp-card group relative aspect-[9/16] w-full overflow-hidden rounded-2xl glass-card text-left">
+          <img src="${w.src}" alt="${w.title}" loading="lazy" decoding="async" class="h-full w-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
+          <span class="absolute right-2 top-2 inline-flex items-center gap-1 rounded-full bg-rose-500/85 px-2 py-0.5 text-[9px] font-bold text-white uppercase">Live</span>
+          <p class="absolute bottom-2 left-2.5 right-2.5 truncate text-[11px] font-semibold text-white">${w.title}</p>
+        </button>
+      `).join('');
     }
 
     function toggleFavorite(id) {
@@ -2146,19 +2269,59 @@
       }
     }
 
+    let admobListenersBound = false;
+
+    function setBannerDockOffset(active, heightPx) {
+      if (active) {
+        const h = Number(heightPx) > 0 ? Math.round(Number(heightPx) + 10) : 64;
+        document.documentElement.style.setProperty('--rgx-banner-offset', h + 'px');
+        document.body.classList.add('has-admob-banner');
+      } else {
+        document.documentElement.style.setProperty('--rgx-banner-offset', '0px');
+        document.body.classList.remove('has-admob-banner');
+      }
+    }
+
+    function bindAdMobBannerListeners(AdMob) {
+      if (admobListenersBound || !AdMob || typeof AdMob.addListener !== 'function') return;
+      admobListenersBound = true;
+      try {
+        AdMob.addListener('bannerAdLoaded', () => {
+          const cur = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--rgx-banner-offset'), 10);
+          setBannerDockOffset(true, cur > 0 ? cur - 10 : 54);
+        });
+        AdMob.addListener('bannerAdSizeChanged', (info) => {
+          if (info && Number(info.height) > 0) {
+            setBannerDockOffset(true, Number(info.height));
+          } else {
+            setBannerDockOffset(false, 0);
+          }
+        });
+        AdMob.addListener('bannerAdFailedToLoad', () => setBannerDockOffset(false, 0));
+        AdMob.addListener('bannerAdClosed', () => setBannerDockOffset(false, 0));
+        AdMob.addListener('bannerAdRemoved', () => setBannerDockOffset(false, 0));
+      } catch (e) {}
+    }
+
     async function initAdMob() {
       const AdMob = getAdMobPlugin();
       if (!ADMOB_CONFIG.enabled) {
-        document.body.classList.remove('has-admob-banner');
+        setBannerDockOffset(false, 0);
         if (AdMob && typeof AdMob.hideBanner === 'function') {
           try { await AdMob.hideBanner(); } catch (e) {}
         }
         return;
       }
-      if (!AdMob) return;
+      if (!AdMob) {
+        setBannerDockOffset(false, 0);
+        return;
+      }
       try {
+        bindAdMobBannerListeners(AdMob);
         await AdMob.initialize({ initializeForTesting: ADMOB_CONFIG.testMode });
         admobReady = true;
+        // Start at bottom until bannerAdLoaded / bannerAdSizeChanged confirms a real ad is showing
+        setBannerDockOffset(false, 0);
         const bannerId = ADMOB_CONFIG.testMode ? ADMOB_CONFIG.testBannerId : ADMOB_CONFIG.liveBannerId;
         await AdMob.showBanner({
           adId: bannerId,
@@ -2167,9 +2330,10 @@
           margin: 0,
           isTesting: ADMOB_CONFIG.testMode
         });
-        document.body.classList.add('has-admob-banner');
         setTimeout(prepareInterstitialAd, 1200);
-      } catch (e) {}
+      } catch (e) {
+        setBannerDockOffset(false, 0);
+      }
     }
 
     window.__rgxWallpaperApplied = function(ok, msg) {
@@ -2438,7 +2602,7 @@
     }
 
 
-    const RGX_APP_VERSION = '9.9.2';
+    const RGX_APP_VERSION = '9.9.3';
 
     function compareVersions(a, b) {
       const pa = String(a || '0').split('.').map(Number);
@@ -2955,12 +3119,22 @@
         showToast('Downloads cleared');
       });
 
-      // Floating Glass Dock (Home, Studio, Downloads, Saved)
+      // Live Page events
+      document.getElementById('liveGrid')?.addEventListener('click', e => {
+        const card = e.target.closest('[data-open-id]');
+        if (card) openPreview(card.dataset.openId);
+      });
+      document.getElementById('liveExploreHomeBtn')?.addEventListener('click', () => {
+        document.querySelector('[data-nav="home"]')?.click();
+      });
+
+      // Floating Glass Dock (Home, Live, Downloads, Saved)
       document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const nav = btn.dataset.nav;
           updateDockHighlight(nav);
           if (nav === 'home') {
+            closeLivePage();
             closeDownloadsPage();
             closeSearchPage();
             closeCategoryPage();
@@ -2968,13 +3142,13 @@
             renderCategories();
             renderGallery();
             window.scrollTo({ top: 0, behavior: 'smooth' });
-          } else if (nav === 'studio') {
-            document.getElementById('generatorModal').classList.remove('hidden');
-            document.getElementById('generatorModal').classList.add('flex');
-            renderGeneratorCanvas();
+          } else if (nav === 'live') {
+            openLivePage();
           } else if (nav === 'downloads') {
+            closeLivePage();
             openDownloadsPage();
           } else if (nav === 'saved') {
+            closeLivePage();
             closeDownloadsPage();
             closeSearchPage();
             closeCategoryPage();
@@ -3332,7 +3506,8 @@
         'searchPage',
         'generatorModal',
         'categoryPage',
-        'downloadsPage'
+        'downloadsPage',
+        'livePage'
       ];
 
       function isVisible(id) {
@@ -3422,7 +3597,7 @@
           return clickIfExists('closeCategoryPageBtn');
         }
         // 9. Downloads Tab or Favorites / non-Home tab
-        if (isVisible('downloadsPage') || (typeof state !== 'undefined' && state.tab && state.tab !== 'home')) {
+        if (isVisible('livePage') || isVisible('downloadsPage') || (typeof state !== 'undefined' && state.tab && state.tab !== 'home')) {
           const homeBtn = document.querySelector('[data-nav="home"]');
           if (homeBtn) { homeBtn.click(); return true; }
         }

@@ -1,4 +1,4 @@
 {
-  "version": "9.9.2",
-  "notes": "Performance & touch polish: optimized GPU backdrop-filter layers, removed animated filter repaints and stacked top blur passes, added instant touch-action: manipulation and crisp tactile press feedback."
+  "version": "9.9.3",
+  "notes": "Bottom dock now stays at bottom until a real AdMob banner loads, then glides up with a spring animation; replaced 2nd dock tab (Studio/Mash) with YouTube-style play button Live Wallpapers page."
 }
