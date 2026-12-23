@@ -18,7 +18,7 @@
           }
           return 0;
         }
-        var BUNDLED_VER = '9.5';
+        var BUNDLED_VER = '11.3';
         var savedVer = localStorage.getItem('rgx_ui_version');
         var savedHtml = localStorage.getItem('rgx_ota_html');
         if (savedHtml && savedVer && cmpVer(savedVer, BUNDLED_VER) > 0 && savedHtml.indexOf('<!DOCTYPE html>') !== -1) {
@@ -3005,7 +3005,8 @@
       // For remote URLs with no filters, prefer native direct download (faster & full quality!)
       if (!hasFilters && /^https?:\/\//i.test(w.src) && typeof window.RGXWallpaper.setFromUrl === 'function') {
         try {
-          window.RGXWallpaper.setFromUrl(w.src, target);
+          try { if (window.RGXWallpaper && window.RGXWallpaper.setScrollPrefs) window.RGXWallpaper.setScrollPrefs(Boolean(hpState.scrollable), Number(hpState.zoom || 100), Number(hpState.posOffset || 0)); } catch (e) {}
+        window.RGXWallpaper.setFromUrl(w.src, target);
           return;
         } catch (e) {}
       }
@@ -3029,10 +3030,12 @@
           }
           ctx.drawImage(img, 0, 0, c.width, c.height);
           const dataUrl = c.toDataURL('image/jpeg', 0.92);
-          window.RGXWallpaper.setFromBase64(dataUrl, target);
+          try { if (window.RGXWallpaper && window.RGXWallpaper.setScrollPrefs) window.RGXWallpaper.setScrollPrefs(Boolean(hpState.scrollable), Number(hpState.zoom || 100), Number(hpState.posOffset || 0)); } catch (e) {}
+        window.RGXWallpaper.setFromBase64(dataUrl, target);
         } catch (err) {
           if (/^https?:\/\//i.test(w.src) && typeof window.RGXWallpaper.setFromUrl === 'function') {
-            window.RGXWallpaper.setFromUrl(w.src, target);
+            try { if (window.RGXWallpaper && window.RGXWallpaper.setScrollPrefs) window.RGXWallpaper.setScrollPrefs(Boolean(hpState.scrollable), Number(hpState.zoom || 100), Number(hpState.posOffset || 0)); } catch (e) {}
+        window.RGXWallpaper.setFromUrl(w.src, target);
           } else {
             window.__rgxWallpaperApplied(false, 'Apply failed, try again');
           }
@@ -3040,7 +3043,8 @@
       };
       img.onerror = () => {
         if (/^https?:\/\//i.test(w.src) && typeof window.RGXWallpaper.setFromUrl === 'function') {
-          window.RGXWallpaper.setFromUrl(w.src, target);
+          try { if (window.RGXWallpaper && window.RGXWallpaper.setScrollPrefs) window.RGXWallpaper.setScrollPrefs(Boolean(hpState.scrollable), Number(hpState.zoom || 100), Number(hpState.posOffset || 0)); } catch (e) {}
+        window.RGXWallpaper.setFromUrl(w.src, target);
         } else {
           window.__rgxWallpaperApplied(false, 'Could not load wallpaper');
         }
@@ -3241,7 +3245,7 @@
     }
 
 
-    const RGX_APP_VERSION = '11.2';
+    const RGX_APP_VERSION = '11.3';
 
     function compareVersions(a, b) {
       const pa = String(a || '0').split('.').map(Number);

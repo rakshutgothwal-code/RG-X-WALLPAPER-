@@ -1,4 +1,4 @@
 {
-  "version": "11.2",
-  "notes": "Deep Audit Cleanup & GPU Fix: replaced 3 heavy full-screen blur-[120px/125px/130px] Home orbs with zero-cost radial-gradients, removed 3 dead legacy functions (openLivePage/closeLivePage/openDownloadsPage), and paused hero auto-slide timer on Live/Depth/Downloads/Saved tabs."
+  "version": "11.3",
+  "notes": "Bundled into v7.9.0 native APK (zero double-boot lag), wired Preview Scroll/Fixed/Zoom/Crop prefs into native WallpaperManager, paired with native onBackPressed() and AMOLED #000000 splash background."
 }
