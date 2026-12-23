@@ -26,13 +26,6 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Install Fixed RG X Signing Keystore
-        run: |
-          mkdir -p ~/.android
-          if [ -f rgx-debug.keystore ]; then
-            cp rgx-debug.keystore ~/.android/debug.keystore
-          fi
-
       - name: Prepare web assets
         run: |
           mkdir -p www
@@ -50,7 +43,7 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      - name: Configure AdMob, Wallpaper & In-App APK Updater Permissions
+      - name: Configure AMOLED Black Native Window, AdMob, Wallpaper & Updater
         run: |
           mkdir -p android/app/src/main/res/xml
           cat << 'XMLEOF' > android/app/src/main/res/xml/rgx_file_paths.xml
@@ -63,55 +56,89 @@ jobs:
           sed -i 's/^          //' android/app/src/main/res/xml/rgx_file_paths.xml
 
           python3 - << 'PYEOF'
+          # 1. AMOLED #000000 native windowBackground to eliminate white/black cold-start flash!
+          st_path = "android/app/src/main/res/values/styles.xml"
+          with open(st_path, "r", encoding="utf-8") as f:
+              st = f.read()
+          if "android:windowBackground" not in st:
+              st = st.replace(
+                  "</style>",
+                  '        <item name="android:windowBackground">#000000</item>
+'
+                  '        <item name="android:statusBarColor">#000000</item>
+'
+                  '        <item name="android:navigationBarColor">#000000</item>
+'
+                  '    </style>',
+                  1
+              )
+              with open(st_path, "w", encoding="utf-8") as f:
+                  f.write(st)
+
+          # 2. AdMob App ID
           s_path = "android/app/src/main/res/values/strings.xml"
           with open(s_path, "r", encoding="utf-8") as f:
               s_xml = f.read()
           if "admob_app_id" not in s_xml:
               s_xml = s_xml.replace(
                   "</resources>",
-                  '    <string name="admob_app_id">ca-app-pub-7947708281338279~5866111633</string>\n</resources>'
+                  '    <string name="admob_app_id">ca-app-pub-7947708281338279~5866111633</string>
+</resources>'
               )
               with open(s_path, "w", encoding="utf-8") as f:
                   f.write(s_xml)
 
+          # 3. Manifest permissions + FileProvider
           m_path = "android/app/src/main/AndroidManifest.xml"
           with open(m_path, "r", encoding="utf-8") as f:
               m_xml = f.read()
           if "android.permission.SET_WALLPAPER" not in m_xml:
               m_xml = m_xml.replace(
                   "</manifest>",
-                  '    <uses-permission android:name="android.permission.SET_WALLPAPER" />\n</manifest>'
+                  '    <uses-permission android:name="android.permission.SET_WALLPAPER" />
+</manifest>'
               )
           if "android.permission.REQUEST_INSTALL_PACKAGES" not in m_xml:
               m_xml = m_xml.replace(
                   "</manifest>",
-                  '    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />\n</manifest>'
+                  '    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+</manifest>'
               )
           if "com.google.android.gms.ads.APPLICATION_ID" not in m_xml:
               m_xml = m_xml.replace(
                   "</application>",
-                  '        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="@string/admob_app_id" />\n    </application>'
+                  '        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="@string/admob_app_id" />
+    </application>'
               )
           if "rgx_file_paths" not in m_xml:
               provider = (
-                  '        <provider\n'
-                  '            android:name="androidx.core.content.FileProvider"\n'
-                  '            android:authorities="${applicationId}.rgxupdater"\n'
-                  '            android:exported="false"\n'
-                  '            android:grantUriPermissions="true">\n'
-                  '            <meta-data\n'
-                  '                android:name="android.support.FILE_PROVIDER_PATHS"\n'
-                  '                android:resource="@xml/rgx_file_paths" />\n'
-                  '        </provider>\n'
+                  '        <provider
+'
+                  '            android:name="androidx.core.content.FileProvider"
+'
+                  '            android:authorities="${applicationId}.rgxupdater"
+'
+                  '            android:exported="false"
+'
+                  '            android:grantUriPermissions="true">
+'
+                  '            <meta-data
+'
+                  '                android:name="android.support.FILE_PROVIDER_PATHS"
+'
+                  '                android:resource="@xml/rgx_file_paths" />
+'
+                  '        </provider>
+'
                   '    </application>'
               )
               m_xml = m_xml.replace("</application>", provider)
           with open(m_path, "w", encoding="utf-8") as f:
               f.write(m_xml)
-          print("Permissions, AdMob & FileProvider configured!")
+          print("AMOLED windowBackground, AdMob, Permissions & FileProvider configured!")
           PYEOF
 
-      - name: Add Native WallpaperManager & In-App APK Self-Updater Bridges
+      - name: Add Native Back Button, WallpaperManager (Fixed/Scroll) & Updater Bridges
         run: |
           cat << 'JAVAEOF' > android/app/src/main/java/com/rgx/wallpaper/MainActivity.java
           package com.rgx.wallpaper;
@@ -140,12 +167,33 @@ jobs:
           import java.net.URL;
 
           public class MainActivity extends BridgeActivity {
+              private volatile boolean prefScrollable = true;
+              private volatile int prefZoomPct = 108;
+              private volatile int prefPosOffset = 0;
+
               @Override
               public void onCreate(Bundle savedInstanceState) {
                   super.onCreate(savedInstanceState);
                   if (this.bridge != null && this.bridge.getWebView() != null) {
+                      this.bridge.getWebView().setBackgroundColor(Color.BLACK);
                       this.bridge.getWebView().addJavascriptInterface(new RGXWallpaperBridge(), "RGXWallpaper");
                       this.bridge.getWebView().addJavascriptInterface(new RGXUpdaterBridge(), "RGXUpdater");
+                  }
+              }
+
+              @Override
+              public void onBackPressed() {
+                  if (this.bridge != null && this.bridge.getWebView() != null) {
+                      this.bridge.getWebView().evaluateJavascript(
+                          "(function(){try{return window.__rgxHandleBack ? String(window.__rgxHandleBack()) : 'EXIT';}catch(e){return 'EXIT';}})()",
+                          value -> {
+                              if (value == null || value.contains("EXIT")) {
+                                  runOnUiThread(() -> MainActivity.super.onBackPressed());
+                              }
+                          }
+                      );
+                  } else {
+                      super.onBackPressed();
                   }
               }
 
@@ -158,47 +206,48 @@ jobs:
               }
 
               private void notifyResult(final boolean ok, final String msg) {
-                  final String safe = (msg == null ? "" : msg).replace("'", "").replace("\n", " ").replace("\r", " ");
+                  final String safe = (msg == null ? "" : msg).replace("'", "").replace("
+", " ").replace("", " ");
                   evalJs("window.__rgxWallpaperApplied && window.__rgxWallpaperApplied(" + ok + ", '" + safe + "')");
               }
 
               private void notifyUpdate(final int pct, final String status, final boolean done, final boolean err) {
-                  final String safe = (status == null ? "" : status).replace("'", "").replace("\n", " ").replace("\r", " ");
+                  final String safe = (status == null ? "" : status).replace("'", "").replace("
+", " ").replace("", " ");
                   evalJs("window.__rgxApkProgress && window.__rgxApkProgress(" + pct + ", '" + safe + "', " + done + ", " + err + ")");
               }
 
-              private Bitmap prepareCenteredBitmap(Bitmap src, WallpaperManager wm) {
+              private Bitmap prepareBitmapWithPrefs(Bitmap src) {
                   try {
                       DisplayMetrics dm = new DisplayMetrics();
                       getWindowManager().getDefaultDisplay().getRealMetrics(dm);
-                      int screenW = Math.max(720, dm.widthPixels);
-                      int screenH = Math.max(1280, dm.heightPixels);
+                      int screenW = Math.max(720, Math.min(dm.widthPixels, 1440));
+                      int screenH = Math.max(1280, Math.min(dm.heightPixels, 2800));
 
                       float srcW = Math.max(1, src.getWidth());
                       float srcH = Math.max(1, src.getHeight());
-                      float srcRatio = srcW / srcH;
-                      float screenRatio = (float) screenW / (float) screenH;
 
-                      if (srcRatio > screenRatio * 1.10f) {
-                          int targetH = Math.min(screenH, 2400);
-                          int targetW = Math.min(Math.round(targetH * srcRatio), 3200);
-                          return Bitmap.createScaledBitmap(src, targetW, targetH, true);
-                      }
+                      boolean scroll = prefScrollable;
+                      float zoom = Math.max(1.0f, Math.min(1.45f, prefZoomPct / 100f));
+                      float posBias = Math.max(-20, Math.min(20, prefPosOffset)) / 40f; // -0.5 .. +0.5
 
-                      int targetW = Math.min(screenW, 1440);
-                      int targetH = Math.round(targetW / screenRatio);
+                      // Scrollable = wide canvas (1.35x screenW) so launchers slide across 3/4/5 pages!
+                      // Fixed Static = exact single screenW x screenH crop!
+                      int targetW = scroll ? Math.round(screenW * 1.35f) : screenW;
+                      int targetH = screenH;
+
                       Bitmap out = Bitmap.createBitmap(targetW, targetH, Bitmap.Config.ARGB_8888);
                       Canvas canvas = new Canvas(out);
                       canvas.drawColor(Color.BLACK);
 
-                      float scale = Math.min((float) targetW / srcW, (float) targetH / srcH);
-                      if (Math.abs(srcRatio - screenRatio) / screenRatio < 0.06f) {
-                          scale = Math.max((float) targetW / srcW, (float) targetH / srcH);
-                      }
-                      float drawW = srcW * scale;
-                      float drawH = srcH * scale;
-                      float dx = (targetW - drawW) / 2f;
+                      float baseScale = Math.max((float) targetW / srcW, (float) targetH / srcH);
+                      float finalScale = baseScale * zoom;
+                      float drawW = srcW * finalScale;
+                      float drawH = srcH * finalScale;
+                      float extraX = Math.max(0f, drawW - targetW);
+                      float dx = -(extraX * (0.5f - posBias * 0.6f));
                       float dy = (targetH - drawH) / 2f;
+
                       Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
                       canvas.drawBitmap(src, null, new RectF(dx, dy, dx + drawW, dy + drawH), paint);
                       return out;
@@ -210,11 +259,17 @@ jobs:
               private void applyBitmap(Bitmap bitmap, String target) throws Exception {
                   if (bitmap == null) throw new Exception("Invalid image");
                   WallpaperManager wm = WallpaperManager.getInstance(getApplicationContext());
-                  Bitmap finalBmp = prepareCenteredBitmap(bitmap, wm);
+                  Bitmap finalBmp = prepareBitmapWithPrefs(bitmap);
+                  boolean scroll = prefScrollable;
                   try {
-                      wm.setWallpaperOffsetSteps(0f, 0f);
-                      wm.setWallpaperOffsets(bridge.getWebView().getWindowToken(), 0.5f, 0.5f);
+                      if (!scroll) {
+                          wm.setWallpaperOffsetSteps(0f, 0f);
+                          wm.setWallpaperOffsets(bridge.getWebView().getWindowToken(), 0.5f, 0.5f);
+                      } else {
+                          wm.suggestDesiredDimensions(finalBmp.getWidth(), finalBmp.getHeight());
+                      }
                   } catch (Exception ignored) {}
+
                   String mode = target == null ? "both" : target.toLowerCase();
                   if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
                       if ("home".equals(mode)) {
@@ -227,16 +282,24 @@ jobs:
                   } else {
                       wm.setBitmap(finalBmp);
                   }
+                  String modeLabel = scroll ? "Scrollable" : "Fixed";
                   if ("home".equals(mode)) {
-                      notifyResult(true, "Applied to Home Screen!");
+                      notifyResult(true, "Applied to Home (" + modeLabel + ")!");
                   } else if ("lock".equals(mode)) {
                       notifyResult(true, "Applied to Lock Screen!");
                   } else {
-                      notifyResult(true, "Applied to Home & Lock Screen!");
+                      notifyResult(true, "Applied to Both (" + modeLabel + ")!");
                   }
               }
 
               public class RGXWallpaperBridge {
+                  @JavascriptInterface
+                  public void setScrollPrefs(final boolean scrollable, final int zoomPct, final int posOffset) {
+                      prefScrollable = scrollable;
+                      prefZoomPct = zoomPct;
+                      prefPosOffset = posOffset;
+                  }
+
                   @JavascriptInterface
                   public void setFromBase64(final String base64Data, final String target) {
                       new Thread(() -> {
@@ -304,7 +367,7 @@ jobs:
                                   conn.setConnectTimeout(15000);
                                   conn.setReadTimeout(60000);
                                   conn.setInstanceFollowRedirects(false);
-                                  conn.setRequestProperty("User-Agent", "RGX-Updater/7.7");
+                                  conn.setRequestProperty("User-Agent", "RGX-Updater/7.9");
                                   int code = conn.getResponseCode();
                                   if (code == HttpURLConnection.HTTP_MOVED_TEMP || code == HttpURLConnection.HTTP_MOVED_PERM || code == 307 || code == 308) {
                                       String loc = conn.getHeaderField("Location");
@@ -376,24 +439,19 @@ jobs:
             echo "Custom RG X icon applied!"
           fi
 
-      - name: Set App Version 7.8.0 & Configure Release Signing
+      - name: Set App Version 7.9.0 & Configure Release Signing (Secrets Only)
         env:
           RGX_RELEASE_KEYSTORE_B64: ${{ secrets.RGX_RELEASE_KEYSTORE_B64 }}
-          RGX_KEYSTORE_PASS: ${{ secrets.RGX_KEYSTORE_PASS || 'RGXStudio2026!' }}
-          RGX_KEY_ALIAS: ${{ secrets.RGX_KEY_ALIAS || 'rgxrelease' }}
+          RGX_KEYSTORE_PASS: ${{ secrets.RGX_KEYSTORE_PASS }}
+          RGX_KEY_ALIAS: ${{ secrets.RGX_KEY_ALIAS }}
         run: |
-          sed -i 's/versionName ".*"/versionName "7.8.0"/' android/app/build.gradle
-          sed -i 's/versionCode [0-9]*/versionCode 15/' android/app/build.gradle
-          if [ -n "$RGX_RELEASE_KEYSTORE_B64" ]; then
-            echo "$RGX_RELEASE_KEYSTORE_B64" | base64 -d > android/app/rgx-release.jks
-            echo "Loaded rgx-release.jks from GitHub Secret!"
-          elif [ -f rgx-release.jks ]; then
-            cp rgx-release.jks android/app/rgx-release.jks
-            echo "Loaded rgx-release.jks from repository root!"
-          else
-            echo "ERROR: rgx-release.jks not found! Upload rgx-release.jks or set RGX_RELEASE_KEYSTORE_B64 secret."
+          sed -i 's/versionName ".*"/versionName "7.9.0"/' android/app/build.gradle
+          sed -i 's/versionCode [0-9]*/versionCode 16/' android/app/build.gradle
+          if [ -z "$RGX_RELEASE_KEYSTORE_B64" ] || [ -z "$RGX_KEYSTORE_PASS" ] || [ -z "$RGX_KEY_ALIAS" ]; then
+            echo "ERROR: Missing GitHub Secrets (RGX_RELEASE_KEYSTORE_B64, RGX_KEYSTORE_PASS, RGX_KEY_ALIAS)."
             exit 1
           fi
+          echo "$RGX_RELEASE_KEYSTORE_B64" | base64 -d > android/app/rgx-release.jks
           python3 - << 'PYEOF'
           p = "android/app/build.gradle"
           with open(p, "r", encoding="utf-8") as f:
@@ -402,32 +460,39 @@ jobs:
               signingConfigs {
                   release {
                       storeFile file("rgx-release.jks")
-                      storePassword System.getenv("RGX_KEYSTORE_PASS") ?: "RGXStudio2026!"
-                      keyAlias System.getenv("RGX_KEY_ALIAS") ?: "rgxrelease"
-                      keyPassword System.getenv("RGX_KEYSTORE_PASS") ?: "RGXStudio2026!"
+                      storePassword System.getenv("RGX_KEYSTORE_PASS")
+                      keyAlias System.getenv("RGX_KEY_ALIAS")
+                      keyPassword System.getenv("RGX_KEYSTORE_PASS")
                       v1SigningEnabled true
                       v2SigningEnabled true
                   }
               }
           '''
           if "signingConfigs" not in g:
-              g = g.replace("buildTypes {", sig + "\n    buildTypes {", 1)
+              g = g.replace("buildTypes {", sig + "
+    buildTypes {", 1)
           g = g.replace(
-              "release {\n            minifyEnabled false",
-              "release {\n            debuggable false\n            signingConfig signingConfigs.release\n            minifyEnabled false",
+              "release {
+            minifyEnabled false",
+              "release {
+            debuggable false
+            signingConfig signingConfigs.release
+            minifyEnabled false",
               1
           )
           if "signingConfig signingConfigs.release" not in g:
-              g = g.replace("release {", "release {\n            debuggable false\n            signingConfig signingConfigs.release", 1)
+              g = g.replace("release {", "release {
+            debuggable false
+            signingConfig signingConfigs.release", 1)
           with open(p, "w", encoding="utf-8") as f:
               f.write(g)
-          print("Release signing configured cleanly!")
+          print("Release signing configured securely from GitHub Secrets!")
           PYEOF
 
-      - name: Build Signed Release APK (Amazon & Samsung Store Ready)
+      - name: Build Signed Release APK
         env:
-          RGX_KEYSTORE_PASS: ${{ secrets.RGX_KEYSTORE_PASS || 'RGXStudio2026!' }}
-          RGX_KEY_ALIAS: ${{ secrets.RGX_KEY_ALIAS || 'rgxrelease' }}
+          RGX_KEYSTORE_PASS: ${{ secrets.RGX_KEYSTORE_PASS }}
+          RGX_KEY_ALIAS: ${{ secrets.RGX_KEY_ALIAS }}
         run: |
           cd android
           chmod +x gradlew
@@ -439,15 +504,15 @@ jobs:
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: RG-X-Wallpaper-v7.8-RELEASE-APK
+          name: RG-X-Wallpaper-v7.9.0-RELEASE-APK
           path: rgx-latest.apk
 
-      - name: Publish Latest APK to GitHub Releases (For In-App Self-Update)
+      - name: Publish Latest APK to GitHub Releases
         if: success()
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
           name: RG X Latest Update
-          body: Auto-published APK for RG X in-app self-updater.
+          body: Auto-published v7.9.0 APK for RG X in-app self-updater.
           files: rgx-latest.apk
           prerelease: false
