@@ -43,18 +43,8 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      - name: Configure AMOLED Black Native Window, AdMob, Wallpaper & Updater
+      - name: Configure AMOLED Black Native Window, AdMob & Wallpaper
         run: |
-          mkdir -p android/app/src/main/res/xml
-          cat << 'XMLEOF' > android/app/src/main/res/xml/rgx_file_paths.xml
-          <?xml version="1.0" encoding="utf-8"?>
-          <paths xmlns:android="http://schemas.android.com/apk/res/android">
-              <cache-path name="updates" path="updates/" />
-              <external-files-path name="ext_updates" path="." />
-          </paths>
-          XMLEOF
-          sed -i 's/^          //' android/app/src/main/res/xml/rgx_file_paths.xml
-
           python3 - << 'PYEOF'
           # 1. AMOLED #000000 native windowBackground to eliminate white/black cold-start flash!
           st_path = "android/app/src/main/res/values/styles.xml"
@@ -63,12 +53,9 @@ jobs:
           if "android:windowBackground" not in st:
               st = st.replace(
                   "</style>",
-                  '        <item name="android:windowBackground">#000000</item>
-'
-                  '        <item name="android:statusBarColor">#000000</item>
-'
-                  '        <item name="android:navigationBarColor">#000000</item>
-'
+                  '        <item name="android:windowBackground">#000000</item>\n'
+                  '        <item name="android:statusBarColor">#000000</item>\n'
+                  '        <item name="android:navigationBarColor">#000000</item>\n'
                   '    </style>',
                   1
               )
@@ -82,86 +69,47 @@ jobs:
           if "admob_app_id" not in s_xml:
               s_xml = s_xml.replace(
                   "</resources>",
-                  '    <string name="admob_app_id">ca-app-pub-7947708281338279~5866111633</string>
-</resources>'
+                  '    <string name="admob_app_id">ca-app-pub-7947708281338279~5866111633</string>\n</resources>'
               )
               with open(s_path, "w", encoding="utf-8") as f:
                   f.write(s_xml)
 
-          # 3. Manifest permissions + FileProvider
+          # 3. Manifest permissions (Store-safe: SET_WALLPAPER only)
           m_path = "android/app/src/main/AndroidManifest.xml"
           with open(m_path, "r", encoding="utf-8") as f:
               m_xml = f.read()
           if "android.permission.SET_WALLPAPER" not in m_xml:
               m_xml = m_xml.replace(
                   "</manifest>",
-                  '    <uses-permission android:name="android.permission.SET_WALLPAPER" />
-</manifest>'
-              )
-          if "android.permission.REQUEST_INSTALL_PACKAGES" not in m_xml:
-              m_xml = m_xml.replace(
-                  "</manifest>",
-                  '    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
-</manifest>'
+                  '    <uses-permission android:name="android.permission.SET_WALLPAPER" />\n</manifest>'
               )
           if "com.google.android.gms.ads.APPLICATION_ID" not in m_xml:
               m_xml = m_xml.replace(
                   "</application>",
-                  '        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="@string/admob_app_id" />
-    </application>'
+                  '        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="@string/admob_app_id" />\n    </application>'
               )
-          if "rgx_file_paths" not in m_xml:
-              provider = (
-                  '        <provider
-'
-                  '            android:name="androidx.core.content.FileProvider"
-'
-                  '            android:authorities="${applicationId}.rgxupdater"
-'
-                  '            android:exported="false"
-'
-                  '            android:grantUriPermissions="true">
-'
-                  '            <meta-data
-'
-                  '                android:name="android.support.FILE_PROVIDER_PATHS"
-'
-                  '                android:resource="@xml/rgx_file_paths" />
-'
-                  '        </provider>
-'
-                  '    </application>'
-              )
-              m_xml = m_xml.replace("</application>", provider)
           with open(m_path, "w", encoding="utf-8") as f:
               f.write(m_xml)
-          print("AMOLED windowBackground, AdMob, Permissions & FileProvider configured!")
+          print("AMOLED windowBackground, AdMob & Store-Safe Permissions configured!")
           PYEOF
 
-      - name: Add Native Back Button, WallpaperManager (Fixed/Scroll) & Updater Bridges
+      - name: Add Native Back Button & WallpaperManager (Fixed/Scroll) Bridges
         run: |
           cat << 'JAVAEOF' > android/app/src/main/java/com/rgx/wallpaper/MainActivity.java
           package com.rgx.wallpaper;
 
           import android.app.WallpaperManager;
-          import android.content.Intent;
           import android.graphics.Bitmap;
           import android.graphics.BitmapFactory;
           import android.graphics.Canvas;
           import android.graphics.Color;
           import android.graphics.Paint;
           import android.graphics.RectF;
-          import android.net.Uri;
-          import android.os.Build;
           import android.os.Bundle;
-          import android.provider.Settings;
           import android.util.Base64;
           import android.util.DisplayMetrics;
           import android.webkit.JavascriptInterface;
-          import androidx.core.content.FileProvider;
           import com.getcapacitor.BridgeActivity;
-          import java.io.File;
-          import java.io.FileOutputStream;
           import java.io.InputStream;
           import java.net.HttpURLConnection;
           import java.net.URL;
@@ -177,7 +125,6 @@ jobs:
                   if (this.bridge != null && this.bridge.getWebView() != null) {
                       this.bridge.getWebView().setBackgroundColor(Color.BLACK);
                       this.bridge.getWebView().addJavascriptInterface(new RGXWallpaperBridge(), "RGXWallpaper");
-                      this.bridge.getWebView().addJavascriptInterface(new RGXUpdaterBridge(), "RGXUpdater");
                   }
               }
 
@@ -206,16 +153,10 @@ jobs:
               }
 
               private void notifyResult(final boolean ok, final String msg) {
-                  final String safe = (msg == null ? "" : msg).replace("'", "").replace("
-", " ").replace("", " ");
+                  final String safe = (msg == null ? "" : msg).replace("'", "").replace("\n", " ").replace("\r", " ");
                   evalJs("window.__rgxWallpaperApplied && window.__rgxWallpaperApplied(" + ok + ", '" + safe + "')");
               }
 
-              private void notifyUpdate(final int pct, final String status, final boolean done, final boolean err) {
-                  final String safe = (status == null ? "" : status).replace("'", "").replace("
-", " ").replace("", " ");
-                  evalJs("window.__rgxApkProgress && window.__rgxApkProgress(" + pct + ", '" + safe + "', " + done + ", " + err + ")");
-              }
 
               private Bitmap prepareBitmapWithPrefs(Bitmap src) {
                   try {
@@ -339,94 +280,6 @@ jobs:
                   }
               }
 
-              public class RGXUpdaterBridge {
-                  @JavascriptInterface
-                  public void downloadAndInstallApk(final String apkUrl) {
-                      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                          if (!getPackageManager().canRequestPackageInstalls()) {
-                              notifyUpdate(0, "Allow Install Unknown Apps & tap Install Now again", false, true);
-                              runOnUiThread(() -> {
-                                  try {
-                                      Intent permIntent = new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName()));
-                                      permIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                                      startActivity(permIntent);
-                                  } catch (Exception ignored) {}
-                              });
-                              return;
-                          }
-                      }
-
-                      new Thread(() -> {
-                          HttpURLConnection conn = null;
-                          try {
-                              notifyUpdate(2, "Connecting...", false, false);
-                              String currentUrl = apkUrl;
-                              for (int hops = 0; hops < 6; hops++) {
-                                  URL url = new URL(currentUrl);
-                                  conn = (HttpURLConnection) url.openConnection();
-                                  conn.setConnectTimeout(15000);
-                                  conn.setReadTimeout(60000);
-                                  conn.setInstanceFollowRedirects(false);
-                                  conn.setRequestProperty("User-Agent", "RGX-Updater/7.9");
-                                  int code = conn.getResponseCode();
-                                  if (code == HttpURLConnection.HTTP_MOVED_TEMP || code == HttpURLConnection.HTTP_MOVED_PERM || code == 307 || code == 308) {
-                                      String loc = conn.getHeaderField("Location");
-                                      conn.disconnect();
-                                      if (loc == null || loc.isEmpty()) throw new Exception("Redirect empty");
-                                      currentUrl = loc;
-                                  } else {
-                                      break;
-                                  }
-                              }
-                              if (conn == null || conn.getResponseCode() >= 400) {
-                                  throw new Exception("Download failed");
-                              }
-                              int total = conn.getContentLength();
-                              File dir = new File(getCacheDir(), "updates");
-                              if (!dir.exists()) dir.mkdirs();
-                              File apkFile = new File(dir, "rgx-update.apk");
-                              if (apkFile.exists()) apkFile.delete();
-
-                              try (InputStream is = conn.getInputStream(); FileOutputStream fos = new FileOutputStream(apkFile)) {
-                                  byte[] buf = new byte[16384];
-                                  long readTotal = 0;
-                                  int n;
-                                  int lastPct = -1;
-                                  while ((n = is.read(buf)) != -1) {
-                                      fos.write(buf, 0, n);
-                                      readTotal += n;
-                                      if (total > 0) {
-                                          int pct = (int) Math.min(99, (readTotal * 100) / total);
-                                          if (pct != lastPct && (pct % 3 == 0 || pct == 99)) {
-                                              lastPct = pct;
-                                              notifyUpdate(pct, "Downloading " + pct + "%", false, false);
-                                          }
-                                      }
-                                  }
-                                  fos.flush();
-                              }
-
-                              notifyUpdate(100, "Opening Installer...", true, false);
-                              final File finalApk = apkFile;
-                              runOnUiThread(() -> {
-                                  try {
-                                      Uri uri = FileProvider.getUriForFile(getApplicationContext(), getPackageName() + ".rgxupdater", finalApk);
-                                      Intent install = new Intent(Intent.ACTION_VIEW);
-                                      install.setDataAndType(uri, "application/vnd.android.package-archive");
-                                      install.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
-                                      startActivity(install);
-                                  } catch (Exception e) {
-                                      notifyUpdate(0, "Installer error: " + e.getMessage(), false, true);
-                                  }
-                              });
-                          } catch (Exception e) {
-                              notifyUpdate(0, "Update failed: " + e.getMessage(), false, true);
-                          } finally {
-                              if (conn != null) conn.disconnect();
-                          }
-                      }).start();
-                  }
-              }
           }
           JAVAEOF
           sed -i 's/^          //' android/app/src/main/java/com/rgx/wallpaper/MainActivity.java
@@ -439,14 +292,14 @@ jobs:
             echo "Custom RG X icon applied!"
           fi
 
-      - name: Set App Version 7.9.0 & Configure Release Signing (Secrets Only)
+      - name: Set App Version 8.0.0 (Store-Safe) & Configure Release Signing (Secrets Only)
         env:
           RGX_RELEASE_KEYSTORE_B64: ${{ secrets.RGX_RELEASE_KEYSTORE_B64 }}
           RGX_KEYSTORE_PASS: ${{ secrets.RGX_KEYSTORE_PASS }}
           RGX_KEY_ALIAS: ${{ secrets.RGX_KEY_ALIAS }}
         run: |
-          sed -i 's/versionName ".*"/versionName "7.9.0"/' android/app/build.gradle
-          sed -i 's/versionCode [0-9]*/versionCode 16/' android/app/build.gradle
+          sed -i 's/versionName ".*"/versionName "8.0.0"/' android/app/build.gradle
+          sed -i 's/versionCode [0-9]*/versionCode 17/' android/app/build.gradle
           if [ -z "$RGX_RELEASE_KEYSTORE_B64" ] || [ -z "$RGX_KEYSTORE_PASS" ] || [ -z "$RGX_KEY_ALIAS" ]; then
             echo "ERROR: Missing GitHub Secrets (RGX_RELEASE_KEYSTORE_B64, RGX_KEYSTORE_PASS, RGX_KEY_ALIAS)."
             exit 1
@@ -469,21 +322,14 @@ jobs:
               }
           '''
           if "signingConfigs" not in g:
-              g = g.replace("buildTypes {", sig + "
-    buildTypes {", 1)
+              g = g.replace("buildTypes {", sig + "\n    buildTypes {", 1)
           g = g.replace(
-              "release {
-            minifyEnabled false",
-              "release {
-            debuggable false
-            signingConfig signingConfigs.release
-            minifyEnabled false",
+              "release {\n            minifyEnabled false",
+              "release {\n            debuggable false\n            signingConfig signingConfigs.release\n            minifyEnabled false",
               1
           )
           if "signingConfig signingConfigs.release" not in g:
-              g = g.replace("release {", "release {
-            debuggable false
-            signingConfig signingConfigs.release", 1)
+              g = g.replace("release {", "release {\n            debuggable false\n            signingConfig signingConfigs.release", 1)
           with open(p, "w", encoding="utf-8") as f:
               f.write(g)
           print("Release signing configured securely from GitHub Secrets!")
