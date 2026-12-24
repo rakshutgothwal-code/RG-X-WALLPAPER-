@@ -8,29 +8,8 @@
   <script>
     (function() {
       try {
-        if (window.__RGX_OTA_BOOTED__) return;
-        function cmpVer(a, b) {
-          var pa = String(a || '0').split('.').map(Number);
-          var pb = String(b || '0').split('.').map(Number);
-          for (var i = 0; i < Math.max(pa.length, pb.length); i++) {
-            var da = pa[i] || 0, db = pb[i] || 0;
-            if (da !== db) return da > db ? 1 : -1;
-          }
-          return 0;
-        }
-        var BUNDLED_VER = '11.3';
-        var savedVer = localStorage.getItem('rgx_ui_version');
-        var savedHtml = localStorage.getItem('rgx_ota_html');
-        if (savedHtml && savedVer && cmpVer(savedVer, BUNDLED_VER) > 0 && savedHtml.indexOf('<!DOCTYPE html>') !== -1) {
-          window.__RGX_OTA_REPLACING__ = true;
-          setTimeout(function() {
-            window.__RGX_OTA_REPLACING__ = false;
-            window.__RGX_OTA_BOOTED__ = true;
-            document.open();
-            document.write(savedHtml);
-            document.close();
-          }, 0);
-        }
+        localStorage.removeItem('rgx_ota_html');
+        localStorage.removeItem('rgx_ui_version');
       } catch (e) {}
     })();
   </script>
@@ -1628,7 +1607,7 @@
           <span class="text-[13.5px] font-semibold text-white">Check for Updates</span>
           <span id="menuUpdateDot" class="hidden h-2 w-2 rounded-full bg-pink-400 shadow-[0_0_8px_rgba(244,114,182,0.85)]"></span>
         </div>
-        <div id="menuUpdateSub" class="truncate text-[11px] text-white/65">Current: v9.9</div>
+        <div id="menuUpdateSub" class="truncate text-[11px] text-white/65">Current: v12.0</div>
       </div>
     </button>
 
@@ -2843,7 +2822,7 @@
       }
     }
 
-    // Google AdMob Manager (Test Mode ON for safe testing; flip ADMOB_TEST_MODE to false via OTA when going live!)
+    // Google AdMob Manager (Live production mode)
     const ADMOB_CONFIG = {
       enabled: true, // Real Live AdMob Ads ON
       testMode: false,
@@ -3245,7 +3224,7 @@
     }
 
 
-    const RGX_APP_VERSION = '11.3';
+    const RGX_APP_VERSION = '12.0';
 
     function compareVersions(a, b) {
       const pa = String(a || '0').split('.').map(Number);
@@ -3258,96 +3237,29 @@
     }
 
     async function checkForUiUpdate(manual = false) {
-      const repo = 'rakshutgothwal-code/RG-X-WALLPAPER-';
-      const rawBase = `https://raw.githubusercontent.com/${repo}/main/`;
+      const menuDot = document.getElementById('menuUpdateDot');
+      const menuSub = document.getElementById('menuUpdateSub');
+      if (menuDot) menuDot.classList.add('hidden');
+      if (menuSub) menuSub.textContent = `Up to date • v${RGX_APP_VERSION}`;
+      if (!manual) return;
       try {
-        const res = await fetch(rawBase + 'version.json?t=' + Date.now(), { cache: 'no-store' });
-        if (!res.ok) return;
+        const repo = 'rakshutgothwal-code/RG-X-WALLPAPER-';
+        const res = await fetch(`https://raw.githubusercontent.com/${repo}/main/version.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) {
+          showToast(`You're on RG X v${RGX_APP_VERSION}`);
+          return;
+        }
         const info = await res.json();
-        if (!info || !info.version) return;
-        const currentVer = localStorage.getItem('rgx_ui_version') || RGX_APP_VERSION;
-        const effectiveVer = compareVersions(RGX_APP_VERSION, currentVer) > 0 ? RGX_APP_VERSION : currentVer;
-        const menuDot = document.getElementById('menuUpdateDot');
-        const menuSub = document.getElementById('menuUpdateSub');
-        if (compareVersions(info.version, effectiveVer) <= 0) {
-          if (menuDot) menuDot.classList.add('hidden');
-          if (menuSub) menuSub.textContent = `Up to date • v${effectiveVer}`;
-          if (manual) showToast(`You're up to date (v${effectiveVer})`);
+        if (!info || !info.version || compareVersions(info.version, RGX_APP_VERSION) <= 0) {
+          showToast(`You're up to date (v${RGX_APP_VERSION})`);
           return;
         }
         if (menuDot) menuDot.classList.remove('hidden');
-        if (menuSub) menuSub.textContent = `Update ready: v${info.version}`;
-        if (compareVersions(info.version, effectiveVer) > 0) {
-          const modal = document.getElementById('otaUpdateModal');
-          const readySub = document.getElementById('otaReadySub');
-          const verTitle = document.getElementById('otaNewVerTitle');
-          const notes = document.getElementById('otaUpdateNotes');
-          const progWrap = document.getElementById('otaProgressWrap');
-          const progBar = document.getElementById('otaProgressBar');
-          const laterBtn = document.getElementById('otaLaterBtn');
-          const installBtn = document.getElementById('otaInstallBtn');
-          const installTxt = document.getElementById('otaInstallText');
-          if (!modal) return;
-          if (readySub) readySub.textContent = `RG X ${info.version} is ready to install.`;
-          if (verTitle) verTitle.textContent = `RG X ${info.version}`;
-          if (info.notes) notes.textContent = info.notes;
-          window._rgxUpdatePending = true;
-          showOtaUpdateModal();
-
-          laterBtn.onclick = () => {
-            hideOtaUpdateModal();
-          };
-
-          window.__rgxApkProgress = function(pct, status, done, err) {
-            if (progWrap) progWrap.classList.remove('hidden');
-            if (progBar) progBar.style.width = Math.max(4, Math.min(100, pct)) + '%';
-            if (installTxt) installTxt.textContent = status || (pct + '%');
-            if (err) {
-              installBtn.disabled = false;
-              showToast(status || 'Update failed');
-            } else if (done) {
-              installBtn.disabled = false;
-              showToast('Tap Update to finish installing!');
-            }
-          };
-
-          installBtn.onclick = async () => {
-            if (info.apkUrl && /^https?:\/\//i.test(info.apkUrl)) {
-              if (window.RGXUpdater && typeof window.RGXUpdater.downloadAndInstallApk === 'function') {
-                installBtn.disabled = true;
-                if (progWrap) progWrap.classList.remove('hidden');
-                if (progBar) progBar.style.width = '5%';
-                installTxt.textContent = 'Starting download...';
-                window.RGXUpdater.downloadAndInstallApk(info.apkUrl);
-              } else {
-                window.open(info.apkUrl, '_blank');
-              }
-              return;
-            }
-            installBtn.disabled = true;
-            installTxt.textContent = 'Installing...';
-            if (progWrap) progWrap.classList.remove('hidden');
-            if (progBar) progBar.style.width = '45%';
-            try {
-              const htmlRes = await fetch(rawBase + 'index.html?t=' + Date.now(), { cache: 'no-store' });
-              if (!htmlRes.ok) throw new Error('Fetch failed');
-              const newHtml = await htmlRes.text();
-              if (!newHtml.includes('<!DOCTYPE html>') || !newHtml.includes('RG X')) throw new Error('Invalid UI');
-              if (progBar) progBar.style.width = '90%';
-              localStorage.setItem('rgx_ota_html', newHtml);
-              localStorage.setItem('rgx_ui_version', String(info.version));
-              if (progBar) progBar.style.width = '100%';
-              installTxt.textContent = 'Restarting...';
-              setTimeout(() => location.reload(), 420);
-            } catch (err) {
-              installBtn.disabled = false;
-              installTxt.textContent = 'Retry Install';
-              if (progWrap) progWrap.classList.add('hidden');
-              showToast('Update failed, net check karo');
-            }
-          };
-        }
-      } catch (e) {}
+        if (menuSub) menuSub.textContent = `Store update: v${info.version}`;
+        showToast(`New version v${info.version} available — update from your app store`);
+      } catch (e) {
+        showToast(`You're on RG X v${RGX_APP_VERSION}`);
+      }
     }
 
     function initApp() {

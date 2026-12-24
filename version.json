@@ -1,4 +1,4 @@
 {
-  "version": "11.3",
-  "notes": "Bundled into v7.9.0 native APK (zero double-boot lag), wired Preview Scroll/Fixed/Zoom/Crop prefs into native WallpaperManager, paired with native onBackPressed() and AMOLED #000000 splash background."
+  "version": "12.0",
+  "notes": "Store-safe v8.0.0 release: removed REQUEST_INSTALL_PACKAGES, removed remote document.write() OTA and in-app APK installer. All UI/JS bundled locally inside the APK."
 }
