@@ -105,6 +105,7 @@ jobs:
           import android.graphics.Color;
           import android.graphics.Paint;
           import android.graphics.RectF;
+          import android.os.Build;
           import android.os.Bundle;
           import android.util.Base64;
           import android.util.DisplayMetrics;
