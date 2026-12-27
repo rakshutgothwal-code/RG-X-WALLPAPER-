@@ -26,14 +26,30 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Prepare web assets
+      - name: Prepare web assets & Bundle Offline CSS/Icons
         run: |
-          mkdir -p www
+          mkdir -p www/vendor
           cp index.html www/
           cp version.json www/ 2>/dev/null || true
           cp manifest.json www/ 2>/dev/null || true
           cp sw.js www/ 2>/dev/null || true
           cp *.png *.jpg *.jpeg *.webp www/ 2>/dev/null || true
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-audit --no-fund --no-save tailwindcss@3.4.17 lucide@0.460.0
+          cp node_modules/lucide/dist/umd/lucide.min.js www/vendor/lucide.min.js
+          cat << 'TWCFG' > tailwind.config.js
+          module.exports = {
+            darkMode: 'class',
+            content: ['./index.html'],
+            theme: { extend: { fontFamily: { sans: ['system-ui', '-apple-system', 'Roboto', 'sans-serif'] } } },
+            plugins: []
+          };
+          TWCFG
+          sed -i 's/^          //' tailwind.config.js
+          printf '@tailwind base;\n@tailwind components;\n@tailwind utilities;\n' > rgx-input.css
+          npx tailwindcss -c tailwind.config.js -i rgx-input.css -o www/vendor/rgx-tailwind.min.css --minify
+          rm -f tailwind.config.js rgx-input.css
+          ls -lh www/vendor/
 
       - name: Init Capacitor 6 & Install AdMob Plugin
         run: |
@@ -293,14 +309,14 @@ jobs:
             echo "Custom RG X icon applied!"
           fi
 
-      - name: Set App Version 8.0.0 (Store-Safe) & Configure Release Signing (Secrets Only)
+      - name: Set App Version 8.0.1 (Offline + Scroll) & Configure Release Signing (Secrets Only)
         env:
           RGX_RELEASE_KEYSTORE_B64: ${{ secrets.RGX_RELEASE_KEYSTORE_B64 }}
           RGX_KEYSTORE_PASS: ${{ secrets.RGX_KEYSTORE_PASS }}
           RGX_KEY_ALIAS: ${{ secrets.RGX_KEY_ALIAS }}
         run: |
-          sed -i 's/versionName ".*"/versionName "8.0.0"/' android/app/build.gradle
-          sed -i 's/versionCode [0-9]*/versionCode 17/' android/app/build.gradle
+          sed -i 's/versionName ".*"/versionName "8.0.1"/' android/app/build.gradle
+          sed -i 's/versionCode [0-9]*/versionCode 18/' android/app/build.gradle
           if [ -z "$RGX_RELEASE_KEYSTORE_B64" ] || [ -z "$RGX_KEYSTORE_PASS" ] || [ -z "$RGX_KEY_ALIAS" ]; then
             echo "ERROR: Missing GitHub Secrets (RGX_RELEASE_KEYSTORE_B64, RGX_KEYSTORE_PASS, RGX_KEY_ALIAS)."
             exit 1
