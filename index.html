@@ -18,21 +18,12 @@
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#000000" />
   <link rel="icon" type="image/png" href="icon-512.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] } } }
-    };
-  </script>
+  <link rel="stylesheet" href="vendor/rgx-tailwind.min.css" />
+  <script src="vendor/lucide.min.js"></script>
   <style>
     html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
     body {
-      font-family: 'Inter', system-ui, sans-serif;
+      font-family: system-ui, -apple-system, 'Roboto', sans-serif;
       background-color: #000000;
       color: #f4f4f5;
     }
@@ -676,6 +667,13 @@
     }
   </style>
 </head>
+  <!-- Offline / No-Internet Fallback Banner -->
+  <div id="rgxOfflineBanner" class="fixed left-1/2 top-3 z-[90] hidden -translate-x-1/2 items-center gap-2.5 rounded-full border border-white/15 bg-zinc-950/95 px-3.5 py-2 shadow-2xl">
+    <span class="h-2 w-2 rounded-full bg-amber-400"></span>
+    <span class="text-[11.5px] font-medium text-zinc-200 whitespace-nowrap">No internet • Saved mode</span>
+    <button id="rgxOfflineRetryBtn" type="button" class="rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-semibold text-white active:scale-95 transition">Retry</button>
+  </div>
+
 <body class="relative min-h-screen bg-black text-zinc-100 antialiased pb-28 selection:bg-violet-500/30">
   <!-- v10.4 Neon Cyber Slash Splash (0.75x Speed, auto-removes after animation) -->
   <div id="rgxSplash" aria-hidden="true">
@@ -1502,6 +1500,20 @@
         </button>
       </div>
 
+      <!-- 1-Tap Fixed vs Scrollable Wallpaper Mode -->
+      <div class="rounded-2xl border border-white/10 bg-white/[0.04] p-2">
+        <div class="flex items-center justify-between gap-2">
+          <div class="min-w-0 pl-1">
+            <div class="text-[11.5px] font-semibold text-white leading-tight">Wallpaper Mode</div>
+            <div id="applyScrollHint" class="text-[10px] text-pink-300 truncate">Slides across home pages</div>
+          </div>
+          <div class="inline-flex shrink-0 rounded-xl bg-black/50 p-0.5 border border-white/10">
+            <button type="button" id="applyModeFixedBtn" class="rounded-lg px-2.5 py-1.5 text-[11px] font-semibold text-zinc-400 transition">Fixed</button>
+            <button type="button" id="applyModeScrollBtn" class="rounded-lg px-2.5 py-1.5 text-[11px] font-semibold bg-gradient-to-r from-violet-600 to-pink-600 text-white transition">Scrollable</button>
+          </div>
+        </div>
+      </div>
+
       <button type="button" data-apply-target="home" class="apply-opt-btn flex w-full items-center gap-3 rounded-2xl glass-btn px-4 py-3 text-left text-sm font-semibold text-white active:scale-[0.98] transition">
         <i data-lucide="home" class="h-4 w-4 text-violet-300"></i> Home Screen
       </button>
@@ -1607,7 +1619,7 @@
           <span class="text-[13.5px] font-semibold text-white">Check for Updates</span>
           <span id="menuUpdateDot" class="hidden h-2 w-2 rounded-full bg-pink-400 shadow-[0_0_8px_rgba(244,114,182,0.85)]"></span>
         </div>
-        <div id="menuUpdateSub" class="truncate text-[11px] text-white/65">Current: v12.0</div>
+        <div id="menuUpdateSub" class="truncate text-[11px] text-white/65">Current: v12.1</div>
       </div>
     </button>
 
@@ -2629,6 +2641,19 @@
       const hint = document.getElementById('hpScrollHint');
       const zVal = document.getElementById('hpZoomVal');
       const pVal = document.getElementById('hpPosVal');
+      const aFixed = document.getElementById('applyModeFixedBtn');
+      const aScroll = document.getElementById('applyModeScrollBtn');
+      const aHint = document.getElementById('applyScrollHint');
+      if (aFixed && aScroll) {
+        const activeCls = 'rounded-lg px-2.5 py-1.5 text-[11px] font-semibold bg-gradient-to-r from-violet-600 to-pink-600 text-white transition';
+        const idleCls = 'rounded-lg px-2.5 py-1.5 text-[11px] font-semibold text-zinc-400 transition';
+        aScroll.className = hpState.scrollable ? activeCls : idleCls;
+        aFixed.className = !hpState.scrollable ? activeCls : idleCls;
+      }
+      if (aHint) {
+        aHint.textContent = hpState.scrollable ? 'Slides across home pages' : 'Locked in place (no scroll)';
+        aHint.className = `text-[10px] truncate ${hpState.scrollable ? 'text-pink-300' : 'text-zinc-400'}`;
+      }
       if (track) track.style.transform = `translate3d(-${hpState.page * 33.3333}%, 0, 0)`;
       dots.forEach((d, i) => {
         d.className = i === hpState.page
@@ -3224,7 +3249,7 @@
     }
 
 
-    const RGX_APP_VERSION = '12.0';
+    const RGX_APP_VERSION = '12.1';
 
     function compareVersions(a, b) {
       const pa = String(a || '0').split('.').map(Number);
@@ -3261,6 +3286,58 @@
         showToast(`You're on RG X v${RGX_APP_VERSION}`);
       }
     }
+
+
+    // Offline / No-Internet Banner Sync
+    function updateOfflineBanner() {
+      const banner = document.getElementById('rgxOfflineBanner');
+      if (!banner) return;
+      if (navigator.onLine === false) {
+        banner.classList.remove('hidden');
+        banner.classList.add('flex');
+      } else {
+        banner.classList.add('hidden');
+        banner.classList.remove('flex');
+      }
+    }
+    window.addEventListener('offline', updateOfflineBanner);
+    window.addEventListener('online', () => {
+      updateOfflineBanner();
+      try { if (typeof refreshAndShuffle === 'function') refreshAndShuffle(); } catch (e) {}
+    });
+    document.addEventListener('DOMContentLoaded', () => {
+      updateOfflineBanner();
+      const retryBtn = document.getElementById('rgxOfflineRetryBtn');
+      if (retryBtn) {
+        retryBtn.addEventListener('click', () => {
+          updateOfflineBanner();
+          if (navigator.onLine === false) {
+            showToast('Still offline — check internet & retry');
+          } else {
+            showToast('Back online! Refreshing...');
+            try { if (typeof refreshAndShuffle === 'function') refreshAndShuffle(); } catch (e) {}
+          }
+        });
+      }
+    });
+
+
+    (function wireApplyScrollMode() {
+      function setScrollMode(isScrollable) {
+        hpState.scrollable = Boolean(isScrollable);
+        try { localStorage.setItem('rgx_wall_scroll_pref', hpState.scrollable ? '1' : '0'); } catch (e) {}
+        try {
+          if (window.RGXWallpaper && window.RGXWallpaper.setScrollPrefs) {
+            window.RGXWallpaper.setScrollPrefs(Boolean(hpState.scrollable), Number(hpState.zoom || 100), Number(hpState.posOffset || 0));
+          }
+        } catch (e) {}
+        if (typeof syncHomePreviewUI === 'function') syncHomePreviewUI();
+      }
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('#applyModeFixedBtn')) setScrollMode(false);
+        else if (e.target.closest('#applyModeScrollBtn')) setScrollMode(true);
+      });
+    })();
 
     function initApp() {
       state.favorites = loadStorage('rgx_favorites', []);
