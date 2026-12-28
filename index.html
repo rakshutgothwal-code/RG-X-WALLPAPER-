@@ -895,20 +895,20 @@
           </div>
         </div>
 
-        <!-- Slide 4: Jungle -->
-        <div data-hero-cat="Jungle" class="hero-slide relative w-full shrink-0 aspect-[16/10] overflow-hidden rounded-3xl glass-card cursor-pointer group active:scale-[0.99] transition">
-          <img src="hero-jungle.jpg" alt="Jungle" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+        <!-- Slide 4: Nature -->
+        <div data-hero-cat="Nature" class="hero-slide relative w-full shrink-0 aspect-[16/10] overflow-hidden rounded-3xl glass-card cursor-pointer group active:scale-[0.99] transition">
+          <img src="hero-jungle.jpg" alt="Nature" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
           <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent"></div>
           <div class="absolute left-3.5 top-3.5">
             <span class="inline-flex items-center gap-1 rounded-full glass-pill-active px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider">
-              <i data-lucide="trees" class="h-3 w-3"></i> Jungle
+              <i data-lucide="trees" class="h-3 w-3"></i> Nature
             </span>
           </div>
           <div class="absolute inset-x-4 bottom-4 flex items-end justify-between gap-2">
             <div>
               <p class="text-[10px] font-semibold uppercase tracking-widest text-emerald-300">Spotlight</p>
               <h2 class="text-lg font-extrabold tracking-tight text-white">EMERALD FALLS</h2>
-              <p class="text-[11px] text-zinc-300">Tap to open Jungle page</p>
+              <p class="text-[11px] text-zinc-300">Tap to open Nature page</p>
             </div>
             <span class="glass-btn rounded-full px-3.5 py-1.5 text-xs font-semibold text-white shrink-0">Open →</span>
           </div>
@@ -945,7 +945,7 @@
         <i data-lucide="sparkles" class="h-6 w-6"></i>
       </div>
       <h3 class="text-sm font-bold text-white">No wallpapers here yet</h3>
-      <p class="mt-1 max-w-xs text-xs text-zinc-400">Upload images to <code class="text-violet-300">cars</code>, <code class="text-violet-300">Anime</code>, <code class="text-violet-300">Space</code>, or <code class="text-violet-300">Jungle</code> folders on GitHub — they sync automatically!</p>
+      <p class="mt-1 max-w-xs text-xs text-zinc-400">Upload images to <code class="text-violet-300">cars</code>, <code class="text-violet-300">Anime</code>, <code class="text-violet-300">Space</code>, or <code class="text-violet-300">Nature</code> folders on GitHub — they sync automatically!</p>
       <button id="resetFiltersBtn" type="button" class="mt-4 rounded-full glass-pill-active px-4 py-1.5 text-xs font-semibold">Show All</button>
     </div>
   </main>
@@ -1059,7 +1059,7 @@
         <div id="searchNoResults" class="hidden flex-col items-center justify-center rounded-3xl glass-surface py-12 px-5 text-center">
           <i data-lucide="search-x" class="h-8 w-8 text-zinc-500 mb-2"></i>
           <p class="text-sm font-semibold text-white">No matching wallpapers</p>
-          <p class="text-xs text-zinc-400 mt-1">Try searching Anime, Cars, Space, or Jungle.</p>
+          <p class="text-xs text-zinc-400 mt-1">Try searching Anime, Cars, Space, or Nature.</p>
         </div>
       </div>
     </div>
@@ -1928,8 +1928,8 @@
   <script>
   (() => {
     if (window.__RGX_OTA_REPLACING__) return;
-    const CATEGORIES = ['All', 'Cars', 'Anime', 'Space', 'Jungle', 'Cyberpunk', 'Abstract', 'Saved'];
-    const TRENDING_TAGS = ['Anime', 'Cars', 'Space', 'Jungle', 'Dark', 'Samurai', 'Neon', 'AMOLED', 'Cyberpunk', 'Supercar', 'Galaxy', 'Forest'];
+    const CATEGORIES = ['All', 'Cars', 'Anime', 'Space', 'Nature', 'Cyberpunk', 'Abstract', 'Saved'];
+    const TRENDING_TAGS = ['Anime', 'Cars', 'Space', 'Nature', 'Dark', 'Samurai', 'Neon', 'AMOLED', 'Cyberpunk', 'Supercar', 'Galaxy', 'Forest'];
 
     const state = {
       wallpapers: [],
@@ -3455,7 +3455,7 @@
           }
         }
 
-        // X orb sits strictly BELOW category pills (never overlaps Jungle/Anime/Cars!)
+        // X orb sits strictly BELOW category pills (never overlaps Nature/Anime/Cars!)
         const orbY = Math.min(18, Math.max(-6, (shift - 52) * 0.45));
         const scale = ready ? 1.08 : (0.76 + progress * 0.24);
         const opacity = pull <= 2 ? 0 : Math.min(progress * 1.45, 1);
