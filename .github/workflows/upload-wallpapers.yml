@@ -1,0 +1,92 @@
+name: Upload 600 Wallpapers
+
+on:
+  push:
+    paths:
+      - ".github/workflows/upload-wallpapers.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Download wallpaper packs
+        run: |
+          set -e
+          mkdir -p /tmp/packs
+          cd /tmp/packs
+          curl -fL -o anime-1.zip "https://muse.ai/files/1592779133915017/1153588137448362/qop1rpiewhwfcyujybi7xnmu/anime-1.zip"
+          curl -fL -o anime-2.zip "https://muse.ai/files/1592779133915017/1216084790913884/o425qecn9bdeqyilhfl2n780/anime-2.zip"
+          curl -fL -o anime-3.zip "https://muse.ai/files/1592779133915017/40940847335562353/a6fxwpskeiksajqadksjfzqv/anime-3.zip"
+          curl -fL -o cars-1.zip "https://muse.ai/files/1592779133915017/2507773749752521/lwaz0zq0wj6eyyraqirswnyy/cars-1.zip"
+          curl -fL -o cars-2.zip "https://muse.ai/files/1592779133915017/2406303206886266/27da27rlc5i4sgvrrxntgnf4/cars-2.zip"
+          curl -fL -o nature-1.zip "https://muse.ai/files/1592779133915017/1071290585980021/puzmdh8ztzvel3syomxdgjr9/nature-1.zip"
+          curl -fL -o nature-2.zip "https://muse.ai/files/1592779133915017/1499078761752094/m36igth0qdqystq9ief1t66y/nature-2.zip"
+          curl -fL -o nature-3.zip "https://muse.ai/files/1592779133915017/1670696807466020/r7kgrxvjqrtlkpvuemhps3j3/nature-3.zip"
+          curl -fL -o space-1.zip "https://muse.ai/files/1592779133915017/1619355886578107/gqq6r89xairg7gdjq1p766zt/space-1.zip"
+          ls -lh
+
+      - name: Unzip into category folders
+        run: |
+          set -e
+          for z in /tmp/packs/*.zip; do unzip -o -q "$z"; done
+          echo "Anime:  $(ls Anime/*.webp | wc -l)"
+          echo "cars:   $(ls cars/*.webp | wc -l)"
+          echo "Nature: $(ls Nature/*.webp | wc -l)"
+          echo "Space:  $(ls Space/*.webp | wc -l)"
+          test "$(ls Anime/*.webp | wc -l)" -eq 423
+          test "$(ls cars/*.webp | wc -l)" -eq 150
+          test "$(ls Nature/*.webp | wc -l)" -eq 120
+          test "$(ls Space/*.webp | wc -l)" -eq 174
+
+      - name: Rebuild wallpapers.json
+        run: |
+          python3 - << 'PYEOF'
+          import os, json, re
+          EXTS = (".jpg", ".jpeg", ".png", ".webp", ".gif")
+          SKIP_DIRS = {".git", ".github", "android", "www", "node_modules", "vendor"}
+          SKIP_FILES = re.compile(r"^(icon-|hero-|rgx-)", re.I)
+          items = []
+          for root, dirs, files in os.walk("."):
+              dirs[:] = sorted([d for d in dirs if d not in SKIP_DIRS and not d.startswith(".")])
+              rel_root = os.path.relpath(root, ".")
+              if rel_root == ".":
+                  continue
+              parts = rel_root.split(os.sep)
+              folder = parts[0].strip()
+              cat = folder.capitalize()
+              for fn in sorted(files):
+                  if not fn.lower().endswith(EXTS) or SKIP_FILES.match(fn):
+                      continue
+                  rel_path = os.path.join(rel_root, fn).replace("\\", "/")
+                  title = re.sub(r"\.[^.]+$", "", fn)
+                  title = re.sub(r"[-_]+", " ", title).strip().title() or "RG X Wallpaper"
+                  item_id = "wp_" + re.sub(r"[^a-z0-9]+", "_", rel_path.lower()).strip("_")
+                  items.append({
+                      "id": item_id,
+                      "title": title,
+                      "category": cat,
+                      "palette": ["#8B5CF6", "#06B6D4", "#18181B"],
+                      "tags": [folder.lower(), "amoled", "4k", "hd"] + [p.lower() for p in parts[1:]],
+                      "src": rel_path
+                  })
+          with open("wallpapers.json", "w", encoding="utf-8") as f:
+              json.dump(items, f, indent=2)
+          print(f"Indexed {len(items)} wallpapers")
+          PYEOF
+
+      - name: Commit wallpapers and remove this workflow
+        run: |
+          set -e
+          rm .github/workflows/upload-wallpapers.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Anime cars Nature Space wallpapers.json .github/workflows/upload-wallpapers.yml
+          git commit -m "Add 600 new WebP wallpapers by category"
+          git push
