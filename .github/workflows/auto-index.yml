@@ -1,4 +1,4 @@
-name: Auto Generate wallpapers.json
+name: Auto Convert to WebP & Generate wallpapers.json
 
 on:
   push:
@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: rgx-auto-index
+  cancel-in-progress: false
+
 jobs:
   index:
     runs-on: ubuntu-latest
@@ -15,13 +19,64 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v4
 
+      - name: Ensure Pillow (WebP support)
+        run: |
+          python3 -c "from PIL import Image, features; assert features.check('webp')" 2>/dev/null || python3 -m pip install --quiet Pillow
+
+      - name: Convert PNG/JPG Wallpapers to WebP & Delete Originals
+        run: |
+          python3 - << 'PYEOF'
+          import os, re
+          from PIL import Image, ImageOps
+
+          CONVERT_EXTS = (".png", ".jpg", ".jpeg")
+          SKIP_DIRS = {".git", ".github", "android", "www", "node_modules", "vendor"}
+          SKIP_FILES = re.compile(r"^(icon-|hero-|rgx-)", re.I)
+
+          converted = 0
+          removed = 0
+          failed = 0
+
+          for root, dirs, files in os.walk("."):
+              dirs[:] = sorted([d for d in dirs if d not in SKIP_DIRS and not d.startswith(".")])
+              rel_root = os.path.relpath(root, ".")
+              if rel_root == ".":
+                  continue
+              for fn in sorted(files):
+                  if not fn.lower().endswith(CONVERT_EXTS):
+                      continue
+                  if SKIP_FILES.match(fn):
+                      continue
+                  src_path = os.path.join(root, fn)
+                  stem, _ = os.path.splitext(src_path)
+                  webp_path = stem + ".webp"
+                  try:
+                      if not (os.path.exists(webp_path) and os.path.getsize(webp_path) > 0):
+                          with Image.open(src_path) as im:
+                              im = ImageOps.exif_transpose(im)
+                              if im.mode in ("RGBA", "LA") or (im.mode == "P" and "transparency" in im.info):
+                                  im = im.convert("RGBA")
+                              else:
+                                  im = im.convert("RGB")
+                              im.save(webp_path, format="WEBP", quality=88, method=4)
+                          converted += 1
+                      if os.path.exists(webp_path) and os.path.getsize(webp_path) > 0:
+                          os.remove(src_path)
+                          removed += 1
+                  except Exception as e:
+                      failed += 1
+                      print(f"SKIP {src_path}: {e}")
+
+          print(f"WebP conversion done! Converted: {converted}, Deleted old PNG/JPG: {removed}, Skipped/Failed: {failed}")
+          PYEOF
+
       - name: Scan All Wallpaper Folders & Write wallpapers.json
         run: |
           python3 - << 'PYEOF'
           import os, json, re
 
           EXTS = (".jpg", ".jpeg", ".png", ".webp", ".gif")
-          SKIP_DIRS = {".git", ".github", "android", "www", "node_modules"}
+          SKIP_DIRS = {".git", ".github", "android", "www", "node_modules", "vendor"}
           SKIP_FILES = re.compile(r"^(icon-|hero-|rgx-)", re.I)
 
           items = []
@@ -56,14 +111,14 @@ jobs:
           print(f"Indexed {len(items)} wallpapers into wallpapers.json!")
           PYEOF
 
-      - name: Commit wallpapers.json if changed
+      - name: Commit WebP Wallpapers & wallpapers.json if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add wallpapers.json
+          git add -A
           if git diff --cached --quiet; then
-            echo "wallpapers.json already up to date."
+            echo "Everything already WebP & up to date."
           else
-            git commit -m "Auto-update wallpapers.json"
+            git commit -m "Auto-convert wallpapers to WebP & update wallpapers.json [skip ci]"
             git push
           fi
